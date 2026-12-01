@@ -1,0 +1,150 @@
+import { readFileSync } from 'fs';
+import { ReleaseDraft, SheetRow, TrackDraft } from './parse-data';
+
+export type SeedLabel = { name: string };
+export type SeedPerson = { name: string };
+export type SeedRole = { name: string };
+
+export type SeedRelease = {
+  catalogCode: string;
+  title: string;
+  format: 'Album' | 'Single' | 'EP';
+  releaseDate: string;
+  label: string;
+  country: string;
+  category: string;
+  icon: string;
+  path: string;
+};
+
+export type SeedTrack = {
+  id: number;
+  catalogCode: string;
+  title: string;
+  artist: string;
+  disc: number;
+  side: string;
+  number: number;
+  remarks: string;
+  source: string;
+};
+
+export type SeedTrackCredit = {
+  trackId: number;
+  person: string;
+  role: string;
+  billing: 'primary' | 'secondary';
+};
+
+export type SeedReleaseCredit = {
+  catalogCode: string;
+  person: string;
+  role: string;
+};
+
+export type SeedOriginal = {
+  trackId: number;
+  name: string;
+};
+
+export type SeedData = {
+  labels: SeedLabel[];
+  persons: SeedPerson[];
+  roles: SeedRole[];
+  releases: SeedRelease[];
+  tracks: SeedTrack[];
+  trackCredits: SeedTrackCredit[];
+  releaseCredits: SeedReleaseCredit[];
+  originals: SeedOriginal[];
+};
+
+export const SEED_FILES = {
+  labels: 'labels.json',
+  persons: 'persons.json',
+  roles: 'roles.json',
+  releases: 'releases.json',
+  tracks: 'tracks.json',
+  trackCredits: 'track-credits.json',
+  releaseCredits: 'release-credits.json',
+  originals: 'originals.json',
+} as const;
+
+export function sheetRows(file: { values: string[][] }): SheetRow[] {
+  const [header, ...body] = file.values;
+  return body.map((cells) =>
+    Object.fromEntries(header.map((key, index) => [key, cells[index]])),
+  );
+}
+
+export function readSheet(path: string): SheetRow[] {
+  const file = JSON.parse(readFileSync(path, 'utf8')) as { values: string[][] };
+  return sheetRows(file);
+}
+
+export function toSeed(parsed: {
+  releases: ReleaseDraft[];
+  tracks: TrackDraft[];
+}): SeedData {
+  const personNames = new Set<string>();
+  const roleNames = new Set<string>();
+  for (const release of parsed.releases) {
+    for (const credit of release.artwork) {
+      personNames.add(credit.person);
+      roleNames.add(credit.role);
+    }
+  }
+  for (const track of parsed.tracks) {
+    for (const credit of track.credits) {
+      personNames.add(credit.person);
+      roleNames.add(credit.role);
+    }
+  }
+
+  return {
+    labels: [...new Set(parsed.releases.map((release) => release.label))]
+      .sort()
+      .map((name) => ({ name })),
+    persons: [...personNames].sort().map((name) => ({ name })),
+    roles: [...roleNames].sort().map((name) => ({ name })),
+    releases: parsed.releases.map((release) => ({
+      catalogCode: release.catalogCode,
+      title: release.title,
+      format: release.format,
+      releaseDate: release.releaseDate,
+      label: release.label,
+      country: release.country,
+      category: release.category,
+      icon: release.icon,
+      path: release.path,
+    })),
+    tracks: parsed.tracks.map((track) => ({
+      id: track.id,
+      catalogCode: track.catalogCode,
+      title: track.title,
+      artist: track.artist,
+      disc: track.disc,
+      side: track.side,
+      number: track.number,
+      remarks: track.remarks,
+      source: track.source,
+    })),
+    trackCredits: parsed.tracks.flatMap((track) =>
+      track.credits.map((credit) => ({
+        trackId: track.id,
+        person: credit.person,
+        role: credit.role,
+        billing: credit.billing,
+      })),
+    ),
+    releaseCredits: parsed.releases.flatMap((release) =>
+      release.artwork.map((credit) => ({
+        catalogCode: release.catalogCode,
+        person: credit.person,
+        role: credit.role,
+      })),
+    ),
+    originals: parsed.tracks.flatMap((track) =>
+      track.originals.map((name) => ({ trackId: track.id, name })),
+    ),
+  };
+}

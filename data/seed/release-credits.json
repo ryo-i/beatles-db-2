@@ -1,0 +1,322 @@
+[
+  {
+    "catalogCode": "BE-A-01",
+    "person": "Angus McBean",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "BE-A-02",
+    "person": "Robert Freeman",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "BE-E-05",
+    "person": "Robert Freeman",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "BE-S-07",
+    "person": "Robert Freeman",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "BE-A-03",
+    "person": "Robert Freeman",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "BE-A-04",
+    "person": "Robert Freeman",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "BE-S-09",
+    "person": "Robert Freeman",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "BE-A-05",
+    "person": "Robert Freeman",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "BE-A-06",
+    "person": "Robert Freeman",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "BE-A-06",
+    "person": "Charles Front",
+    "role": "lettering"
+  },
+  {
+    "catalogCode": "BE-A-07",
+    "person": "Klaus Voormann",
+    "role": "design"
+  },
+  {
+    "catalogCode": "BE-A-07",
+    "person": "Klaus Voormann",
+    "role": "line drawing"
+  },
+  {
+    "catalogCode": "BE-A-07",
+    "person": "Klaus Voormann",
+    "role": "collage"
+  },
+  {
+    "catalogCode": "BE-A-07",
+    "person": "Robert Freeman",
+    "role": "photography (collage)"
+  },
+  {
+    "catalogCode": "BE-A-07",
+    "person": "Robert Whitaker",
+    "role": "photograpy (back cover)"
+  },
+  {
+    "catalogCode": "BE-CA-01",
+    "person": "David Christian",
+    "role": "painting"
+  },
+  {
+    "catalogCode": "BE-CA-01",
+    "person": "Robert Whitaker",
+    "role": "photography (back cover)"
+  },
+  {
+    "catalogCode": "BE-A-08",
+    "person": "Peter Blake, Jann Haworth",
+    "role": "design"
+  },
+  {
+    "catalogCode": "BE-A-08",
+    "person": "Robert Fraser",
+    "role": "Art Direction"
+  },
+  {
+    "catalogCode": "BE-A-08",
+    "person": "Michael Cooper",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "BE-A-08",
+    "person": "the Fool",
+    "role": "inner sleeve design"
+  },
+  {
+    "catalogCode": "BE-E-13",
+    "person": "John Kelly",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "BE-E-13",
+    "person": "Bob Gibson",
+    "role": "colour story illustrations (comic strip style)"
+  },
+  {
+    "catalogCode": "BE-E-13",
+    "person": "Tony Barrow",
+    "role": "compile"
+  },
+  {
+    "catalogCode": "GH-A-01",
+    "person": "Bob Gill",
+    "role": "painting"
+  },
+  {
+    "catalogCode": "GH-A-01",
+    "person": "John Kelly",
+    "role": "design"
+  },
+  {
+    "catalogCode": "GH-A-01",
+    "person": "Alan Aldridge",
+    "role": "design"
+  },
+  {
+    "catalogCode": "GH-A-01",
+    "person": "George Harrison",
+    "role": "image select (back cover)"
+  },
+  {
+    "catalogCode": "GH-A-01",
+    "person": "Astrid Kirchherr",
+    "role": "photography (inner sleeve)"
+  },
+  {
+    "catalogCode": "BE-A-09",
+    "person": "Richard Hamilton",
+    "role": "design"
+  },
+  {
+    "catalogCode": "BE-A-09",
+    "person": "Richard Hamilton",
+    "role": "montage of photographs"
+  },
+  {
+    "catalogCode": "BE-A-09",
+    "person": "Paul McCartney",
+    "role": "design"
+  },
+  {
+    "catalogCode": "BE-A-09",
+    "person": "Paul McCartney",
+    "role": "montage of photographs"
+  },
+  {
+    "catalogCode": "BE-A-09",
+    "person": "John Kelly",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "JY-A-01",
+    "person": "Tony Bramwell",
+    "role": "time-delay camera set up"
+  },
+  {
+    "catalogCode": "BE-A-10",
+    "person": "Heinz Edelman",
+    "role": "drawing"
+  },
+  {
+    "catalogCode": "JY-A-02",
+    "person": "John Kosh",
+    "role": "design"
+  },
+  {
+    "catalogCode": "JY-A-02",
+    "person": "Susan Wood",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "GH-A-02",
+    "person": "George Harrison",
+    "role": "painting"
+  },
+  {
+    "catalogCode": "BE-A-11",
+    "person": "John Kosh",
+    "role": "design"
+  },
+  {
+    "catalogCode": "BE-A-11",
+    "person": "Iain Macmillan",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "BE-A-11",
+    "person": "Paul McCartney",
+    "role": "idea sketch"
+  },
+  {
+    "catalogCode": "BE-A-11",
+    "person": "Paul McCartney",
+    "role": "image select"
+  },
+  {
+    "catalogCode": "BE-A-11",
+    "person": "Tommy Nutter",
+    "role": "suits design"
+  },
+  {
+    "catalogCode": "JY-A-03",
+    "person": "John Kosh",
+    "role": "design"
+  },
+  {
+    "catalogCode": "JY-A-03",
+    "person": "John Lennon",
+    "role": "drawing"
+  },
+  {
+    "catalogCode": "JY-LA-01",
+    "person": "John Kosh",
+    "role": "design"
+  },
+  {
+    "catalogCode": "RS-A-01",
+    "person": "Richard Polak",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "PM-A-01",
+    "person": "Linda McCartney",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "PM-A-01",
+    "person": "Gordon House, Roger Huggett",
+    "role": "design (gatefold cover)"
+  },
+  {
+    "catalogCode": "PM-A-01",
+    "person": "Paul McCartney",
+    "role": "design concept (gatefold cover)"
+  },
+  {
+    "catalogCode": "BE-A-12",
+    "person": "Ethan Russell",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "BE-A-12",
+    "person": "John Kosh",
+    "role": "design"
+  },
+  {
+    "catalogCode": "RS-A-02",
+    "person": "Marshall Fallwell, Jr.",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "RS-A-02",
+    "person": "John Kosh",
+    "role": "design"
+  },
+  {
+    "catalogCode": "GH-A-03",
+    "person": "Tom Wilkes",
+    "role": "design"
+  },
+  {
+    "catalogCode": "GH-A-03",
+    "person": "Barry Feinstein",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "JY-A-04J",
+    "person": "Dan Richter",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "JY-A-04J",
+    "person": "John Lennon, Yoko Ono",
+    "role": "sleeve design"
+  },
+  {
+    "catalogCode": "JY-A-04J",
+    "person": "David Nutter",
+    "role": "additional Photographs"
+  },
+  {
+    "catalogCode": "JY-A-05Y",
+    "person": "Dan Richter",
+    "role": "photography"
+  },
+  {
+    "catalogCode": "JY-A-05Y",
+    "person": "John Lennon, Yoko Ono",
+    "role": "sleeve design"
+  },
+  {
+    "catalogCode": "JY-A-05Y",
+    "person": "David Nutter",
+    "role": "additional Photographs"
+  },
+  {
+    "catalogCode": "JY-S-04",
+    "person": "Dan Richter",
+    "role": "photography"
+  }
+]
