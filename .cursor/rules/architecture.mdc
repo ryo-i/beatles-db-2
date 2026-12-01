@@ -1,0 +1,13 @@
+---
+description: バックエンドの層、フロントの feature、docs を足したときの README
+alwaysApply: true
+---
+
+# アーキテクチャ
+
+詳細は `docs/architecture.md`。層とフォルダを新しく設計しない。
+
+- バックエンドは `persons/` と同じく、Controller、Service、Repository の順にする。Prisma は Repository だけが使う。
+- フロントは `features/persons/` と同じ Bulletproof の feature にする。ページは App Router、見た目は Tailwind CSS。
+- 曲詳細の JSON は `docs/track-detail.md` に合わせる。
+- `docs/` に新しい Markdown を足したら、`README.md` のドキュメント一覧に1行足す。文書の中身を直しただけでは、README は変えない。
