@@ -1,32 +1,8 @@
-import { readFileSync } from 'fs';
 import { join } from 'path';
 import { parseRows } from './parse-data';
-import { readSheet, SEED_FILES, SeedData, toSeed } from './seed-data';
+import { readSeed, readSheet, toSeed } from './seed-data';
 
 const seedDir = join(__dirname, '../../../../data/seed');
-
-function loadSeed(): SeedData {
-  return {
-    labels: JSON.parse(readFileSync(join(seedDir, SEED_FILES.labels), 'utf8')),
-    persons: JSON.parse(
-      readFileSync(join(seedDir, SEED_FILES.persons), 'utf8'),
-    ),
-    roles: JSON.parse(readFileSync(join(seedDir, SEED_FILES.roles), 'utf8')),
-    releases: JSON.parse(
-      readFileSync(join(seedDir, SEED_FILES.releases), 'utf8'),
-    ),
-    tracks: JSON.parse(readFileSync(join(seedDir, SEED_FILES.tracks), 'utf8')),
-    trackCredits: JSON.parse(
-      readFileSync(join(seedDir, SEED_FILES.trackCredits), 'utf8'),
-    ),
-    releaseCredits: JSON.parse(
-      readFileSync(join(seedDir, SEED_FILES.releaseCredits), 'utf8'),
-    ),
-    originals: JSON.parse(
-      readFileSync(join(seedDir, SEED_FILES.originals), 'utf8'),
-    ),
-  };
-}
 
 describe('toSeed', () => {
   it('リリースの共通項目を曲ごとに繰り返さない', () => {
@@ -107,7 +83,7 @@ describe('data/seed', () => {
     const parsed = parseRows(
       readSheet(join(__dirname, '../../../../data/data.json')),
     );
-    const seed = loadSeed();
+    const seed = readSeed(seedDir);
 
     expect(seed.releases).toHaveLength(59);
     expect(seed.tracks).toHaveLength(370);

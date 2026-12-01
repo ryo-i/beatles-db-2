@@ -1,37 +1,14 @@
 import { PrismaPg } from '@prisma/adapter-pg';
 import { CreditBilling, PrismaClient, ReleaseFormat } from '@prisma/client';
-import { readFileSync } from 'fs';
 import { join } from 'path';
 import { Pool } from 'pg';
-import { parseRows, SheetRow } from '../src/discography/parse-data';
+import { readSeed } from '../src/discography/seed-data';
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter: new PrismaPg(pool) });
 
 async function main() {
-  const file = JSON.parse(
-    readFileSync(join(__dirname, '../../../data/data.json'), 'utf8'),
-  ) as { values: string[][] };
-  const [header, ...body] = file.values;
-  const rows: SheetRow[] = body.map((cells) =>
-    Object.fromEntries(header.map((key, index) => [key, cells[index]])),
-  );
-  const { releases, tracks } = parseRows(rows);
-
-  const personNames = new Set<string>();
-  const roleNames = new Set<string>();
-  for (const release of releases) {
-    for (const credit of release.artwork) {
-      personNames.add(credit.person);
-      roleNames.add(credit.role);
-    }
-  }
-  for (const track of tracks) {
-    for (const credit of track.credits) {
-      personNames.add(credit.person);
-      roleNames.add(credit.role);
-    }
-  }
+  const seed = readSeed(join(__dirname, '../../../data/seed'));
 
   await prisma.$transaction(
     async (tx) => {
@@ -44,17 +21,9 @@ async function main() {
       await tx.role.deleteMany();
       await tx.label.deleteMany();
 
-      await tx.label.createMany({
-        data: [...new Set(releases.map((release) => release.label))].map(
-          (name) => ({ name }),
-        ),
-      });
-      await tx.person.createMany({
-        data: [...personNames].map((name) => ({ name })),
-      });
-      await tx.role.createMany({
-        data: [...roleNames].map((name) => ({ name })),
-      });
+      await tx.label.createMany({ data: seed.labels });
+      await tx.person.createMany({ data: seed.persons });
+      await tx.role.createMany({ data: seed.roles });
 
       const labels = new Map(
         (await tx.label.findMany()).map((label) => [label.name, label.id]),
@@ -67,7 +36,7 @@ async function main() {
       );
 
       const releaseIds = new Map<string, number>();
-      for (const release of releases) {
+      for (const release of seed.releases) {
         const created = await tx.release.create({
           data: {
             catalogCode: release.catalogCode,
@@ -82,19 +51,18 @@ async function main() {
           },
         });
         releaseIds.set(release.catalogCode, created.id);
-        if (release.artwork.length > 0) {
-          await tx.releasePerson.createMany({
-            data: release.artwork.map((credit) => ({
-              releaseId: created.id,
-              personId: persons.get(credit.person)!,
-              roleId: roles.get(credit.role)!,
-            })),
-          });
-        }
       }
 
+      await tx.releasePerson.createMany({
+        data: seed.releaseCredits.map((credit) => ({
+          releaseId: releaseIds.get(credit.catalogCode)!,
+          personId: persons.get(credit.person)!,
+          roleId: roles.get(credit.role)!,
+        })),
+      });
+
       await tx.track.createMany({
-        data: tracks.map((track) => ({
+        data: seed.tracks.map((track) => ({
           id: track.id,
           releaseId: releaseIds.get(track.catalogCode)!,
           title: track.title,
@@ -107,22 +75,18 @@ async function main() {
         })),
       });
       await tx.trackPerson.createMany({
-        data: tracks.flatMap((track) =>
-          track.credits.map((credit) => ({
-            trackId: track.id,
-            personId: persons.get(credit.person)!,
-            roleId: roles.get(credit.role)!,
-            billing: credit.billing as CreditBilling,
-          })),
-        ),
+        data: seed.trackCredits.map((credit) => ({
+          trackId: credit.trackId,
+          personId: persons.get(credit.person)!,
+          roleId: roles.get(credit.role)!,
+          billing: credit.billing as CreditBilling,
+        })),
       });
       await tx.trackOriginal.createMany({
-        data: tracks.flatMap((track) =>
-          track.originals.map((name) => ({
-            trackId: track.id,
-            name,
-          })),
-        ),
+        data: seed.originals.map((original) => ({
+          trackId: original.trackId,
+          name: original.name,
+        })),
       });
 
       await tx.$executeRawUnsafe(
@@ -132,7 +96,7 @@ async function main() {
     { timeout: 20000 },
   );
 
-  console.log(`releases ${releases.length}, tracks ${tracks.length}`);
+  console.log(`releases ${seed.releases.length}, tracks ${seed.tracks.length}`);
 }
 
 main()

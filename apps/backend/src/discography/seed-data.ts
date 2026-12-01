@@ -1,4 +1,5 @@
 import { readFileSync } from 'fs';
+import { join } from 'path';
 import { ReleaseDraft, SheetRow, TrackDraft } from './parse-data';
 
 export type SeedLabel = { name: string };
@@ -79,6 +80,22 @@ export function sheetRows(file: { values: string[][] }): SheetRow[] {
 export function readSheet(path: string): SheetRow[] {
   const file = JSON.parse(readFileSync(path, 'utf8')) as { values: string[][] };
   return sheetRows(file);
+}
+
+export function readSeed(dir: string): SeedData {
+  const read = <T>(filename: string): T =>
+    JSON.parse(readFileSync(join(dir, filename), 'utf8')) as T;
+
+  return {
+    labels: read(SEED_FILES.labels),
+    persons: read(SEED_FILES.persons),
+    roles: read(SEED_FILES.roles),
+    releases: read(SEED_FILES.releases),
+    tracks: read(SEED_FILES.tracks),
+    trackCredits: read(SEED_FILES.trackCredits),
+    releaseCredits: read(SEED_FILES.releaseCredits),
+    originals: read(SEED_FILES.originals),
+  };
 }
 
 export function toSeed(parsed: {
