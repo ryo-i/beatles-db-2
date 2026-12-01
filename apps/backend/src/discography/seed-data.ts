@@ -165,3 +165,117 @@ export function toSeed(parsed: {
     ),
   };
 }
+
+/**
+ * seed のテーブル同士が名前と番号で紐づくことを確認する。
+ * 壊れているときは、データベースを消す前に失敗させる。
+ */
+export function assertSeedLinks(seed: SeedData): void {
+  const errors: string[] = [];
+  const labels = new Set(seed.labels.map((label) => label.name));
+  const persons = new Set(seed.persons.map((person) => person.name));
+  const roles = new Set(seed.roles.map((role) => role.name));
+  const catalogCodes = new Set(
+    seed.releases.map((release) => release.catalogCode),
+  );
+  const trackIds = new Set(seed.tracks.map((track) => track.id));
+
+  reportDuplicates(
+    errors,
+    'labels',
+    seed.labels.map((label) => label.name),
+  );
+  reportDuplicates(
+    errors,
+    'persons',
+    seed.persons.map((person) => person.name),
+  );
+  reportDuplicates(
+    errors,
+    'roles',
+    seed.roles.map((role) => role.name),
+  );
+  reportDuplicates(
+    errors,
+    'releases',
+    seed.releases.map((release) => release.catalogCode),
+  );
+  reportDuplicates(
+    errors,
+    'tracks',
+    seed.tracks.map((track) => track.id),
+  );
+
+  for (const release of seed.releases) {
+    if (!labels.has(release.label)) {
+      errors.push(
+        `release ${release.catalogCode} の label がありません: ${release.label}`,
+      );
+    }
+  }
+  for (const track of seed.tracks) {
+    if (!catalogCodes.has(track.catalogCode)) {
+      errors.push(
+        `track ${track.id} の catalogCode がありません: ${track.catalogCode}`,
+      );
+    }
+  }
+  for (const credit of seed.trackCredits) {
+    if (!trackIds.has(credit.trackId)) {
+      errors.push(`track credit の trackId がありません: ${credit.trackId}`);
+    }
+    if (!persons.has(credit.person)) {
+      errors.push(`track credit の person がありません: ${credit.person}`);
+    }
+    if (!roles.has(credit.role)) {
+      errors.push(`track credit の role がありません: ${credit.role}`);
+    }
+  }
+  for (const credit of seed.releaseCredits) {
+    if (!catalogCodes.has(credit.catalogCode)) {
+      errors.push(
+        `release credit の catalogCode がありません: ${credit.catalogCode}`,
+      );
+    }
+    if (!persons.has(credit.person)) {
+      errors.push(`release credit の person がありません: ${credit.person}`);
+    }
+    if (!roles.has(credit.role)) {
+      errors.push(`release credit の role がありません: ${credit.role}`);
+    }
+  }
+  for (const original of seed.originals) {
+    if (!trackIds.has(original.trackId)) {
+      errors.push(`original の trackId がありません: ${original.trackId}`);
+    }
+  }
+
+  if (errors.length === 0) {
+    return;
+  }
+  const shown = errors.slice(0, 20);
+  const rest = errors.length - shown.length;
+  throw new Error(
+    ['seed の紐づきが壊れています', ...shown, rest > 0 ? `ほか ${rest} 件` : '']
+      .filter((line) => line !== '')
+      .join('\n'),
+  );
+}
+
+function reportDuplicates(
+  errors: string[],
+  label: string,
+  values: Array<string | number>,
+) {
+  const seen = new Set<string | number>();
+  const duplicates = new Set<string | number>();
+  for (const value of values) {
+    if (seen.has(value)) {
+      duplicates.add(value);
+    }
+    seen.add(value);
+  }
+  for (const value of duplicates) {
+    errors.push(`${label} が重複しています: ${value}`);
+  }
+}

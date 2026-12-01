@@ -2,13 +2,14 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { CreditBilling, PrismaClient, ReleaseFormat } from '@prisma/client';
 import { join } from 'path';
 import { Pool } from 'pg';
-import { readSeed } from '../src/discography/seed-data';
+import { assertSeedLinks, readSeed } from '../src/discography/seed-data';
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter: new PrismaPg(pool) });
 
 async function main() {
   const seed = readSeed(join(__dirname, '../../../data/seed'));
+  assertSeedLinks(seed);
 
   await prisma.$transaction(
     async (tx) => {

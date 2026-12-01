@@ -29,7 +29,7 @@
 
 ## 3つに分けると、この中に入る
 
-- 370曲を PostgreSQL のテーブルにするのは、Prisma のテーブルと `data/seed/` の取り込みです。`data/data.json` は突合に使います。テーブルを作ってから入れます。
+- 370曲を PostgreSQL のテーブルにするのは、Prisma のテーブルと `data/seed/` の取り込みです。`data/data.json` は初期の突合に使いました。以降の修正は seed です。テーブルを作ってから入れます。
 - 公開中の Next.js の API を NestJS のレイヤードアーキテクチャにするのは、曲詳細と一覧の API です。
 - 公開中の画面を Bulletproof の feature にまとめ、styled-components を Tailwind にするのは、曲詳細と一覧の画面です。
 

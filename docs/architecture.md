@@ -1,6 +1,6 @@
 # アーキテクチャ
 
-いま動いている画面と API は、人物の一覧と登録です。曲詳細の読み取りは `GET /tracks/:id` です。曲のテーブルは Prisma にあり、370曲は `data/seed/` から入ります。スプシの書き出しは `data/data.json` で、seed との突合に使います。曲の画面はまだありません。実装の順番は [plan.md](plan.md) です。
+いま動いている画面と API は、人物の一覧と登録です。曲詳細の読み取りは `GET /tracks/:id` です。曲のテーブルは Prisma にあり、370曲は `data/seed/` から入ります。今後の曲データは `data/seed/` を直します。`data/data.json` は初期のスプシの書き出しです。曲の画面はまだありません。実装の順番は [plan.md](plan.md) です。
 
 ## バックエンド
 
@@ -54,4 +54,4 @@ Swagger は `@nestjs/swagger` でコードから生成します。`POST /persons
 
 backend コンテナは、プロセスの起動前に `prisma migrate deploy` を実行します。適用済みの migration は再実行しません。新しい migration を作るときは `prisma migrate dev` を使います。
 
-`prisma/seed.ts` は何も入れません。370曲は `npm run import:data` で `data/seed/` から入れます。`data/data.json` は、その seed と一致しているかの突合に使います。起動時には実行しません。
+`prisma/seed.ts` は何も入れません。370曲は `npm run import:data` で `data/seed/` から入れます。入れる前に、テーブル同士の紐づきを確認します。`data/data.json` との完全一致は `npm run test:reconcile --workspace=apps/backend` で、毎回のテストでは見ません。起動時には実行しません。
