@@ -87,6 +87,7 @@ model TrackPerson {
   personId Int           @map("person_id")
   roleId   Int           @map("role_id")
   billing  CreditBilling
+  position Int           @default(0)
   track    Track         @relation(fields: [trackId], references: [id])
   person   Person        @relation(fields: [personId], references: [id])
   role     Role          @relation(fields: [roleId], references: [id])
@@ -111,6 +112,7 @@ model ReleasePerson {
   releaseId Int    @map("release_id")
   personId  Int    @map("person_id")
   roleId    Int    @map("role_id")
+  position  Int    @default(0)
   release   Release @relation(fields: [releaseId], references: [id])
   person    Person  @relation(fields: [personId], references: [id])
   role      Role    @relation(fields: [roleId], references: [id])

@@ -76,6 +76,39 @@
         "summary": "人物を作成する",
         "tags": ["persons"]
       }
+    },
+    "/tracks/{id}": {
+      "get": {
+        "operationId": "TracksController_getTrack",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "example": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "曲が見つからない"
+          }
+        },
+        "summary": "曲詳細を取得する",
+        "tags": ["tracks"]
+      }
     }
   },
   "info": {
@@ -112,6 +145,233 @@
           }
         },
         "required": ["name"]
+      },
+      "TrackOriginal": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "The Beatles"
+          }
+        },
+        "required": ["name"]
+      },
+      "TrackCreditPerson": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 3
+          },
+          "name": {
+            "type": "string",
+            "example": "John Lennon"
+          }
+        },
+        "required": ["id", "name"]
+      },
+      "BilledCredit": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "$ref": "#/components/schemas/TrackCreditPerson"
+          },
+          "billing": {
+            "type": "string",
+            "enum": ["primary", "secondary"],
+            "example": "primary"
+          }
+        },
+        "required": ["person", "billing"]
+      },
+      "RoleCredit": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "$ref": "#/components/schemas/TrackCreditPerson"
+          },
+          "roles": {
+            "example": ["vocals", "harmonica"],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["person", "roles"]
+      },
+      "TrackRelease": {
+        "type": "object",
+        "properties": {
+          "catalogCode": {
+            "type": "string",
+            "example": "BE-S-01"
+          },
+          "title": {
+            "type": "string",
+            "example": "Love Me Do"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["Album", "Single", "EP"],
+            "example": "Single"
+          },
+          "releaseDate": {
+            "type": "string",
+            "example": "1962-10-05"
+          },
+          "year": {
+            "type": "number",
+            "example": 1962
+          },
+          "label": {
+            "type": "string",
+            "example": "Parlophone"
+          },
+          "country": {
+            "type": "string",
+            "example": "UK"
+          },
+          "category": {
+            "type": "string",
+            "example": "Beatles"
+          },
+          "icon": {
+            "type": "string",
+            "example": "BE"
+          },
+          "path": {
+            "type": "string",
+            "example": "beatles"
+          }
+        },
+        "required": [
+          "catalogCode",
+          "title",
+          "format",
+          "releaseDate",
+          "year",
+          "label",
+          "country",
+          "category",
+          "icon",
+          "path"
+        ]
+      },
+      "TrackDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 10
+          },
+          "title": {
+            "type": "string",
+            "example": "Love Me Do"
+          },
+          "artist": {
+            "type": "string",
+            "example": "The Beatles"
+          },
+          "originals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackOriginal"
+            }
+          },
+          "songwriters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BilledCredit"
+            }
+          },
+          "vocals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BilledCredit"
+            }
+          },
+          "performers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoleCredit"
+            }
+          },
+          "producers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BilledCredit"
+            }
+          },
+          "engineers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BilledCredit"
+            }
+          },
+          "artwork": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoleCredit"
+            }
+          },
+          "filmDirectors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BilledCredit"
+            }
+          },
+          "mvDirectors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BilledCredit"
+            }
+          },
+          "release": {
+            "$ref": "#/components/schemas/TrackRelease"
+          },
+          "disc": {
+            "type": "number",
+            "example": 1
+          },
+          "side": {
+            "type": "string",
+            "example": "A"
+          },
+          "number": {
+            "type": "number",
+            "example": 1
+          },
+          "remarks": {
+            "type": "string",
+            "example": "備考 / そのまま"
+          },
+          "source": {
+            "type": "string",
+            "nullable": true,
+            "example": null
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "artist",
+          "originals",
+          "songwriters",
+          "vocals",
+          "performers",
+          "producers",
+          "engineers",
+          "artwork",
+          "filmDirectors",
+          "mvDirectors",
+          "release",
+          "disc",
+          "side",
+          "number",
+          "remarks",
+          "source"
+        ]
       }
     }
   }

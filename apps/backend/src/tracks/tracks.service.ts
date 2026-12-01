@@ -1,0 +1,102 @@
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { TracksRepository } from './tracks.repository';
+import {
+  BilledCredit,
+  RoleCredit,
+  TrackCredit,
+  TrackDetail,
+  TrackRecord,
+} from './track';
+
+const BILLED_ROLE_NAMES = new Set([
+  'vocal',
+  'songwriter',
+  'producer',
+  'engineer',
+  'film director',
+  'mv director',
+]);
+
+@Injectable()
+export class TracksService {
+  constructor(private readonly tracksRepository: TracksRepository) {}
+
+  /**
+   * 曲詳細を取得します。無いときは 404 です。
+   */
+  async getTrack(id: number): Promise<TrackDetail> {
+    const track = await this.tracksRepository.findById(id);
+    if (!track) {
+      throw new NotFoundException('Track not found');
+    }
+    return toDetail(track);
+  }
+}
+
+function toDetail(track: TrackRecord): TrackDetail {
+  const releaseDate = track.release.releaseDate.toISOString().slice(0, 10);
+  return {
+    id: track.id,
+    title: track.title,
+    artist: track.artist,
+    originals: track.originals,
+    songwriters: billed(track.credits, 'songwriter'),
+    vocals: billed(track.credits, 'vocal'),
+    performers: groupByPerson(
+      track.credits.filter((credit) => !BILLED_ROLE_NAMES.has(credit.role)),
+    ),
+    producers: billed(track.credits, 'producer'),
+    engineers: billed(track.credits, 'engineer'),
+    artwork: groupByPerson(track.release.artwork),
+    filmDirectors: billed(track.credits, 'film director'),
+    mvDirectors: billed(track.credits, 'mv director'),
+    release: {
+      catalogCode: track.release.catalogCode,
+      title: track.release.title,
+      format: track.release.format,
+      releaseDate,
+      year: track.release.releaseDate.getUTCFullYear(),
+      label: track.release.label,
+      country: track.release.country,
+      category: track.release.category,
+      icon: track.release.icon,
+      path: track.release.path,
+    },
+    disc: track.disc,
+    side: track.side,
+    number: track.number,
+    remarks: track.remarks,
+    source: presentSource(track.source),
+  };
+}
+
+function billed(credits: TrackCredit[], role: string): BilledCredit[] {
+  return credits
+    .filter((credit) => credit.role === role)
+    .map((credit) => ({ person: credit.person, billing: credit.billing }));
+}
+
+function groupByPerson(
+  credits: { person: TrackCredit['person']; role: string }[],
+): RoleCredit[] {
+  const groups: RoleCredit[] = [];
+  const indexByPerson = new Map<number, number>();
+  for (const credit of credits) {
+    const index = indexByPerson.get(credit.person.id);
+    if (index === undefined) {
+      indexByPerson.set(credit.person.id, groups.length);
+      groups.push({ person: credit.person, roles: [credit.role] });
+      continue;
+    }
+    groups[index].roles.push(credit.role);
+  }
+  return groups;
+}
+
+function presentSource(source: string): string | null {
+  const trimmed = source.trim();
+  if (trimmed === '' || trimmed === '-' || trimmed === '–') {
+    return null;
+  }
+  return source;
+}

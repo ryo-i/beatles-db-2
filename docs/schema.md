@@ -62,6 +62,7 @@ erDiagram
         int person_id FK
         int role_id FK
         enum billing
+        int position
     }
     TRACK_ORIGINALS {
         int track_id FK
@@ -71,6 +72,7 @@ erDiagram
         int release_id FK
         int person_id FK
         int role_id FK
+        int position
     }
 
     TRACKS }o--|| RELEASES : "belongs to"
@@ -95,9 +97,9 @@ erDiagram
 - `tracks` … 370行。`title` は元の `track`。`disc`、`side`、`number` は曲の位置。`artist` は表示用の文字列で、`persons` には結び付けない。`John Lennon/Plastic Ono Band` の `/` は名前の一部なので分割しない。同じリリースでも曲が違うのは2件（`TB-CA-01`、`JY-S-04`）だけなので、リリース側には置かない。
 - `persons` … クレジットに出てくる名前。`Lennon-McCartney` はハイフンで John と Paul に分けない。元の表記のまま1人として入れる。
 - `roles` … `rhythm guitar`、`lead vocals`、`photography`、`songwriter`、`producer`、`engineer`、`film director`、`mv director` など。
-- `track_persons` … 曲ごとの「誰が何をしたか」。1人が複数の役割を持つときは、役割の数だけ行を作る。
+- `track_persons` … 曲ごとの「誰が何をしたか」。1人が複数の役割を持つときは、役割の数だけ行を作る。`position` は `data/seed/track-credits.json` の並びです。レスポンスには出さず、曲詳細が同じ順で役割をまとめるために使います。
 - `track_originals` … 元の `original`。`The Beatles` や `traditional`、`Carl Perkins` のように、作詞作曲者とは別の「誰の曲か」です。`/` で複数あるときは複数行にする。人物テーブルには入れない。
-- `release_persons` … リリース全体で共通のアートワーク。`Angus McBean : photography` の形です。
+- `release_persons` … リリース全体で共通のアートワーク。`Angus McBean : photography` の形です。`position` は `data/seed/release-credits.json` の並びです。レスポンスには出ません。
 
 ---
 

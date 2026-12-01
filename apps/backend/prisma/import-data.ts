@@ -54,10 +54,11 @@ async function main() {
       }
 
       await tx.releasePerson.createMany({
-        data: seed.releaseCredits.map((credit) => ({
+        data: seed.releaseCredits.map((credit, position) => ({
           releaseId: releaseIds.get(credit.catalogCode)!,
           personId: persons.get(credit.person)!,
           roleId: roles.get(credit.role)!,
+          position,
         })),
       });
 
@@ -75,11 +76,12 @@ async function main() {
         })),
       });
       await tx.trackPerson.createMany({
-        data: seed.trackCredits.map((credit) => ({
+        data: seed.trackCredits.map((credit, position) => ({
           trackId: credit.trackId,
           personId: persons.get(credit.person)!,
           roleId: roles.get(credit.role)!,
           billing: credit.billing as CreditBilling,
+          position,
         })),
       });
       await tx.trackOriginal.createMany({

@@ -39,6 +39,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/tracks/{id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** 曲詳細を取得する */
+    get: operations["TracksController_getTrack"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -55,6 +72,87 @@ export interface components {
        * @example 織田信長
        */
       name: string;
+    };
+    TrackOriginal: {
+      /** @example The Beatles */
+      name: string;
+    };
+    TrackCreditPerson: {
+      /** @example 3 */
+      id: number;
+      /** @example John Lennon */
+      name: string;
+    };
+    BilledCredit: {
+      person: components["schemas"]["TrackCreditPerson"];
+      /**
+       * @example primary
+       * @enum {string}
+       */
+      billing: "primary" | "secondary";
+    };
+    RoleCredit: {
+      person: components["schemas"]["TrackCreditPerson"];
+      /**
+       * @example [
+       *       "vocals",
+       *       "harmonica"
+       *     ]
+       */
+      roles: string[];
+    };
+    TrackRelease: {
+      /** @example BE-S-01 */
+      catalogCode: string;
+      /** @example Love Me Do */
+      title: string;
+      /**
+       * @example Single
+       * @enum {string}
+       */
+      format: "Album" | "Single" | "EP";
+      /** @example 1962-10-05 */
+      releaseDate: string;
+      /** @example 1962 */
+      year: number;
+      /** @example Parlophone */
+      label: string;
+      /** @example UK */
+      country: string;
+      /** @example Beatles */
+      category: string;
+      /** @example BE */
+      icon: string;
+      /** @example beatles */
+      path: string;
+    };
+    TrackDetail: {
+      /** @example 10 */
+      id: number;
+      /** @example Love Me Do */
+      title: string;
+      /** @example The Beatles */
+      artist: string;
+      originals: components["schemas"]["TrackOriginal"][];
+      songwriters: components["schemas"]["BilledCredit"][];
+      vocals: components["schemas"]["BilledCredit"][];
+      performers: components["schemas"]["RoleCredit"][];
+      producers: components["schemas"]["BilledCredit"][];
+      engineers: components["schemas"]["BilledCredit"][];
+      artwork: components["schemas"]["RoleCredit"][];
+      filmDirectors: components["schemas"]["BilledCredit"][];
+      mvDirectors: components["schemas"]["BilledCredit"][];
+      release: components["schemas"]["TrackRelease"];
+      /** @example 1 */
+      disc: number;
+      /** @example A */
+      side: string;
+      /** @example 1 */
+      number: number;
+      /** @example 備考 / そのまま */
+      remarks: string;
+      /** @example null */
+      source: string | null;
     };
   };
   responses: never;
@@ -126,6 +224,34 @@ export interface operations {
       };
       /** @description Validation failed */
       400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  TracksController_getTrack: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TrackDetail"];
+        };
+      };
+      /** @description 曲が見つからない */
+      404: {
         headers: {
           [name: string]: unknown;
         };

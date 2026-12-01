@@ -1,0 +1,93 @@
+/**
+ * 曲詳細で返す人物。profile は含めない。
+ */
+export type TrackPerson = {
+  id: number;
+  name: string;
+};
+
+export type Billing = 'primary' | 'secondary';
+
+export type BilledCredit = {
+  person: TrackPerson;
+  billing: Billing;
+};
+
+export type RoleCredit = {
+  person: TrackPerson;
+  roles: string[];
+};
+
+export type TrackCredit = {
+  person: TrackPerson;
+  role: string;
+  billing: Billing;
+};
+
+export type ReleaseCredit = {
+  person: TrackPerson;
+  role: string;
+};
+
+/**
+ * Repository が返す、テーブルの1曲。並びは seed の順。
+ */
+export type TrackRecord = {
+  id: number;
+  title: string;
+  artist: string;
+  disc: number;
+  side: string;
+  number: number;
+  remarks: string;
+  source: string;
+  originals: { name: string }[];
+  credits: TrackCredit[];
+  release: {
+    catalogCode: string;
+    title: string;
+    format: 'Album' | 'Single' | 'EP';
+    releaseDate: Date;
+    label: string;
+    country: string;
+    category: string;
+    icon: string;
+    path: string;
+    artwork: ReleaseCredit[];
+  };
+};
+
+/**
+ * GET /tracks/:id のレスポンス。形は docs/track-detail.md。
+ */
+export type TrackDetail = {
+  id: number;
+  title: string;
+  artist: string;
+  originals: { name: string }[];
+  songwriters: BilledCredit[];
+  vocals: BilledCredit[];
+  performers: RoleCredit[];
+  producers: BilledCredit[];
+  engineers: BilledCredit[];
+  artwork: RoleCredit[];
+  filmDirectors: BilledCredit[];
+  mvDirectors: BilledCredit[];
+  release: {
+    catalogCode: string;
+    title: string;
+    format: 'Album' | 'Single' | 'EP';
+    releaseDate: string;
+    year: number;
+    label: string;
+    country: string;
+    category: string;
+    icon: string;
+    path: string;
+  };
+  disc: number;
+  side: string;
+  number: number;
+  remarks: string;
+  source: string | null;
+};
