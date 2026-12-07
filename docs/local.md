@@ -17,7 +17,8 @@ DB の公開ポートは `55432` です。このマシンに入っている Post
 | 画面 | http://localhost:3000 |
 | API | http://localhost:3001/ |
 | 人物一覧 | http://localhost:3001/persons |
-| 曲詳細 | http://localhost:3001/tracks/1 |
+| 曲詳細 API | http://localhost:3001/tracks/1 |
+| 曲詳細の画面 | http://localhost:3000/track/1 |
 | Swagger | http://localhost:3001/api |
 | DB | localhost:55432 |
 
