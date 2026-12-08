@@ -14,6 +14,7 @@ vi.mock("../api/track-api", async () => {
     ...actual,
     trackApi: {
       getById: vi.fn(),
+      getCount: vi.fn(),
     },
   };
 });
@@ -21,6 +22,8 @@ vi.mock("../api/track-api", async () => {
 describe("useTrack", () => {
   beforeEach(() => {
     vi.mocked(trackApi.getById).mockReset();
+    vi.mocked(trackApi.getCount).mockReset();
+    vi.mocked(trackApi.getCount).mockResolvedValue(370);
   });
 
   it("成功時に曲を設定する", async () => {
@@ -34,6 +37,7 @@ describe("useTrack", () => {
 
     expect(result.current.error).toBeNull();
     expect(result.current.track).toEqual(coverTrack);
+    expect(result.current.total).toBe(370);
   });
 
   it("404のときは曲がない状態にする", async () => {

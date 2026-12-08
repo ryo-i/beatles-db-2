@@ -39,6 +39,40 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/tracks": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** 曲一覧を取得する */
+    get: operations["TracksController_getTracks"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/tracks/count": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** 曲数を取得する */
+    get: operations["TracksController_getTrackCount"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/tracks/{id}": {
     parameters: {
       query?: never;
@@ -72,6 +106,57 @@ export interface components {
        * @example 織田信長
        */
       name: string;
+    };
+    TrackListRelease: {
+      /** @example Love Me Do */
+      title: string;
+      /**
+       * @example Single
+       * @enum {string}
+       */
+      format: "Album" | "Single" | "EP";
+      /** @example 1962 */
+      year: number;
+      /** @example BE-S-01 */
+      catalogCode: string;
+      /** @example BE */
+      icon: string;
+      /** @example beatles */
+      path: string;
+      /** @example Beatles */
+      category: string;
+    };
+    TrackListItem: {
+      /** @example 10 */
+      id: number;
+      /** @example Love Me Do */
+      title: string;
+      /** @example The Beatles */
+      artist: string;
+      /** @example 1 */
+      number: number;
+      release: components["schemas"]["TrackListRelease"];
+    };
+    TrackList: {
+      /** @example 370 */
+      total: number;
+      /** @example 1 */
+      page: number;
+      /** @example 50 */
+      pageSize: number;
+      /**
+       * @example [
+       *       1962,
+       *       1963
+       *     ]
+       */
+      years: number[];
+      formats: ("Album" | "Single" | "EP")[];
+      tracks: components["schemas"]["TrackListItem"][];
+    };
+    TrackCount: {
+      /** @example 370 */
+      total: number;
     };
     TrackOriginal: {
       /** @example The Beatles */
@@ -228,6 +313,54 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  TracksController_getTracks: {
+    parameters: {
+      query?: {
+        /** @description releases.path */
+        category?: string;
+        year?: number;
+        format?: "Album" | "Single" | "EP";
+        /** @description 曲名、アーティスト、収録作品名、オリジナル、人物、役割、レーベル、国、備考 */
+        q?: string;
+        person?: string;
+        role?: string;
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TrackList"];
+        };
+      };
+    };
+  };
+  TracksController_getTrackCount: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TrackCount"];
+        };
       };
     };
   };

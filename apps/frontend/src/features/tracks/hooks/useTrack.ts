@@ -4,6 +4,7 @@ import type { TrackDetail } from "../types/track";
 
 export const useTrack = (id: string) => {
   const [track, setTrack] = useState<TrackDetail | null>(null);
+  const [total, setTotal] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<"missing" | "error" | null>(null);
 
@@ -12,6 +13,7 @@ export const useTrack = (id: string) => {
 
     if (!isTrackId(id)) {
       setTrack(null);
+      setTotal(null);
       setError("missing");
       setLoading(false);
       return;
@@ -21,16 +23,21 @@ export const useTrack = (id: string) => {
       setLoading(true);
       setError(null);
       try {
-        const data = await trackApi.getById(id);
+        const [data, count] = await Promise.all([
+          trackApi.getById(id),
+          trackApi.getCount().catch(() => null),
+        ]);
         if (!active) {
           return;
         }
         setTrack(data);
+        setTotal(count);
       } catch (fetchError) {
         if (!active) {
           return;
         }
         setTrack(null);
+        setTotal(null);
         setError(
           fetchError instanceof TrackNotFoundError ? "missing" : "error",
         );
@@ -48,5 +55,5 @@ export const useTrack = (id: string) => {
     };
   }, [id]);
 
-  return { track, loading, error };
+  return { track, total, loading, error };
 };

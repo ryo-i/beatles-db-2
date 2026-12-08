@@ -26,6 +26,23 @@ describe('API (e2e)', () => {
           }
           return trackRow();
         }),
+        count: jest.fn().mockResolvedValue(1),
+        findMany: jest.fn().mockImplementation((args) => {
+          if (args.select?.id) {
+            return [listRow()];
+          }
+          if (args.select?.release?.select?.releaseDate) {
+            return [
+              {
+                release: {
+                  format: 'Single',
+                  releaseDate: new Date('1962-10-05T00:00:00.000Z'),
+                },
+              },
+            ];
+          }
+          return [listRow()];
+        }),
       },
       $connect: jest.fn(),
       $disconnect: jest.fn(),
@@ -79,6 +96,51 @@ describe('API (e2e)', () => {
 
   it('/persons (POST) should validate body', () => {
     return request(app.getHttpServer()).post('/persons').send({}).expect(400);
+  });
+
+  it('/tracks (GET) filters person and role together', () => {
+    return request(app.getHttpServer())
+      .get('/tracks')
+      .query({ person: 'John Lennon', role: 'vocal', year: 1962 })
+      .expect(200)
+      .expect({
+        total: 1,
+        page: 1,
+        pageSize: 50,
+        years: [1962],
+        formats: ['Single'],
+        tracks: [
+          {
+            id: 10,
+            title: 'Love Me Do',
+            artist: 'The Beatles',
+            number: 1,
+            release: {
+              title: 'Love Me Do',
+              format: 'Single',
+              year: 1962,
+              catalogCode: 'BE-S-01',
+              icon: 'BE',
+              path: 'beatles',
+              category: 'Beatles',
+            },
+          },
+        ],
+      });
+  });
+
+  it('/tracks (GET) returns 400 when format is unknown', () => {
+    return request(app.getHttpServer())
+      .get('/tracks')
+      .query({ format: 'Cassette' })
+      .expect(400);
+  });
+
+  it('/tracks/count (GET)', () => {
+    return request(app.getHttpServer())
+      .get('/tracks/count')
+      .expect(200)
+      .expect({ total: 1 });
   });
 
   it('/tracks/:id (GET)', () => {
@@ -147,6 +209,24 @@ describe('API (e2e)', () => {
     return request(app.getHttpServer()).get('/tracks/abc').expect(400);
   });
 });
+
+function listRow() {
+  return {
+    id: 10,
+    title: 'Love Me Do',
+    artist: 'The Beatles',
+    number: 1,
+    release: {
+      title: 'Love Me Do',
+      format: 'Single',
+      releaseDate: new Date('1962-10-05T00:00:00.000Z'),
+      catalogCode: 'BE-S-01',
+      icon: 'BE',
+      path: 'beatles',
+      category: 'Beatles',
+    },
+  };
+}
 
 function person(id: number, name: string) {
   return { id, name, profile: 'hidden' };

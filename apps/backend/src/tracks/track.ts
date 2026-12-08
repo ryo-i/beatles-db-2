@@ -91,3 +91,38 @@ export type TrackDetail = {
   remarks: string;
   source: string | null;
 };
+
+export type TrackListQuery = {
+  category?: string;
+  year?: number;
+  format?: 'Album' | 'Single' | 'EP';
+  q?: string;
+  person?: string;
+  role?: string;
+  page: number;
+};
+
+export type TrackListItem = {
+  id: number;
+  title: string;
+  artist: string;
+  number: number;
+  release: {
+    title: string;
+    format: 'Album' | 'Single' | 'EP';
+    year: number;
+    catalogCode: string;
+    icon: string;
+    path: string;
+    category: string;
+  };
+};
+
+export type TrackList = {
+  total: number;
+  page: number;
+  pageSize: number;
+  years: number[];
+  formats: Array<'Album' | 'Single' | 'EP'>;
+  tracks: TrackListItem[];
+};

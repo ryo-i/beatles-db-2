@@ -5,6 +5,8 @@ import {
   RoleCredit,
   TrackCredit,
   TrackDetail,
+  TrackList,
+  TrackListQuery,
   TrackRecord,
 } from './track';
 
@@ -30,6 +32,21 @@ export class TracksService {
       throw new NotFoundException('Track not found');
     }
     return toDetail(track);
+  }
+
+  /**
+   * 曲一覧を絞って返します。条件は同時に適用します。
+   * 人物と役割は、同じクレジットにあるときだけ残します。
+   */
+  async getTracks(query: TrackListQuery): Promise<TrackList> {
+    return await this.tracksRepository.findList(query);
+  }
+
+  /**
+   * 曲数を返します。前後の曲の端を画面が決めるために使います。
+   */
+  async countTracks(): Promise<number> {
+    return await this.tracksRepository.countTracks();
   }
 }
 

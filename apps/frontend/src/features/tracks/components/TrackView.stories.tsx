@@ -22,3 +22,10 @@ export const SameOriginal: Story = {
     track: beatlesTrack,
   },
 };
+
+export const LastTrack: Story = {
+  args: {
+    track: { ...beatlesTrack, id: 370, title: "Why" },
+    total: 370,
+  },
+};

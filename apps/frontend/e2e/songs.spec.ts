@@ -1,0 +1,41 @@
+import { test, expect } from "@playwright/test";
+
+test("曲一覧をカテゴリで絞り込んで曲詳細へ進める", async ({ page }) => {
+  await page.route("**/tracks?**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        total: 1,
+        page: 1,
+        pageSize: 50,
+        years: [1962],
+        formats: ["Single"],
+        tracks: [
+          {
+            id: 3,
+            title: "Love Me Do",
+            artist: "The Beatles",
+            number: 1,
+            release: {
+              title: "Love Me Do",
+              format: "Single",
+              year: 1962,
+              catalogCode: "BE-S-01",
+              icon: "BE",
+              path: "beatles",
+              category: "Beatles",
+            },
+          },
+        ],
+      }),
+    });
+  });
+
+  await page.goto("/songs?category=beatles");
+
+  await expect(page.getByRole("heading", { name: "Beatles" })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "1 Love Me Do" }),
+  ).toHaveAttribute("href", "/track/3");
+});

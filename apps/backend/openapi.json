@@ -77,6 +77,113 @@
         "tags": ["persons"]
       }
     },
+    "/tracks": {
+      "get": {
+        "operationId": "TracksController_getTracks",
+        "parameters": [
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "releases.path",
+            "schema": {
+              "example": "beatles",
+              "type": "string"
+            }
+          },
+          {
+            "name": "year",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 1962,
+              "type": "number"
+            }
+          },
+          {
+            "name": "format",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["Album", "Single", "EP"]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "曲名、アーティスト、収録作品名、オリジナル、人物、役割、レーベル、国、備考",
+            "schema": {
+              "example": "Love",
+              "type": "string"
+            }
+          },
+          {
+            "name": "person",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "John Lennon",
+              "type": "string"
+            }
+          },
+          {
+            "name": "role",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "vocal",
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackList"
+                }
+              }
+            }
+          }
+        },
+        "summary": "曲一覧を取得する",
+        "tags": ["tracks"]
+      }
+    },
+    "/tracks/count": {
+      "get": {
+        "operationId": "TracksController_getTrackCount",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackCount"
+                }
+              }
+            }
+          }
+        },
+        "summary": "曲数を取得する",
+        "tags": ["tracks"]
+      }
+    },
     "/tracks/{id}": {
       "get": {
         "operationId": "TracksController_getTrack",
@@ -145,6 +252,122 @@
           }
         },
         "required": ["name"]
+      },
+      "TrackListRelease": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Love Me Do"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["Album", "Single", "EP"],
+            "example": "Single"
+          },
+          "year": {
+            "type": "number",
+            "example": 1962
+          },
+          "catalogCode": {
+            "type": "string",
+            "example": "BE-S-01"
+          },
+          "icon": {
+            "type": "string",
+            "example": "BE"
+          },
+          "path": {
+            "type": "string",
+            "example": "beatles"
+          },
+          "category": {
+            "type": "string",
+            "example": "Beatles"
+          }
+        },
+        "required": [
+          "title",
+          "format",
+          "year",
+          "catalogCode",
+          "icon",
+          "path",
+          "category"
+        ]
+      },
+      "TrackListItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 10
+          },
+          "title": {
+            "type": "string",
+            "example": "Love Me Do"
+          },
+          "artist": {
+            "type": "string",
+            "example": "The Beatles"
+          },
+          "number": {
+            "type": "number",
+            "example": 1
+          },
+          "release": {
+            "$ref": "#/components/schemas/TrackListRelease"
+          }
+        },
+        "required": ["id", "title", "artist", "number", "release"]
+      },
+      "TrackList": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "example": 370
+          },
+          "page": {
+            "type": "number",
+            "example": 1
+          },
+          "pageSize": {
+            "type": "number",
+            "example": 50
+          },
+          "years": {
+            "example": [1962, 1963],
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "formats": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["Album", "Single", "EP"]
+            }
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackListItem"
+            }
+          }
+        },
+        "required": ["total", "page", "pageSize", "years", "formats", "tracks"]
+      },
+      "TrackCount": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "example": 370
+          }
+        },
+        "required": ["total"]
       },
       "TrackOriginal": {
         "type": "object",

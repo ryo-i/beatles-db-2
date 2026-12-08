@@ -1,22 +1,26 @@
 import React from "react";
+import { songListHref, songListPath } from "../song-list-href";
 import type { BilledCredit, RoleCredit, TrackDetail } from "../types/track";
 
 type TrackViewProps = {
   track: TrackDetail;
+  total?: number | null;
 };
 
 const linkClass = "text-[#A63744] underline-offset-2 hover:underline";
 
-const billedNames = (credits: BilledCredit[]) => {
+const billedLinks = (credits: BilledCredit[], role: string) => {
   if (credits.length === 0) {
     return null;
   }
 
-  return credits.map((credit) =>
-    credit.billing === "secondary"
-      ? `（${credit.person.name}）`
-      : credit.person.name,
-  );
+  return credits.map((credit) => ({
+    label:
+      credit.billing === "secondary"
+        ? `（${credit.person.name}）`
+        : credit.person.name,
+    href: songListHref({ person: credit.person.name, role }),
+  }));
 };
 
 const roleLines = (credits: RoleCredit[]) => {
@@ -83,37 +87,71 @@ const ItemList = ({ lines }: { lines: string[] | null }) => {
   return (
     <ul className="space-y-1">
       {lines.map((line, index) => (
-        <li key={`${line}-${index}`}>{line}</li>
+        <li key={`${line}-${index}`}>
+          <a className={linkClass} href={songListHref({ q: line })}>
+            {line}
+          </a>
+        </li>
       ))}
     </ul>
   );
 };
 
-export const TrackView = ({ track }: TrackViewProps) => {
+const LinkList = ({
+  items,
+}: {
+  items: { label: string; href: string }[] | null;
+}) => {
+  if (!items) {
+    return null;
+  }
+
+  return (
+    <ul className="space-y-1">
+      {items.map((item) => (
+        <li key={`${item.href}-${item.label}`}>
+          <a className={linkClass} href={item.href}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+export const TrackView = ({ track, total = null }: TrackViewProps) => {
   const remarks = slashParts(track.remarks);
   const sources = slashParts(track.source);
   const performers = roleLines(track.performers);
   const artwork = roleLines(track.artwork);
   const originals = originalText(track);
-  const songwriters = billedNames(track.songwriters);
-  const vocals = billedNames(track.vocals);
-  const producers = billedNames(track.producers);
-  const engineers = billedNames(track.engineers);
-  const filmDirectors = billedNames(track.filmDirectors);
-  const mvDirectors = billedNames(track.mvDirectors);
+  const songwriters = billedLinks(track.songwriters, "songwriter");
+  const vocals = billedLinks(track.vocals, "vocal");
+  const producers = billedLinks(track.producers, "producer");
+  const engineers = billedLinks(track.engineers, "engineer");
+  const filmDirectors = billedLinks(track.filmDirectors, "film director");
+  const mvDirectors = billedLinks(track.mvDirectors, "mv director");
   const previousId = track.id > 1 ? track.id - 1 : null;
+  const hasNext = total == null || track.id < total;
 
   return (
     <article className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
       <nav aria-label="パンくず">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-stone-500">
           <li>
-            <a className={linkClass} href="/">
+            <a className={linkClass} href={songListPath}>
               Home
             </a>
           </li>
           <li aria-hidden="true">/</li>
-          <li>{track.release.category}</li>
+          <li>
+            <a
+              className={linkClass}
+              href={songListHref({ category: track.release.path })}
+            >
+              {track.release.category}
+            </a>
+          </li>
           <li aria-hidden="true">/</li>
           <li className="text-stone-800">{track.title}</li>
         </ol>
@@ -134,37 +172,83 @@ export const TrackView = ({ track }: TrackViewProps) => {
           {originals ? <ItemList lines={originals} /> : null}
         </InfoRow>
         <InfoRow label="作者">
-          {songwriters ? <ItemList lines={songwriters} /> : null}
+          {songwriters ? <LinkList items={songwriters} /> : null}
         </InfoRow>
         <InfoRow label="リードボーカル">
-          {vocals ? <ItemList lines={vocals} /> : null}
+          {vocals ? <LinkList items={vocals} /> : null}
         </InfoRow>
         <InfoRow label="演奏">
-          {performers ? <ItemList lines={performers} /> : null}
+          {performers ? (
+            <ul className="space-y-1">
+              {track.performers.map((credit) => (
+                <li key={credit.person.id}>
+                  <a
+                    className={linkClass}
+                    href={songListHref({ person: credit.person.name })}
+                  >
+                    {credit.person.name}
+                  </a>
+                  {`: ${credit.roles.join(", ")}`}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </InfoRow>
         <InfoRow label="プロデューサー">
-          {producers ? <ItemList lines={producers} /> : null}
+          {producers ? <LinkList items={producers} /> : null}
         </InfoRow>
         <InfoRow label="エンジニア">
-          {engineers ? <ItemList lines={engineers} /> : null}
+          {engineers ? <LinkList items={engineers} /> : null}
         </InfoRow>
         <InfoRow label="アートワーク">
-          {artwork ? <ItemList lines={artwork} /> : null}
+          {artwork ? (
+            <ul className="space-y-1">
+              {track.artwork.map((credit) => (
+                <li key={credit.person.id}>
+                  <a
+                    className={linkClass}
+                    href={songListHref({ person: credit.person.name })}
+                  >
+                    {credit.person.name}
+                  </a>
+                  {`: ${credit.roles.join(", ")}`}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </InfoRow>
         <InfoRow label="ディレクター（映画）">
-          {filmDirectors ? <ItemList lines={filmDirectors} /> : null}
+          {filmDirectors ? <LinkList items={filmDirectors} /> : null}
         </InfoRow>
         <InfoRow label="ディレクター（MV）">
-          {mvDirectors ? <ItemList lines={mvDirectors} /> : null}
+          {mvDirectors ? <LinkList items={mvDirectors} /> : null}
         </InfoRow>
         <InfoRow label="収録作品">
-          {`${track.release.title}（${track.release.catalogCode}、${track.release.format}）`}
+          <a
+            className={linkClass}
+            href={songListHref({ q: track.release.title })}
+          >
+            {track.release.title}
+          </a>
+          {`（${track.release.catalogCode}、`}
+          <a
+            className={linkClass}
+            href={songListHref({ format: track.release.format })}
+          >
+            {track.release.format}
+          </a>
+          ）
         </InfoRow>
         <InfoRow label="曲順">
           {`No. ${track.number}（Disc ${track.disc}, Side ${track.side}）`}
         </InfoRow>
         <InfoRow label="発売日">
-          {`${track.release.releaseDate}（${track.release.year}年）`}
+          <a
+            className={linkClass}
+            href={songListHref({ year: track.release.year })}
+          >
+            {`${track.release.releaseDate}（${track.release.year}年）`}
+          </a>
         </InfoRow>
         <InfoRow label="レーベル">
           {`${track.release.label}（${track.release.country}）`}
@@ -209,9 +293,13 @@ export const TrackView = ({ track }: TrackViewProps) => {
         ) : (
           <span className="text-stone-400">◀ 前の曲</span>
         )}
-        <a className={linkClass} href={`/track/${track.id + 1}`}>
-          次の曲 ▶
-        </a>
+        {hasNext ? (
+          <a className={linkClass} href={`/track/${track.id + 1}`}>
+            次の曲 ▶
+          </a>
+        ) : (
+          <span className="text-stone-400">次の曲 ▶</span>
+        )}
       </nav>
     </article>
   );

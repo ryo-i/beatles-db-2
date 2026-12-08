@@ -10,7 +10,7 @@ type TrackProps = {
 };
 
 const Track = ({ id }: TrackProps) => {
-  const { track, loading, error } = useTrack(id);
+  const { track, total, loading, error } = useTrack(id);
 
   if (loading) {
     return <TrackStatus tone="loading" />;
@@ -24,7 +24,7 @@ const Track = ({ id }: TrackProps) => {
     return <TrackStatus tone="missing" />;
   }
 
-  return <TrackView track={track} />;
+  return <TrackView track={track} total={total} />;
 };
 
 export default Track;

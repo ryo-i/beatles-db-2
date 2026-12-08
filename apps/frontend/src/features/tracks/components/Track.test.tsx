@@ -86,9 +86,15 @@ describe("TrackView", () => {
       "href",
       "/track/2",
     );
-    expect(screen.getByText("Tony & Beatles")).toBeInTheDocument();
     expect(
-      screen.getByText("John Lennon: rhythm guitar, backing vocals"),
+      screen.getByRole("link", { name: "Tony & Beatles" }),
+    ).toHaveAttribute("href", "/songs?category=tony-beatles");
+    expect(screen.getByRole("link", { name: "John Lennon" })).toHaveAttribute(
+      "href",
+      "/songs?person=John+Lennon",
+    );
+    expect(
+      screen.getByText(/rhythm guitar, backing vocals/),
     ).toBeInTheDocument();
   });
 
@@ -98,15 +104,28 @@ describe("TrackView", () => {
     expect(screen.queryByText("オリジナル：")).not.toBeInTheDocument();
     expect(screen.queryByText("出典：")).not.toBeInTheDocument();
     expect(screen.queryByText("備考：")).not.toBeInTheDocument();
-    expect(screen.getByText("Paul McCartney").tagName).toBe("LI");
-    expect(screen.getByText("（John Lennon）").tagName).toBe("LI");
     expect(
-      screen.getByText("John Lennon: vocals, harmonica"),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Robert Freeman: photography")).toBeInTheDocument();
+      screen.getByRole("link", { name: "Paul McCartney" }),
+    ).toHaveAttribute("href", "/songs?person=Paul+McCartney&role=vocal");
+    expect(
+      screen.getByRole("link", { name: "（John Lennon）" }),
+    ).toHaveAttribute("href", "/songs?person=John+Lennon&role=vocal");
+    expect(screen.getByText(/vocals, harmonica/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Robert Freeman" }),
+    ).toHaveAttribute("href", "/songs?person=Robert+Freeman");
     expect(screen.getByRole("link", { name: /前の曲/ })).toHaveAttribute(
       "href",
       "/track/9",
     );
+  });
+
+  it("最後の曲では次の曲を押せない", () => {
+    render(<TrackView track={{ ...beatlesTrack, id: 370 }} total={370} />);
+
+    expect(
+      screen.queryByRole("link", { name: /次の曲/ }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText(/次の曲/)).toBeInTheDocument();
   });
 });

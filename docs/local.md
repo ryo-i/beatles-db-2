@@ -17,7 +17,10 @@ DB の公開ポートは `55432` です。このマシンに入っている Post
 | 画面 | http://localhost:3000 |
 | API | http://localhost:3001/ |
 | 人物一覧 | http://localhost:3001/persons |
+| 曲一覧 API | http://localhost:3001/tracks |
+| 曲数 API | http://localhost:3001/tracks/count |
 | 曲詳細 API | http://localhost:3001/tracks/1 |
+| 曲一覧の画面 | http://localhost:3000/songs |
 | 曲詳細の画面 | http://localhost:3000/track/1 |
 | Swagger | http://localhost:3001/api |
 | DB | localhost:55432 |
@@ -67,4 +70,4 @@ npm run storybook
 
 - URL: `http://localhost:6006`
 - 実行場所はリポジトリのルートです
-- 登録している Story は `PersonsView` と `PersonsStatus` です
+- 登録している Story は `PersonsView`、`PersonsStatus`、`TrackView`、`TrackStatus`、`TrackListView` です

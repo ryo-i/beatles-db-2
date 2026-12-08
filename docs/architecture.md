@@ -1,6 +1,6 @@
 # アーキテクチャ
 
-いま動いている画面は、人物の一覧と、曲詳細 `/track/:id` です。曲詳細の読み取りは `GET /tracks/:id` です。曲のテーブルは Prisma にあり、370曲は `data/seed/` から入ります。今後の曲データは `data/seed/` を直します。`data/data.json` は初期のスプシの書き出しです。実装の順番は [plan.md](plan.md) です。
+いま動いている画面は、人物の見本、曲一覧 `/songs`、曲詳細 `/track/:id` です。曲一覧は `GET /tracks`、曲数は `GET /tracks/count`、曲詳細は `GET /tracks/:id` です。曲のテーブルは Prisma にあり、370曲は `data/seed/` から入ります。今後の曲データは `data/seed/` を直します。`data/data.json` は初期のスプシの書き出しです。実装の順番は [plan.md](plan.md) です。
 
 ## バックエンド
 
@@ -20,24 +20,29 @@ PersonsController → PersonsService → PersonsRepository → Prisma
 
 ## フロントエンド
 
-Next.js の App Router はルーティングと metadata（OGP）に使います。人物一覧と曲詳細の中身は、ブラウザから API を呼びます。画面の機能は `features/persons/` と `features/tracks/` にまとめます。
+Next.js の App Router はルーティングと metadata（OGP）に使います。人物一覧、曲一覧、曲詳細の中身は、ブラウザから API を呼びます。画面の機能は `features/persons/` と `features/tracks/` にまとめます。
 
-`#A63744` はリンクだけに使う。見出しと本文は濃い色にする。
+`#A63744` は曲名、サイト内の案内、選択中のカテゴリに使う。一覧の年と format は灰色のタグ、収録作品名とアーティストは濃い色の下線にする。見出しと本文は濃い色にする。
 
 ```
 Page → Feature（Component / Hook / API） → 共通 axios クライアント
 ```
 
 - `app/page.tsx` : ページ（Server Component）。`@/features/persons` から `Persons` を呼ぶ
-- `app/track/layout.tsx` : 曲ページのヘッダーとフッター
+- `components/SiteFrame.tsx` : 曲一覧と曲詳細で使うヘッダー、検索、フッター
+- `app/songs/page.tsx` : 曲一覧。カテゴリ、年、format、フリーワード、人物と役割は URL のクエリにして、ブラウザから `GET /tracks` を呼ぶ
+- `app/track/layout.tsx` : 曲ページ。中身は `SiteFrame`
 - `app/track/[id]/page.tsx` : 曲詳細。`generateMetadata` が `GET /tracks/:id` から title と description を取る。中身は `@/features/tracks` の `Track`
-- `features/tracks/index.ts` : 曲詳細 feature の公開口。`"use client"` の境界にする
-- `features/tracks/components/Track.tsx` : データ取得を持つラッパー
+- `features/tracks/index.ts` : 曲 feature の公開口。`"use client"` の境界にする
+- `features/tracks/components/Track.tsx` : 曲詳細の取得を持つラッパー
+- `features/tracks/components/TrackList.tsx` : 曲一覧の取得を持つラッパー
 - `features/tracks/components/TrackStatus.tsx` : loading、error、曲がないとき
-- `features/tracks/components/TrackView.tsx` : 表示専用。Storybook で使う
-- `features/tracks/hooks/useTrack.ts` : データ取得
-- `features/tracks/api/track-api.ts` : `GET /tracks/:id`
-- `features/tracks/types/track.ts` : 生成型から `TrackDetail` を再エクスポート
+- `features/tracks/components/TrackView.tsx` : 曲詳細の表示。Storybook で使う
+- `features/tracks/components/TrackListView.tsx` : 曲一覧の表示。Storybook で使う
+- `features/tracks/hooks/useTrack.ts` : 曲詳細の取得
+- `features/tracks/hooks/useTrackList.ts` : 曲一覧の取得
+- `features/tracks/api/track-api.ts` : `GET /tracks`、`GET /tracks/count`、`GET /tracks/:id`。フリーワードは曲名、アーティスト、収録作品名、オリジナル、人物、役割、レーベル、国、備考を見る
+- `features/tracks/types/track.ts` : 生成型から `TrackDetail` と `TrackList` を再エクスポート
 - `features/persons/index.ts` : feature の公開口。`"use client"` の境界にし、ページ本体は Server Component のままにする
 - `features/persons/components/Persons.tsx` : データ取得を持つラッパー
 - `features/persons/components/PersonsStatus.tsx` : loading と error の表示

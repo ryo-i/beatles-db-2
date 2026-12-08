@@ -1,6 +1,6 @@
 import axios from "axios";
 import { apiClient } from "@/lib/api-client";
-import type { TrackDetail } from "../types/track";
+import type { TrackCount, TrackDetail, TrackList } from "../types/track";
 
 export class TrackNotFoundError extends Error {
   constructor() {
@@ -22,5 +22,15 @@ export const trackApi = {
       }
       throw error;
     }
+  },
+
+  getList: async (params: URLSearchParams): Promise<TrackList> => {
+    const response = await apiClient.get<TrackList>("/tracks", { params });
+    return response.data;
+  },
+
+  getCount: async (): Promise<number> => {
+    const response = await apiClient.get<TrackCount>("/tracks/count");
+    return response.data.total;
   },
 };
