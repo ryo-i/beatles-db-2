@@ -4,7 +4,7 @@
 
 ## バックエンドの Jest
 
-seed の紐づきのように、HTTP の入口が無い変更は単体だけにする。`src/**/*.spec.ts` の `npm test` で走る。`data.json` を分けた結果との一致は `npm run test:reconcile --workspace=apps/backend` だけで、毎回の単体テストでは走らない。
+seed の紐づきのように、HTTP の入口が無い変更は単体だけにする。`src/**/*.spec.ts` と `prisma/discography` の単体は `npm test` で走る。`data.json` を分けた結果との一致は `npm run test:reconcile --workspace=apps/backend` だけで、毎回の単体テストでは走らない。
 
 HTTP の API を足すときと、URL、返す JSON、ステータスを変えるときは、単体と E2E の両方を書く。単体は Controller や Service の規則を見る。E2E は `apps/backend/test/` で、アプリを起動してそのルートのステータスと JSON を見る。Prisma はモックし、実データベースには繋がない。人物 API がこの形である。絞り込みの単体は、クレジットの表ごとに例を1つ入れる。`track_persons` だけの期待値では、`release_persons` のアートワークが 0 件でも通る。
 

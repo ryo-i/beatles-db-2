@@ -18,6 +18,8 @@ TracksController → TracksService → TracksRepository → Prisma
 - `app.controller.ts` : ルートメッセージ
 - `common/filters/global-exception.filter.ts` : 共通の例外処理
 
+`data/seed/` の読み取りと紐づきの確認は、`src` の外の `apps/backend/prisma/discography/` です。起動中の API は使いません。今後の seed の読み取りも、`src` に置かず `apps/backend/prisma/` に置きます。
+
 ## フロントエンド
 
 Next.js の App Router はルーティングと metadata（OGP）に使います。曲一覧、曲詳細の中身は、ブラウザから API を呼びます。About は `content/about.md` を表示し、API は呼びません。画面の機能は `features/tracks/` と `features/about/` にまとめます。feature をまたぐ UI は `components` に置き、そこから feature を import しません。`features` 同士は import しません。ページは各 feature の `index` だけを使います。サーバーで metadata を取るときだけ、`"use client"` の外にある API を直接 import します。

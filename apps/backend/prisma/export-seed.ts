@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
-import { parseRows } from '../src/discography/parse-data';
-import { readSheet, SEED_FILES, toSeed } from '../src/discography/seed-data';
+import { parseRows } from './discography/parse-data';
+import { readSheet, SEED_FILES, toSeed } from './discography/seed-data';
 
 const dataDir = join(__dirname, '../../../data');
 const seedDir = join(dataDir, 'seed');
