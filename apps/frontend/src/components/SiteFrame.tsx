@@ -12,9 +12,15 @@ export const SiteFrame = ({ children }: { children: React.ReactNode }) => {
           <p className="mt-2 text-sm leading-6 text-stone-600">
             ビートルズが結成から解散までにリリースした楽曲（1961〜1970年）のデータベース
           </p>
-          <nav aria-label="サイト" className="mt-3 text-sm">
+          <nav
+            aria-label="サイト"
+            className="mt-3 flex justify-center gap-3 text-sm"
+          >
             <a className={linkClass} href={songListPath}>
               Home
+            </a>
+            <a className={linkClass} href="/about">
+              About
             </a>
           </nav>
           <form action={songListPath} className="mt-4 flex justify-center">

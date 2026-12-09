@@ -1,6 +1,6 @@
 # アーキテクチャ
 
-いま動いている画面は、人物の見本、曲一覧 `/songs`、曲詳細 `/track/:id` です。曲一覧は `GET /tracks`、曲数は `GET /tracks/count`、曲詳細は `GET /tracks/:id` です。曲のテーブルは Prisma にあり、370曲は `data/seed/` から入ります。今後の曲データは `data/seed/` を直します。`data/data.json` は初期のスプシの書き出しです。実装の順番は [plan.md](plan.md) です。
+いま動いている画面は、人物の見本、曲一覧 `/songs`、曲詳細 `/track/:id`、About `/about` です。曲一覧は `GET /tracks`、曲数は `GET /tracks/count`、曲詳細は `GET /tracks/:id` です。曲のテーブルは Prisma にあり、370曲は `data/seed/` から入ります。今後の曲データは `data/seed/` を直します。`data/data.json` は初期のスプシの書き出しです。実装の順番は [plan.md](plan.md) です。
 
 ## バックエンド
 
@@ -20,7 +20,7 @@ PersonsController → PersonsService → PersonsRepository → Prisma
 
 ## フロントエンド
 
-Next.js の App Router はルーティングと metadata（OGP）に使います。人物一覧、曲一覧、曲詳細の中身は、ブラウザから API を呼びます。画面の機能は `features/persons/` と `features/tracks/` にまとめます。feature をまたぐ UI は `components` に置き、そこから feature を import しません。`features` 同士は import しません。ページは各 feature の `index` だけを使います。サーバーで metadata を取るときだけ、`"use client"` の外にある API を直接 import します。
+Next.js の App Router はルーティングと metadata（OGP）に使います。人物一覧、曲一覧、曲詳細の中身は、ブラウザから API を呼びます。About は `content/about.md` を表示し、API は呼びません。画面の機能は `features/persons/`、`features/tracks/`、`features/about/` にまとめます。feature をまたぐ UI は `components` に置き、そこから feature を import しません。`features` 同士は import しません。ページは各 feature の `index` だけを使います。サーバーで metadata を取るときだけ、`"use client"` の外にある API を直接 import します。
 
 `#A63744` は曲名、サイト内の案内、選択中のカテゴリに使う。一覧の年と format は灰色のタグ、収録作品名とアーティストは濃い色の下線にする。見出しと本文は濃い色にする。
 
@@ -29,8 +29,13 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 ```
 
 - `app/page.tsx` : ページ（Server Component）。`@/features/persons` から `Persons` を呼ぶ
-- `components/SiteFrame.tsx` : 曲一覧と曲詳細で使うヘッダー、検索、フッター
+- `components/SiteFrame.tsx` : 曲一覧、曲詳細、About で使うヘッダー、検索、フッター
 - `app/songs/page.tsx` : 曲一覧。カテゴリ、年、format、フリーワード、人物と役割は URL のクエリにして、ブラウザから `GET /tracks` を呼ぶ
+- `app/about/layout.tsx` : About。中身は `SiteFrame`
+- `app/about/page.tsx` : 固定ページ。`content/about.md` を読み、API は呼ばない。title と description は metadata に書く
+- `content/about.md` : About の文章
+- `features/about/index.ts` : About の公開口。`"use client"` の境界にする
+- `features/about/components/AboutArticle.tsx` : Markdown の表示。`react-markdown` を使う
 - `app/track/layout.tsx` : 曲ページ。中身は `SiteFrame`
 - `app/track/[id]/page.tsx` : 曲詳細。`generateMetadata` が `GET /tracks/:id` から title と description を取る。中身は `@/features/tracks` の `Track`
 - `features/tracks/index.ts` : 曲 feature の公開口。`"use client"` の境界にする

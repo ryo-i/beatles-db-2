@@ -2,7 +2,7 @@
 
 2026-11-25 時点の順番です。テーブルの形は [schema.md](schema.md)、列の分け方は [source_table.md](source_table.md)、曲詳細のレスポンスは [track-detail.md](track-detail.md)、公開中のサイトを残す判断は [decision.md](decision.md)、一覧のあとに検討するアイデアは [ideas.md](ideas.md) にあります。
 
-いま動いている画面は、土台の人物一覧、曲一覧 `/songs`、曲詳細 `/track/:id` です。370曲は PostgreSQL に入っています。
+いま動いている画面は、土台の人物一覧、曲一覧 `/songs`、曲詳細 `/track/:id`、About `/about` です。370曲は PostgreSQL に入っています。
 
 ## 先に docs へ書くもの
 
@@ -12,7 +12,7 @@
 
 ## 順番
 
-依存は、テーブル、取り込み、API、画面の順です。API と画面は、曲詳細で先に一周し、そのあと一覧と絞り込みに広げます。終わった段は、このリストの位置のまま `[x]` にします。
+依存は、テーブル、取り込み、API、画面の順です。API と画面は、曲詳細で先に一周し、そのあと一覧と絞り込みに広げます。終わった項目は、このリストの位置のまま `[x]` にします。
 
 - [x] **Next.js と NestJS の土台にする。**
 - [x] **テーブルの形を [schema.md](schema.md) に書く。**
@@ -20,24 +20,24 @@
 - [x] **Prisma のテーブルを schema.md にする。** migration を作る。いまの `Person` は `id` と `name` だけの見本なので、曲の `persons` に差し替える。織田信長、豊臣秀吉、徳川家康の seed は使わない。
 - [x] **370曲をそのテーブルへ入れる。** 取り込みは `data/seed/` を読む。リリースの日付やレーベルは1回だけ書き、曲はカタログ番号で指す。人物、役割、オリジナルの分け方は schema.md に従う。`data/data.json` は、その seed と一致しているかの突合に使う。入った件数と、同じカタログ番号の中で日付やアートワークが割れていないことで確認する。
 - [x] **曲詳細のレスポンスの形を [track-detail.md](track-detail.md) に書く。** URL、返すフィールド、人物と役割をどこまで含めるか。画面の項目は公開中の曲詳細に合わせ、このレスポンスから取る。
-- [x] **曲詳細の読み取り API を NestJS にする。** `TracksController`、`TracksService`、`TracksRepository` の順で、Prisma は Repository だけが使う。公開中の API は JSON をその場で走査しているので、処理の写しではなく、テーブルへの問い合わせにする。曲の登録 API は公開中の画面にないので、この段では作らない。変えたら `npm run generate:api` で OpenAPI の型をフロントへ出す。
+- [x] **曲詳細の読み取り API を NestJS にする。** `TracksController`、`TracksService`、`TracksRepository` の順で、Prisma は Repository だけが使う。公開中の API は JSON をその場で走査しているので、処理の写しではなく、テーブルへの問い合わせにする。曲の登録 API は公開中の画面にないので、この項目では作らない。変えたら `npm run generate:api` で OpenAPI の型をフロントへ出す。
 - [x] **曲詳細の画面を `features/tracks/` に作る。** 置き方はいまの `features/persons/` と同じで、Bulletproof React の feature-based です。ページは App Router、見た目は Tailwind CSS です。Tailwind は土台に入っているので、CSS だけの差し替え作業にはしない。曲ページの title と description は `generateMetadata` でサーバーから取る。動いたパスは architecture.md に追記する。
 - [x] **一覧と絞り込みを同じ形で足す。** カテゴリ、年、format、フリーワード、人物と役割。公開中の一覧は、カテゴリのあと1条件だけです。人物と役割を横断して引くのは、ここでの新しい動作です。一覧はブラウザから API を呼ぶ。
-- [ ] **固定ページを Markdown にする。** About のような文章と案内リンクは、リポジトリの Markdown に書く。API は呼ばない。曲の一覧と詳細は、これまでどおり API から取る。
+- [x] **固定ページを Markdown にする。** About のような文章と案内リンクは、リポジトリの Markdown に書く。API は呼ばない。曲の一覧と詳細は、これまでどおり API から取る。
 - [ ] **人物一覧の見本を外す。** 曲の一覧と詳細が揃ってから、公開中の [beatles-db](https://github.com/ryo-i/beatles-db) の切り替えを考える。それまで公開サイトはそのまま残す。
 
-各段で足すテスト、Swagger、Storybook の範囲は [checks.md](checks.md) にあります。
+各項目で足すテスト、Swagger、Storybook の範囲は [checks.md](checks.md) にあります。
 
-## 3つに分けると、この中に入る
+## 上のリストは、この3つにまとまります
 
 - 370曲を PostgreSQL のテーブルにするのは、Prisma のテーブルと `data/seed/` の取り込みです。`data/data.json` は初期の突合に使いました。以降の修正は seed です。テーブルを作ってから入れます。
 - 公開中の Next.js の API を NestJS のレイヤードアーキテクチャにするのは、曲詳細と一覧の API です。
 - 公開中の画面を Bulletproof の feature にまとめ、styled-components を Tailwind にするのは、曲詳細と一覧の画面です。
 
-このほかに、段の間でやることは次です。
+このほかに、項目のあいだでやることは次です。
 
 - OpenAPI からフロントの型を生成する。API と画面の間に入ります。
 - 取り込み結果を件数で確認する。取り込みの完了条件です。
-- 見本の人物一覧と、戦国大名の seed を外す。最後の段です。
+- 見本の人物一覧と、戦国大名の seed を外す。最後の項目です。
 - 公開サイトの切り替えは、一覧と詳細が揃ったあとです。
 - 一覧のあとで検討するアイデアは [ideas.md](ideas.md) にあります。今の順番には入れません。
