@@ -8,7 +8,7 @@ alwaysApply: true
 詳細は `docs/checks.md`。変更の種類で足すものを決める。毎回すべてを更新しない。
 
 - seed の紐づきのように HTTP が無い変更は、Jest の単体だけ。E2E は足さない。`data.json` との突合は `npm run test:reconcile` だけで、毎回の単体には入れない。
-- HTTP の API を足すか、URL・JSON・ステータスを変えるときは、規則の Jest 単体と、そのルートの Jest E2E を書く。E2E は Prisma をモックし、実 DB には繋がない。
+- HTTP の API を足すか、URL・JSON・ステータスを変えるときは、規則の Jest 単体と、そのルートの Jest E2E を書く。E2E は Prisma をモックし、実 DB には繋がない。絞り込みの単体は、クレジットの表ごとに例を1つ入れる。`track_persons` だけの期待値では、`release_persons` が 0 件でも通る。
 - フロントの部品やフックは Vitest。Playwright は、ユーザーが通る画面の流れを足したときだけ。実行はコミットでは行わず CI が行う。書いた E2E は API を差し替え、起動中の本物の応答は使わず、バックエンドの有無で結果を変えない。
 - `npm run generate:api` は、URL、リクエスト、レスポンス、ステータスが変わったとき。内部実装だけの変更では走らせない。
 - Storybook は、表示専用コンポーネントの見た目や状態が変わったとき。API、seed、データ取得だけでは足さない。

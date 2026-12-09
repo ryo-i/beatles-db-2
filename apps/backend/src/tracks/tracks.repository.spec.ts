@@ -54,61 +54,87 @@ describe('TracksRepository', () => {
             lt: new Date(Date.UTC(1963, 0, 1)),
           },
         },
-        OR: [
-          { title: { contains: 'love', mode: 'insensitive' } },
-          { artist: { contains: 'love', mode: 'insensitive' } },
-          { remarks: { contains: 'love', mode: 'insensitive' } },
+        AND: [
           {
-            originals: {
-              some: { name: { contains: 'love', mode: 'insensitive' } },
-            },
-          },
-          {
-            credits: {
-              some: {
-                person: { name: { contains: 'love', mode: 'insensitive' } },
-              },
-            },
-          },
-          {
-            credits: {
-              some: {
-                role: { name: { contains: 'love', mode: 'insensitive' } },
-              },
-            },
-          },
-          { release: { title: { contains: 'love', mode: 'insensitive' } } },
-          { release: { country: { contains: 'love', mode: 'insensitive' } } },
-          {
-            release: {
-              label: { name: { contains: 'love', mode: 'insensitive' } },
-            },
-          },
-          {
-            release: {
-              credits: {
-                some: {
-                  person: { name: { contains: 'love', mode: 'insensitive' } },
+            OR: [
+              { title: { contains: 'love', mode: 'insensitive' } },
+              { artist: { contains: 'love', mode: 'insensitive' } },
+              { remarks: { contains: 'love', mode: 'insensitive' } },
+              {
+                originals: {
+                  some: { name: { contains: 'love', mode: 'insensitive' } },
                 },
               },
-            },
-          },
-          {
-            release: {
-              credits: {
-                some: {
-                  role: { name: { contains: 'love', mode: 'insensitive' } },
+              {
+                credits: {
+                  some: {
+                    person: {
+                      name: { contains: 'love', mode: 'insensitive' },
+                    },
+                  },
                 },
               },
-            },
+              {
+                credits: {
+                  some: {
+                    role: { name: { contains: 'love', mode: 'insensitive' } },
+                  },
+                },
+              },
+              { release: { title: { contains: 'love', mode: 'insensitive' } } },
+              {
+                release: { country: { contains: 'love', mode: 'insensitive' } },
+              },
+              {
+                release: {
+                  label: { name: { contains: 'love', mode: 'insensitive' } },
+                },
+              },
+              {
+                release: {
+                  credits: {
+                    some: {
+                      person: {
+                        name: { contains: 'love', mode: 'insensitive' },
+                      },
+                    },
+                  },
+                },
+              },
+              {
+                release: {
+                  credits: {
+                    some: {
+                      role: { name: { contains: 'love', mode: 'insensitive' } },
+                    },
+                  },
+                },
+              },
+            ],
+          },
+          {
+            OR: [
+              {
+                credits: {
+                  some: {
+                    person: { name: 'John Lennon' },
+                    role: { name: 'vocal' },
+                  },
+                },
+              },
+              {
+                release: {
+                  credits: {
+                    some: {
+                      person: { name: 'John Lennon' },
+                      role: { name: 'vocal' },
+                    },
+                  },
+                },
+              },
+            ],
           },
         ],
-        credits: {
-          some: {
-            person: { name: 'John Lennon' },
-            role: { name: 'vocal' },
-          },
-        },
       },
     });
   });

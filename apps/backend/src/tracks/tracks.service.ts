@@ -36,7 +36,7 @@ export class TracksService {
 
   /**
    * 曲一覧を絞って返します。条件は同時に適用します。
-   * 人物と役割は、同じクレジットにあるときだけ残します。
+   * 人物と役割は、曲かリリースの同じクレジットにあるときだけ残します。
    */
   async getTracks(query: TrackListQuery): Promise<TrackList> {
     return await this.tracksRepository.findList(query);

@@ -155,18 +155,28 @@ function listWhere(query: TrackListQuery): Prisma.TrackWhereInput {
   if (Object.keys(release).length > 0) {
     where.release = release;
   }
-  if (query.q) {
-    where.OR = textMatches(query.q);
-  }
-  if (query.person || query.role) {
-    where.credits = {
-      some: {
-        ...(query.person ? { person: { name: query.person } } : {}),
-        ...(query.role ? { role: { name: query.role } } : {}),
-      },
-    };
+  const text = query.q ? textMatches(query.q) : undefined;
+  const credits =
+    query.person || query.role ? personRoleMatches(query) : undefined;
+  if (text && credits) {
+    where.AND = [{ OR: text }, { OR: credits }];
+  } else if (text) {
+    where.OR = text;
+  } else if (credits) {
+    where.OR = credits;
   }
   return where;
+}
+
+function personRoleMatches(query: TrackListQuery): Prisma.TrackWhereInput[] {
+  const sameCredit = {
+    ...(query.person ? { person: { name: query.person } } : {}),
+    ...(query.role ? { role: { name: query.role } } : {}),
+  };
+  return [
+    { credits: { some: sameCredit } },
+    { release: { credits: { some: sameCredit } } },
+  ];
 }
 
 function yearsOf(facets: { release: { releaseDate: Date } }[]): number[] {
