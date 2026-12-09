@@ -91,7 +91,7 @@
 
 ### beatles-db-2
 
-beatles-db は Next.js 単体でした。beatles-db-2 は、それを Next.js + NestJS + PostgreSQL にしています。
+いま公開しているリニューアル版です。beatles-db は Next.js 単体でした。beatles-db-2 は、それを Next.js + NestJS + PostgreSQL にしています。
 
 #### ブログ
 
@@ -103,7 +103,7 @@ beatles-db は Next.js 単体でした。beatles-db-2 は、それを Next.js + 
 
 ### beatles-db
 
-公開中のサイトです。
+以前のサイトです。いまは公開していません。
 
 #### ブログ
 
@@ -117,8 +117,7 @@ beatles-db は Next.js 単体でした。beatles-db-2 は、それを Next.js + 
 
 ### イイダリョウ
 
-フロントエンドエンジニア。神奈川に住まう四十路のオジキ。 DTP→Webデザイナーから転向し今に至る。  
-引き続きコツコツの日々。ブログも書いてます。Webづくり やりたい時が 始め時！
+フリーランスエンジニア。営業→DTP&グラフィックデザイン→Webデザイン→Web開発（フロントエンド&バックエンド）。引き続きコツコツの日々。
 
 - [X](https://x.com/idr_zz)
 - [ブログ](https://www.i-ryo.com)
