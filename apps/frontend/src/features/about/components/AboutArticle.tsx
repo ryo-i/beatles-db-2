@@ -11,7 +11,7 @@ export const AboutArticle = ({ markdown }: { markdown: string }) => {
       <ReactMarkdown
         components={{
           h1: ({ children }) => (
-            <h1 className="text-3xl font-bold tracking-tight text-stone-900">
+            <h1 className="mb-6 text-3xl font-bold tracking-tight text-stone-900">
               {children}
             </h1>
           ),

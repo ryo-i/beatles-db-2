@@ -1,46 +1,75 @@
+"use client";
+
 import React from "react";
+import { usePathname } from "next/navigation";
 
 const songListPath = "/";
-const linkClass = "text-[#A63744] underline-offset-2 hover:underline";
+
+const menuItemClass = (current: boolean) =>
+  current
+    ? "block rounded-md border border-[#A63744] bg-[#A63744] px-4 py-1 text-sm font-bold text-white"
+    : "block rounded-md border border-stone-300 bg-white px-4 py-1 text-sm text-stone-700 hover:text-stone-900";
 
 export const SiteFrame = ({ children }: { children: React.ReactNode }) => {
+  const pathname = usePathname();
+  const aboutCurrent = pathname === "/about" || pathname.startsWith("/about/");
+  const homeCurrent = !aboutCurrent;
+
   return (
     <div className="min-h-screen bg-stone-100 text-stone-800">
       <header className="border-t-4 border-[#A63744] bg-stone-200">
-        <div className="mx-auto max-w-3xl px-4 py-8 text-center sm:px-6">
-          <p className="text-2xl font-bold text-stone-900">ビートルズDB</p>
+        <div className="mx-auto max-w-3xl px-4 pb-4 pt-8 sm:px-6">
+          <a
+            href={songListPath}
+            className="text-3xl font-bold text-[#A63744] hover:underline"
+          >
+            ビートルズDB
+          </a>
           <p className="mt-2 text-sm leading-6 text-stone-600">
             ビートルズが結成から解散までにリリースした楽曲（1961〜1970年）のデータベース
           </p>
-          <nav
-            aria-label="サイト"
-            className="mt-3 flex justify-center gap-3 text-sm"
-          >
-            <a className={linkClass} href={songListPath}>
-              Home
-            </a>
-            <a className={linkClass} href="/about">
-              About
-            </a>
-          </nav>
-          <form action={songListPath} className="mt-4 flex justify-center">
-            <input
-              name="q"
-              type="search"
-              aria-label="フリーワード"
-              className="w-52 rounded-l-md border border-stone-400 bg-white px-2 py-1 text-sm text-stone-900"
-            />
-            <button
-              type="submit"
-              className="rounded-r-md border border-stone-500 bg-stone-600 px-3 py-1 text-sm text-white"
-            >
-              検索
-            </button>
-          </form>
+          <div className="mt-4 flex items-center justify-between gap-3">
+            <form action={songListPath} className="flex shrink-0">
+              <input
+                name="q"
+                type="search"
+                aria-label="フリーワード"
+                className="w-32 rounded-l-md border border-stone-400 bg-white px-2 py-1 text-sm text-stone-900 sm:w-52"
+              />
+              <button
+                type="submit"
+                className="rounded-r-md border border-stone-500 bg-stone-600 px-3 py-1 text-sm text-white"
+              >
+                検索
+              </button>
+            </form>
+            <nav aria-label="サイト">
+              <ul className="flex items-center gap-1">
+                <li>
+                  <a
+                    href={songListPath}
+                    aria-current={homeCurrent ? "page" : undefined}
+                    className={menuItemClass(homeCurrent)}
+                  >
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/about"
+                    aria-current={aboutCurrent ? "page" : undefined}
+                    className={menuItemClass(aboutCurrent)}
+                  >
+                    About
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
         </div>
       </header>
       <main>{children}</main>
-      <footer className="px-4 py-8 text-center text-sm text-stone-500">
+      <footer className="bg-stone-200 px-4 py-8 text-center text-sm text-stone-500">
         <p>©️ イイダリョウ</p>
       </footer>
     </div>
