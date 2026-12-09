@@ -88,10 +88,10 @@ describe("TrackView", () => {
     );
     expect(
       screen.getByRole("link", { name: "Tony & Beatles" }),
-    ).toHaveAttribute("href", "/songs?category=tony-beatles");
+    ).toHaveAttribute("href", "/category/tony-beatles");
     expect(screen.getByRole("link", { name: "John Lennon" })).toHaveAttribute(
       "href",
-      "/songs?person=John+Lennon",
+      "/?person=John+Lennon",
     );
     expect(
       screen.getByText(/rhythm guitar, backing vocals/),
@@ -106,14 +106,14 @@ describe("TrackView", () => {
     expect(screen.queryByText("備考：")).not.toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Paul McCartney" }),
-    ).toHaveAttribute("href", "/songs?person=Paul+McCartney&role=vocal");
+    ).toHaveAttribute("href", "/?person=Paul+McCartney&role=vocal");
     expect(
       screen.getByRole("link", { name: "（John Lennon）" }),
-    ).toHaveAttribute("href", "/songs?person=John+Lennon&role=vocal");
+    ).toHaveAttribute("href", "/?person=John+Lennon&role=vocal");
     expect(screen.getByText(/vocals, harmonica/)).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Robert Freeman" }),
-    ).toHaveAttribute("href", "/songs?person=Robert+Freeman");
+    ).toHaveAttribute("href", "/?person=Robert+Freeman");
     expect(screen.getByRole("link", { name: /前の曲/ })).toHaveAttribute(
       "href",
       "/track/9",

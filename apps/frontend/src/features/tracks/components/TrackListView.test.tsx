@@ -91,21 +91,21 @@ describe("TrackListView", () => {
     const crumb = screen.getByRole("navigation", { name: "パンくず" });
     expect(within(crumb).getByRole("link", { name: "Home" })).toHaveAttribute(
       "href",
-      "/songs",
+      "/",
     );
     expect(
       within(crumb).getByRole("link", { name: "Beatles" }),
-    ).toHaveAttribute("href", "/songs?category=beatles");
+    ).toHaveAttribute("href", "/category/beatles");
     expect(
       within(crumb).getByText("year: 1963, format: Single, search: love"),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "1963" })).toHaveAttribute(
       "href",
-      "/songs?category=beatles&format=Single&q=love",
+      "/category/beatles?format=Single&q=love",
     );
     expect(screen.getByRole("link", { name: "Single" })).toHaveAttribute(
       "href",
-      "/songs?category=beatles&year=1963&q=love",
+      "/category/beatles?year=1963&q=love",
     );
   });
 
@@ -126,7 +126,7 @@ describe("TrackListView", () => {
 
     expect(screen.getAllByRole("link", { name: "1" })[0]).toHaveAttribute(
       "href",
-      "/songs?category=beatles",
+      "/category/beatles",
     );
     expect(screen.getAllByRole("link", { name: "2" })[0]).toHaveAttribute(
       "aria-current",
@@ -134,7 +134,7 @@ describe("TrackListView", () => {
     );
     expect(screen.getAllByRole("link", { name: "3" })[0]).toHaveAttribute(
       "href",
-      "/songs?category=beatles&page=3",
+      "/category/beatles?page=3",
     );
   });
 });

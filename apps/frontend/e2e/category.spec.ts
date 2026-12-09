@@ -32,10 +32,41 @@ test("曲一覧をカテゴリで絞り込んで曲詳細へ進める", async ({
     });
   });
 
-  await page.goto("/songs?category=beatles");
+  await page.goto("/category/beatles");
 
+  await expect(page).toHaveURL(/\/category\/beatles$/);
   await expect(page.getByRole("heading", { name: "Beatles" })).toBeVisible();
   await expect(
     page.getByRole("link", { name: "1 Love Me Do" }),
   ).toHaveAttribute("href", "/track/3");
+});
+
+test("カテゴリのクエリはパスへ移る", async ({ page }) => {
+  await page.route("**/tracks?**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        total: 0,
+        page: 1,
+        pageSize: 50,
+        years: [],
+        formats: [],
+        tracks: [],
+      }),
+    });
+  });
+
+  await page.goto("/?category=beatles&year=1962");
+
+  await expect(page).toHaveURL(/\/category\/beatles\?year=1962$/);
+  await expect(page.getByRole("heading", { name: "Beatles" })).toBeVisible();
+});
+
+test("知らないカテゴリと /songs は見つからない", async ({ page }) => {
+  const unknown = await page.goto("/category/nope");
+  expect(unknown?.status()).toBe(404);
+
+  const songs = await page.goto("/songs");
+  expect(songs?.status()).toBe(404);
 });

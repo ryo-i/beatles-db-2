@@ -6,9 +6,14 @@ import { useTrackList } from "../hooks/useTrackList";
 import { TrackListView } from "./TrackListView";
 import { TrackStatus } from "./TrackStatus";
 
-const TrackList = () => {
+const TrackList = ({ category = "" }: { category?: string }) => {
   const searchParams = useSearchParams();
-  const search = searchParams.toString();
+  const params = new URLSearchParams(searchParams.toString());
+  params.delete("category");
+  if (category) {
+    params.set("category", category);
+  }
+  const search = params.toString();
   const { list, loading, error } = useTrackList(search);
 
   if (loading) {
@@ -23,7 +28,7 @@ const TrackList = () => {
     <TrackListView
       list={list}
       filters={{
-        category: searchParams.get("category") ?? "",
+        category,
         year: searchParams.get("year") ?? "",
         format: searchParams.get("format") ?? "",
         q: searchParams.get("q") ?? "",

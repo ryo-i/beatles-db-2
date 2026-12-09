@@ -2,13 +2,13 @@
 
 2026-11-25 時点の順番です。テーブルの形は [schema.md](schema.md)、列の分け方は [source_table.md](source_table.md)、曲詳細のレスポンスは [track-detail.md](track-detail.md)、公開中のサイトを残す判断は [decision.md](decision.md)、一覧のあとに検討するアイデアは [ideas.md](ideas.md) にあります。
 
-いま動いている画面は、土台の人物一覧、曲一覧 `/songs`、曲詳細 `/track/:id`、About `/about` です。370曲は PostgreSQL に入っています。
+いま動いている画面は、曲一覧 `/` と `/category/:path`、曲詳細 `/track/:id`、About `/about` です。370曲は PostgreSQL に入っています。
 
 ## 先に docs へ書くもの
 
-テーブルは、列の分け方に判断が多かったので [schema.md](schema.md) を先に書いた。フロントとバックの枠は、すでに [architecture.md](architecture.md) と `features/persons/` にある。Controller、Service、Repository と、feature のフォルダをもう一度設計しない。
+テーブルは、列の分け方に判断が多かったので [schema.md](schema.md) を先に書いた。フロントとバックの枠は、すでに [architecture.md](architecture.md) と `features/tracks/` にある。Controller、Service、Repository と、feature のフォルダをもう一度設計しない。
 
-曲詳細のレスポンスは [track-detail.md](track-detail.md) に書いた。画面の項目は公開中の曲詳細に合わせ、このレスポンスから取る。コンポーネントの分割は、その API を実装しながら `features/persons/` に合わせる。動いたパスは architecture.md に追記する。
+曲詳細のレスポンスは [track-detail.md](track-detail.md) に書いた。画面の項目は公開中の曲詳細に合わせ、このレスポンスから取る。コンポーネントの分割は、`features/tracks/` に合わせる。動いたパスは architecture.md に追記する。
 
 ## 順番
 
@@ -21,10 +21,11 @@
 - [x] **370曲をそのテーブルへ入れる。** 取り込みは `data/seed/` を読む。リリースの日付やレーベルは1回だけ書き、曲はカタログ番号で指す。人物、役割、オリジナルの分け方は schema.md に従う。`data/data.json` は、その seed と一致しているかの突合に使う。入った件数と、同じカタログ番号の中で日付やアートワークが割れていないことで確認する。
 - [x] **曲詳細のレスポンスの形を [track-detail.md](track-detail.md) に書く。** URL、返すフィールド、人物と役割をどこまで含めるか。画面の項目は公開中の曲詳細に合わせ、このレスポンスから取る。
 - [x] **曲詳細の読み取り API を NestJS にする。** `TracksController`、`TracksService`、`TracksRepository` の順で、Prisma は Repository だけが使う。公開中の API は JSON をその場で走査しているので、処理の写しではなく、テーブルへの問い合わせにする。曲の登録 API は公開中の画面にないので、この項目では作らない。変えたら `npm run generate:api` で OpenAPI の型をフロントへ出す。
-- [x] **曲詳細の画面を `features/tracks/` に作る。** 置き方はいまの `features/persons/` と同じで、Bulletproof React の feature-based です。ページは App Router、見た目は Tailwind CSS です。Tailwind は土台に入っているので、CSS だけの差し替え作業にはしない。曲ページの title と description は `generateMetadata` でサーバーから取る。動いたパスは architecture.md に追記する。
+- [x] **曲詳細の画面を `features/tracks/` に作る。** 置き方は Bulletproof React の feature-based です。ページは App Router、見た目は Tailwind CSS です。Tailwind は土台に入っているので、CSS だけの差し替え作業にはしない。曲ページの title と description は `generateMetadata` でサーバーから取る。動いたパスは architecture.md に追記する。
 - [x] **一覧と絞り込みを同じ形で足す。** カテゴリ、年、format、フリーワード、人物と役割。公開中の一覧は、カテゴリのあと1条件だけです。人物と役割を横断して引くのは、ここでの新しい動作です。一覧はブラウザから API を呼ぶ。
 - [x] **固定ページを Markdown にする。** About のような文章と案内リンクは、リポジトリの Markdown に書く。API は呼ばない。曲の一覧と詳細は、これまでどおり API から取る。
-- [ ] **人物一覧の見本を外す。** 曲の一覧と詳細が揃ってから、公開中の [beatles-db](https://github.com/ryo-i/beatles-db) の切り替えを考える。それまで公開サイトはそのまま残す。
+- [x] **人物一覧の見本を外す。** フロントの `features/persons/` と `/` の見本画面、`GET /persons`、`POST /persons` を外す。`persons` テーブルとクレジットの人物は残す。曲一覧は `/` と `/category/:path` にする。
+- [ ] **公開中のサイトを切り替える。** 公開中の [beatles-db](https://github.com/ryo-i/beatles-db) をこのアプリに切り替えるかは、見本を外したあとで考える。それまで公開サイトはそのまま残す。
 
 各項目で足すテスト、Swagger、Storybook の範囲は [checks.md](checks.md) にあります。
 
@@ -38,6 +39,5 @@
 
 - OpenAPI からフロントの型を生成する。API と画面の間に入ります。
 - 取り込み結果を件数で確認する。取り込みの完了条件です。
-- 見本の人物一覧と、戦国大名の seed を外す。最後の項目です。
-- 公開サイトの切り替えは、一覧と詳細が揃ったあとです。
+- 公開サイトの切り替えは、見本を外したあとの項目です。
 - 一覧のあとで検討するアイデアは [ideas.md](ideas.md) にあります。今の順番には入れません。

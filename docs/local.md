@@ -16,16 +16,16 @@ DB の公開ポートは `55432` です。このマシンに入っている Post
 | --- | --- |
 | 画面 | http://localhost:3000 |
 | API | http://localhost:3001/ |
-| 人物一覧 | http://localhost:3001/persons |
 | 曲一覧 API | http://localhost:3001/tracks |
 | 曲数 API | http://localhost:3001/tracks/count |
 | 曲詳細 API | http://localhost:3001/tracks/1 |
-| 曲一覧の画面 | http://localhost:3000/songs |
+| 曲一覧の画面 | http://localhost:3000/ |
+| カテゴリの画面 | http://localhost:3000/category/paul |
 | 曲詳細の画面 | http://localhost:3000/track/1 |
 | Swagger | http://localhost:3001/api |
 | DB | localhost:55432 |
 
-曲データは `data/seed/` から入れ直します。`prisma db seed` は行を足しません。人物一覧の見本から名前を登録すると、クレジット用の `persons` に1行増えます。
+曲データは `data/seed/` から入れ直します。`prisma db seed` は行を足しません。`persons` はクレジットの人物で、見本の登録 API はありません。
 
 ```bash
 cd apps/backend
@@ -83,4 +83,4 @@ npm run storybook
 
 - URL: `http://localhost:6006`
 - 実行場所はリポジトリのルートです
-- 登録している Story は `PersonsView`、`PersonsStatus`、`TrackView`、`TrackStatus`、`TrackListView` です
+- 登録している Story は `AboutArticle`、`TrackView`、`TrackStatus`、`TrackListView` です

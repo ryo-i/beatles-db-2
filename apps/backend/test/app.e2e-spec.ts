@@ -9,16 +9,6 @@ describe('API (e2e)', () => {
 
   beforeEach(async () => {
     const prismaServiceMock = {
-      person: {
-        findMany: jest.fn().mockResolvedValue([
-          { id: 1, name: '織田信長' },
-          { id: 2, name: '豊臣秀吉' },
-        ]),
-        create: jest.fn().mockImplementation(({ data }) => ({
-          id: 3,
-          ...data,
-        })),
-      },
       track: {
         findUnique: jest.fn().mockImplementation(({ where }) => {
           if (where.id !== 10) {
@@ -74,28 +64,6 @@ describe('API (e2e)', () => {
       .get('/')
       .expect(200)
       .expect({ message: 'Welcome to the API!' });
-  });
-
-  it('/persons (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/persons')
-      .expect(200)
-      .expect([
-        { id: 1, name: '織田信長' },
-        { id: 2, name: '豊臣秀吉' },
-      ]);
-  });
-
-  it('/persons (POST)', () => {
-    return request(app.getHttpServer())
-      .post('/persons')
-      .send({ name: '明智光秀' })
-      .expect(201)
-      .expect({ id: 3, name: '明智光秀' });
-  });
-
-  it('/persons (POST) should validate body', () => {
-    return request(app.getHttpServer()).post('/persons').send({}).expect(400);
   });
 
   it('/tracks (GET) filters person and role together', () => {

@@ -1,6 +1,6 @@
 import React from "react";
 
-const songListPath = "/songs";
+const songListPath = "/";
 const linkClass = "text-[#A63744] underline-offset-2 hover:underline";
 
 export const SiteFrame = ({ children }: { children: React.ReactNode }) => {

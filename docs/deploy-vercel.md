@@ -4,7 +4,7 @@
 
 リポジトリには、すでに次が入っています。
 
-- ルートの `vercel.json` が `apps/frontend` と `apps/backend` を 1 つのプロジェクトにし、`/persons` と Swagger の `/api` をバックエンドへ送ります。
+- ルートの `vercel.json` が `apps/frontend` と `apps/backend` を 1 つのプロジェクトにし、`/tracks` と Swagger の `/api` をバックエンドへ送ります。
 - `apps/backend/scripts/vercel-prisma.js` が、Vercel 上のインストールで Prisma Client を生成し、クエリコンパイラの WASM を Function に入る形へ置き換え、接続文字列があれば `prisma migrate deploy` を実行します。
 
 画面と API は同じホストになるので、ブラウザから見る URL は 1 つです。
@@ -14,7 +14,7 @@
 1. Vercel に GitHub アカウントでログインし、対象リポジトリを Import します。
 2. **Root Directory はリポジトリのルートのまま**にします。`apps/frontend` にすると `vercel.json` が読まれず、フロントだけになります。Framework Preset や Build Command は上書きしません。
 3. 環境変数 `NEXT_PUBLIC_API_URL` を `/` にします。Production と Preview の両方です。この値はビルド時に埋め込まれるので、変えたあとは再デプロイが必要です。
-4. Deploy します。この時点ではデータベースがまだ無いので、画面は出ても `/persons` は失敗します。
+4. Deploy します。この時点ではデータベースがまだ無いので、画面は出ても `GET /tracks/count` は失敗します。
 
 GitHub 上では、このコミットの Vercel が緑の ✓ になってから公開 URL を開きます。● のあいだは、前のデプロイが公開されたままです。
 
@@ -52,9 +52,9 @@ Neon 用の設定ファイルはありません。Vercel の Marketplace（ま�
 3. Environment は Production、対象はいまの `main` にします。
 4. **Use existing Build Cache** はオフにします。インストールからやり直すので、新しい接続文字列で migration が走ります。
 
-緑の ✓ のあと、公開 URL の `/persons` を開きます。成功するとステータスは 200 で、中身は `[]` です。画面は「人物一覧」の **0 名** です。サンプルの 3 人は、この時点では入っていません。
+緑の ✓ のあと、公開 URL の `/tracks/count` を開きます。成功するとステータスは 200 で、曲を入れる前は `{ "total": 0 }` です。`/` は曲一覧へ移ります。
 
-Logs に SSL の警告が出ることがあります。接続に失敗したという意味ではありません。`/persons` が 200 なら、その警告は無視して構いません。
+Logs に SSL の警告が出ることがあります。接続に失敗したという意味ではありません。`/tracks/count` が 200 なら、その警告は無視して構いません。
 
 ## 曲データ
 

@@ -1,21 +1,16 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { SiteFrame } from "@/components/SiteFrame";
 import { TrackList, TrackStatus } from "@/features/tracks";
 import { categories } from "@/features/tracks/song-list-href";
 
-type SongsPageProps = {
-  searchParams: Promise<{ category?: string }>;
-};
+const description =
+  "アーティスト名、アルバム名、人名などで絞り込みができます。";
 
-export async function generateMetadata({
-  searchParams,
-}: SongsPageProps): Promise<Metadata> {
-  const { category } = await searchParams;
+export function songListMetadata(category?: string): Metadata {
   const label =
     categories.find((item) => item.path === category)?.label ?? "楽曲一覧";
   const title = `${label === "All" ? "楽曲一覧" : label} | ビートルズDB`;
-  const description =
-    "アーティスト名、アルバム名、人名などで絞り込みができます。";
 
   return {
     title,
@@ -24,10 +19,12 @@ export async function generateMetadata({
   };
 }
 
-export default function SongsPage() {
+export const SongListPage = ({ category = "" }: { category?: string }) => {
   return (
-    <Suspense fallback={<TrackStatus tone="loading" />}>
-      <TrackList />
-    </Suspense>
+    <SiteFrame>
+      <Suspense fallback={<TrackStatus tone="loading" />}>
+        <TrackList category={category} />
+      </Suspense>
+    </SiteFrame>
   );
-}
+};

@@ -21,24 +21,6 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/persons": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 人物一覧を取得する */
-    get: operations["PersonsController_getPersons"];
-    put?: never;
-    /** 人物を作成する */
-    post: operations["PersonsController_createPerson"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   "/tracks": {
     parameters: {
       query?: never;
@@ -94,19 +76,6 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
-    Person: {
-      /** @example 1 */
-      id: number;
-      /** @example 織田信長 */
-      name: string;
-    };
-    CreatePersonDto: {
-      /**
-       * @description 人物名
-       * @example 織田信長
-       */
-      name: string;
-    };
     TrackListRelease: {
       /** @example Love Me Do */
       title: string;
@@ -264,55 +233,6 @@ export interface operations {
         content: {
           "application/json": unknown;
         };
-      };
-    };
-  };
-  PersonsController_getPersons: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Person"][];
-        };
-      };
-    };
-  };
-  PersonsController_createPerson: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreatePersonDto"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Person"];
-        };
-      };
-      /** @description Validation failed */
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
       };
     };
   };

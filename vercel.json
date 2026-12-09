@@ -13,8 +13,6 @@
     }
   },
   "rewrites": [
-    { "source": "/persons", "destination": { "service": "backend" } },
-    { "source": "/persons/(.*)", "destination": { "service": "backend" } },
     { "source": "/tracks", "destination": { "service": "backend" } },
     { "source": "/tracks/(.*)", "destination": { "service": "backend" } },
     { "source": "/api", "destination": { "service": "backend" } },

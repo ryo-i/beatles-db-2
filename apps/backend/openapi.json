@@ -23,60 +23,6 @@
         "tags": ["App"]
       }
     },
-    "/persons": {
-      "get": {
-        "operationId": "PersonsController_getPersons",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Person"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "summary": "人物一覧を取得する",
-        "tags": ["persons"]
-      },
-      "post": {
-        "operationId": "PersonsController_createPerson",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreatePersonDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Person"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Validation failed"
-          }
-        },
-        "summary": "人物を作成する",
-        "tags": ["persons"]
-      }
-    },
     "/tracks": {
       "get": {
         "operationId": "TracksController_getTracks",
@@ -228,31 +174,6 @@
   "servers": [],
   "components": {
     "schemas": {
-      "Person": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "number",
-            "example": 1
-          },
-          "name": {
-            "type": "string",
-            "example": "織田信長"
-          }
-        },
-        "required": ["id", "name"]
-      },
-      "CreatePersonDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "織田信長",
-            "description": "人物名"
-          }
-        },
-        "required": ["name"]
-      },
       "TrackListRelease": {
         "type": "object",
         "properties": {

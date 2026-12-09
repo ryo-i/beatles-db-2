@@ -1,9 +1,37 @@
-import { Persons } from "@/features/persons";
+import { redirect } from "next/navigation";
+import { SongListPage, songListMetadata } from "./song-list-page";
 
-export default function Home() {
-  return (
-    <div>
-      <Persons />
-    </div>
-  );
+type HomePageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export const metadata = songListMetadata();
+
+export default async function HomePage({ searchParams }: HomePageProps) {
+  const params = await searchParams;
+  const category = Array.isArray(params.category)
+    ? params.category[0]
+    : params.category;
+
+  if (category) {
+    const query = new URLSearchParams();
+    for (const [key, value] of Object.entries(params)) {
+      if (key === "category" || value === undefined) {
+        continue;
+      }
+      if (Array.isArray(value)) {
+        value.forEach((item) => query.append(key, item));
+      } else {
+        query.set(key, value);
+      }
+    }
+    const text = query.toString();
+    redirect(
+      text
+        ? `/category/${encodeURIComponent(category)}?${text}`
+        : `/category/${encodeURIComponent(category)}`,
+    );
+  }
+
+  return <SongListPage />;
 }

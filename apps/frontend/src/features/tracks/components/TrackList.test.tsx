@@ -15,6 +15,18 @@ vi.mock("../hooks/useTrackList", () => ({
 const mockedUseTrackList = vi.mocked(useTrackList);
 
 describe("TrackList", () => {
+  it("パスのカテゴリを API の category にする", () => {
+    mockedUseTrackList.mockReturnValue({
+      list: null,
+      loading: true,
+      error: null,
+    });
+
+    render(<TrackList category="paul" />);
+
+    expect(mockedUseTrackList).toHaveBeenCalledWith("category=paul");
+  });
+
   it("失敗したときは曲データのエラーを出す", () => {
     mockedUseTrackList.mockReturnValue({
       list: null,
