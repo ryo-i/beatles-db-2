@@ -58,7 +58,44 @@ Logs に SSL の警告が出ることがあります。接続に失敗したと�
 
 ## 曲データ
 
-`prisma/seed.ts` は行を入れません。織田信長、豊臣秀吉、徳川家康も入りません。370曲は `npm run import:data` で `data/seed/` から入れます。起動時やデプロイ時には走りません。
+`prisma/seed.ts` は行を入れません。織田信長、豊臣秀吉、徳川家康も入りません。370曲は、手元のターミナルから `data/seed/` を Neon へ入れます。Vercel の起動時やデプロイ時には走らず、再デプロイしても曲は増えません。
+
+接続文字列は、Vercel の環境変数を Sensitive にしていると画面から読めません。Neon の画面でコピーします。
+
+1. Vercel でこのプロジェクトを開き、上の **Storage** から繋がっているデータベースを開きます。
+2. **Open in Neon** を押します。
+3. Neon の **Connect** を押します。ブランチは本番用（通常は `main`）のままにします。
+4. **Connection pooling** をオフにします。ホスト名に `-pooler` が付かない接続文字列です。
+5. `postgresql://` で始まる一行をコピーします。リポジトリには置きません。
+
+Cursor のターミナルでも、Mac のターミナルでも同じです。`apps/backend` で実行します。`DATABASE_URL` は、ローカルの `127.0.0.1:55432` ではなく、いまコピーした文字列にします。ローカル用のままだと手元の Docker に入り、公開サイトは `{ "total": 0 }` のままです。
+
+```bash
+cd apps/backend
+DATABASE_URL='Neonの接続文字列' npm run import:data
+```
+
+成功すると、ターミナルに `releases …, tracks 370` と出ます。公開 URL の `/tracks/count` は 200 で、`{ "total": 370 }` です。もう一度実行すると、曲・リリース・人物・レーベルを消してから同じ内容を入れ直します。
+
+## 公開 URL を差し替える
+
+新しいアプリの公開アドレスを、元のサイトの `https://beatles-db.vercel.app/` にします。`-old` のプロジェクトは作りません。GitHub の [ryo-i/beatles-db](https://github.com/ryo-i/beatles-db) は活動記録として残し、中身は書き換えません。Vercel の古いプロジェクトも消しません。移すのは公開アドレスだけです。
+
+このアドレスは、プロジェクト名そのものではありません。プロジェクト名を変えても、アドレスは自動では移りません。プロジェクト左の **Domains** で付け替えます。Environments でも Environment Variables でもありません。
+
+始める前に、新しいアプリの `/tracks/count` が 200 で `{ "total": 370 }` であることを確認します。0 のまま差し替えると、公開中の一覧が空になります。`NEXT_PUBLIC_API_URL` は `/` なので、アドレスを移しても再デプロイは要りません。
+
+`beatles-db.vercel.app` は、先に古いプロジェクトから外します。名前の途中に `-old` を入れて `beatles-db.vercel-old.app` にはしません。これは Vercel のアドレスではなく、検証できず、公開 URL がそこへ飛んで開けなくなります。
+
+1. 古いプロジェクトの **Domains** を開き、`beatles-db.vercel.app` を外します。
+2. 新しいプロジェクト（`beatles-db-2`）の **Domains** を開きます。
+3. `beatles-db-2.vercel.app` を編集し、`beatles-db.vercel.app` に変えます。
+4. **Redirect old domain to new** を選んで保存します。`beatles-db-2.vercel.app` を開いた人を `beatles-db.vercel.app` へ送ります。**Remove old domain** は、`beatles-db-2.vercel.app` を消すので選びません。
+5. `beatles-db.vercel.app` の行が **Production** になっていることを確認します。Preview のブランチに付いていたら **Edit** で `main` に直します。
+
+移したあとは、`https://beatles-db.vercel.app/tracks/count` が 200 で `{ "total": 370 }` になります。`/` は曲一覧です。`https://beatles-db-2.vercel.app/` は `https://beatles-db.vercel.app/` へ転送されます。共有するアドレスは `https://beatles-db.vercel.app/` です。
+
+`/`、`/category/paul`、`/track/1`、`/about` は元のサイトと同じパスです。絞り込みのクエリは違います。元の `search` や `artist` を付けた URL は、同じ結果になりません。
 
 ## ローカルに残すもの
 
