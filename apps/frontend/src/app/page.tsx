@@ -1,11 +1,18 @@
 import { redirect } from "next/navigation";
+import { songListQuery } from "@/features/tracks/song-list-href";
 import { SongListPage, songListMetadata } from "./song-list-page";
 
 type HomePageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-export const metadata = songListMetadata();
+export async function generateMetadata({ searchParams }: HomePageProps) {
+  const params = await searchParams;
+  const category = Array.isArray(params.category)
+    ? params.category[0]
+    : params.category;
+  return songListMetadata(category, songListQuery(params));
+}
 
 export default async function HomePage({ searchParams }: HomePageProps) {
   const params = await searchParams;

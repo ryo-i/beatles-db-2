@@ -35,6 +35,11 @@ test("曲一覧をカテゴリで絞り込んで曲詳細へ進める", async ({
   await page.goto("/category/beatles");
 
   await expect(page).toHaveURL(/\/category\/beatles$/);
+  await expect(page).toHaveTitle("Beatlesの楽曲一覧 | ビートルズDB");
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
+    "content",
+    "Beatlesの楽曲一覧です。",
+  );
   await expect(page.getByRole("heading", { name: "Beatles" })).toBeVisible();
   await expect(
     page.getByRole("link", { name: "1 Love Me Do" }),
@@ -60,6 +65,9 @@ test("カテゴリのクエリはパスへ移る", async ({ page }) => {
   await page.goto("/?category=beatles&year=1962");
 
   await expect(page).toHaveURL(/\/category\/beatles\?year=1962$/);
+  await expect(page).toHaveTitle(
+    "Beatles（year: 1962）の楽曲一覧 | ビートルズDB",
+  );
   await expect(page.getByRole("heading", { name: "Beatles" })).toBeVisible();
 });
 

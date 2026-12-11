@@ -2,15 +2,19 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { SiteFrame } from "@/components/SiteFrame";
 import { TrackList, TrackStatus } from "@/features/tracks";
-import { categories } from "@/features/tracks/song-list-href";
+import { songListHead } from "@/features/tracks/song-list-href";
 
-const description =
-  "アーティスト名、アルバム名、人名などで絞り込みができます。";
-
-export function songListMetadata(category?: string): Metadata {
-  const label =
-    categories.find((item) => item.path === category)?.label ?? "楽曲一覧";
-  const title = `${label === "All" ? "楽曲一覧" : label} | ビートルズDB`;
+export function songListMetadata(
+  category?: string,
+  query?: {
+    year?: string;
+    format?: string;
+    q?: string;
+    person?: string;
+    role?: string;
+  },
+): Metadata {
+  const { title, description } = songListHead(category, query);
 
   return {
     title,

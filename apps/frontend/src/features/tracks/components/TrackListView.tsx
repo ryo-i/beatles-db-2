@@ -1,5 +1,10 @@
 import React from "react";
-import { categories, songListHref, songListPath } from "../song-list-href";
+import {
+  categories,
+  listQueryText,
+  songListHref,
+  songListPath,
+} from "../song-list-href";
 import type { TrackList } from "../types/track";
 
 type TrackListFilters = {
@@ -42,15 +47,7 @@ export const TrackListView = ({ list, filters }: TrackListViewProps) => {
   const from = list.total === 0 ? 0 : (list.page - 1) * list.pageSize + 1;
   const to = Math.min(list.page * list.pageSize, list.total);
   const pageCount = Math.ceil(list.total / list.pageSize);
-  const queryText = [
-    filters.year ? `year: ${filters.year}` : "",
-    filters.format ? `format: ${filters.format}` : "",
-    filters.q ? `search: ${filters.q}` : "",
-    filters.person ? `person: ${filters.person}` : "",
-    filters.role ? `role: ${filters.role}` : "",
-  ]
-    .filter(Boolean)
-    .join(", ");
+  const queryText = listQueryText(filters);
 
   return (
     <section className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
