@@ -22,7 +22,13 @@ TracksController → TracksService → TracksRepository → Prisma
 
 ## フロントエンド
 
-Next.js の App Router はルーティングと metadata（OGP）に使います。曲一覧、曲詳細の中身は、ブラウザから API を呼びます。About は `content/about.md` を表示し、API は呼びません。画面の機能は `features/tracks/` と `features/about/` にまとめます。feature をまたぐ UI は `components` に置き、そこから feature を import しません。`features` 同士は import しません。ページは各 feature の `index` だけを使います。サーバーで metadata を取るときだけ、`"use client"` の外にある API を直接 import します。
+Next.js の App Router はルーティングと metadata（OGP）に使います。曲一覧、曲詳細の中身は、ブラウザから API を呼びます。About は `content/about.md` を表示し、API は呼びません。
+
+画面の機能は `features/tracks/` と `features/about/` にまとめます。feature をまたぐ UI は `components` に置き、そこから feature を import しません。`features` 同士は import しません。ページは各 feature の `index` だけを使います。サーバーで metadata を取るときだけ、`"use client"` の外にある API を直接 import します。
+
+title と description はページの metadata に置きます。`og:title` と `og:description` も同じ文にします。画面の見出しと title は同じでなくてよいです。条件が URL にある一覧は、`generateMetadata` がパスとクエリから title と description を作ります。件数は使いません。ページ番号と、何件中の何件かは画面に残し、title と description には入れません。URL に名前が無い1件のページは、`generateMetadata` が API から名前を取ります。文章が決まっているページは metadata に直接書きます。
+
+曲一覧は、絞り込みが無いとき title をサイト名だけにします。カテゴリと検索条件が両方あるときは、カテゴリ名を先にし、条件は括弧に入れます。`page` は入れません。
 
 `#A63744` は曲名、サイト内の案内、選択中のカテゴリに使う。一覧の年と format は灰色のタグ、収録作品名とアーティストは濃い色の下線にする。見出しと本文は濃い色にする。
 
