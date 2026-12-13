@@ -43,6 +43,8 @@ Neon 用の設定ファイルはありません。Vercel の Marketplace（ま�
 | `DATABASE_URL` | アプリが使うプール接続 |
 | `DATABASE_URL_UNPOOLED` | migration が使う直接接続 |
 
+本番の `/tracks/count` が 500 になり、Runtime Logs に `Can't reach database server at 127.0.0.1:5432` と出るときは、`DATABASE_URL` が本番に反映されているかを先に確認します。変数が Preview にしか付いていなければ、**Storage → 対象の Neon DB → Projects → プロジェクト行の ⋮ → Update Project Connection** で **Environments** に Production を追加します。**Create Database Branch For Deployment** は Preview だけオンのままです。保存後、両方の変数に Production が付いたことを確認し、次の手順で再デプロイします。
+
 ## 環境変数を反映して再デプロイする
 
 変数を足しただけでは、公開中のデプロイは変わりません。
@@ -54,7 +56,7 @@ Neon 用の設定ファイルはありません。Vercel の Marketplace（ま�
 
 緑の ✓ のあと、公開 URL の `/tracks/count` を開きます。成功するとステータスは 200 で、曲を入れる前は `{ "total": 0 }` です。`/` は曲一覧へ移ります。
 
-Logs に SSL の警告が出ることがあります。接続に失敗したという意味ではありません。`/tracks/count` が 200 なら、その警告は無視して構いません。
+Logs に `The SSL modes ... are treated as aliases for 'verify-full'` と出ることがあります。これは今後の `pg` の仕様変更を知らせる警告で、接続失敗ではありません。
 
 ## 曲データ
 
@@ -64,18 +66,24 @@ Logs に SSL の警告が出ることがあります。接続に失敗したと�
 
 1. Vercel でこのプロジェクトを開き、上の **Storage** から繋がっているデータベースを開きます。
 2. **Open in Neon** を押します。
-3. Neon の **Connect** を押します。ブランチは本番用（通常は `main`）のままにします。
+3. Neon の左上にある **Connect** を押します。本番ブランチ（通常は `main`）を選びます。
 4. **Connection pooling** をオフにします。ホスト名に `-pooler` が付かない接続文字列です。
 5. `postgresql://` で始まる一行をコピーします。リポジトリには置きません。
+6. Node 22 で、`npm ci` 済みのリポジトリのルートから下のコマンドを、最後の `)` までまとめてターミナルに貼り付けて実行します。
 
-Cursor のターミナルでも、Mac のターミナルでも同じです。`apps/backend` で実行します。`DATABASE_URL` は、ローカルの `127.0.0.1:55432` ではなく、いまコピーした文字列にします。ローカル用のままだと手元の Docker に入り、公開サイトは `{ "total": 0 }` のままです。
+   ```bash
+   (
+     cd apps/backend || exit 1
+     printf 'Neon の直接接続 URL: '
+     IFS= read -rs NEON_DATABASE_URL
+     printf '\n'
+     [ -n "$NEON_DATABASE_URL" ] || exit 1
+     DATABASE_URL="$NEON_DATABASE_URL" npm run import:data
+   )
+   ```
 
-```bash
-cd apps/backend
-DATABASE_URL='Neonの接続文字列' npm run import:data
-```
-
-成功すると、ターミナルに `releases …, tracks 370` と出ます。公開 URL の `/tracks/count` は 200 で、`{ "total": 370 }` です。もう一度実行すると、曲・リリース・人物・レーベルを消してから同じ内容を入れ直します。
+7. `Neon の直接接続 URL:` と表示されたら、Neon からコピーした URL だけを貼り付けて Enter を押します。ローカルの `127.0.0.1:55432` ではなく、Neon の URL を使います。引用符や `psql` コマンドは不要です。貼り付けても画面には何も表示されず、URL はシェルの履歴にも残りません。
+8. ターミナルに `releases …, tracks 370` と出て、公開 URL の `/tracks/count` が 200 で `{ "total": 370 }` を返せば完了です。もう一度実行すると、曲・リリース・人物・レーベルを消してから同じ内容を入れ直します。
 
 ## 公開 URL を差し替える
 
