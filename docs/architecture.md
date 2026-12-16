@@ -26,6 +26,14 @@ Next.js の App Router はルーティングと metadata（OGP）に使います
 
 画面の機能は `features/tracks/`、`features/about/`、`features/charts/` にまとめます。feature をまたぐ UI は `components` に置き、そこから feature を import しません。`features` 同士は import しません。カテゴリ定数は `lib/categories.ts` に置き、曲一覧とグラフの両方から使います。ページは各 feature の `index` だけを使います。サーバーで metadata を取るときだけ、`"use client"` の外にある API を直接 import します。
 
+### 共通 UI（`components/`）
+
+複数の画面で同じ枠・見出し・リンク色・本文画像を使うときは、feature に同じ Tailwind を直書きせず `components/` に切り出します。
+
+- **コンポーネント**にするもの: タグと意味が決まっているもの（`PageMain`、`PageHeading`、`ContentFigure` など）。ファイルは役割ごとでよい（見出し一式は `page.tsx`、画像は `ContentFigure.tsx`）。
+- **class 文字列**にするもの: 見た目だけ共有し、呼び出し側が `<a>` や `Link` などタグを選ぶもの（`pageLinkClass`、`pageMainClass`）。
+- About の Markdown 専用見出し（背景付き h2 など）や、曲詳細の `dl` のようなページ固有の本文は、無理に共通化しない。
+
 title と description はページの metadata に置きます。`og:title` と `og:description` も同じ文にします。画面の見出しと title は同じでなくてよいです。条件が URL にある一覧は、`generateMetadata` がパスとクエリから title と description を作ります。件数は使いません。ページ番号と、何件中の何件かは画面に残し、title と description には入れません。URL に名前が無い1件のページは、`generateMetadata` が API から名前を取ります。文章が決まっているページは metadata に直接書きます。
 
 曲一覧は、絞り込みが無いとき title をサイト名だけにします。カテゴリと検索条件が両方あるときは、カテゴリ名を先にし、条件は括弧に入れます。`page` は入れません。
@@ -40,6 +48,8 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 - `app/category/[category]/page.tsx` : カテゴリの曲一覧 `/category/:path`。絞り込みのクエリは `/` と同じ。カテゴリはパスなので、API へは `category` として付ける
 - `components/SiteFrame.tsx` : 曲一覧、曲詳細、About、グラフで使うヘッダー、検索、フッター。ナビは Home / Charts / About
 - `components/CategoryNav.tsx` : カテゴリタブ。曲一覧とグラフで共有する
+- `components/ContentFigure.tsx` : 本文用の画像。`figure` と `border-stone-300` の細い線。About の Markdown 画像から使う
+- `components/page.tsx` : ページ幅（`PageMain`）、見出し（`PageHeading` など）、リード、リンク色。一覧・詳細・About・グラフで共有する
 - `lib/categories.ts` : カテゴリの path と表示名（先頭 All）
 - `app/about/layout.tsx` : About。中身は `SiteFrame`
 - `app/about/page.tsx` : 固定ページ。`content/about.md` を読み、API は呼ばない。title と description は metadata に書く

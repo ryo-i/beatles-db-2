@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useSearchParams } from "next/navigation";
+import { pageMainClass } from "@/components/page";
 import { chartsQuery } from "../charts-href";
 import { useTrackStats } from "../hooks/useTrackStats";
 import { ChartsView } from "./ChartsView";
@@ -13,16 +14,12 @@ export default function Charts() {
 
   if (state.status === "loading") {
     return (
-      <p className="mx-auto max-w-3xl px-4 py-8 text-sm text-stone-500 sm:px-6">
-        読み込み中…
-      </p>
+      <p className={`${pageMainClass} text-sm text-stone-500`}>読み込み中…</p>
     );
   }
   if (state.status === "error") {
     return (
-      <p className="mx-auto max-w-3xl px-4 py-8 text-sm text-red-700 sm:px-6">
-        {state.message}
-      </p>
+      <p className={`${pageMainClass} text-sm text-red-700`}>{state.message}</p>
     );
   }
   return <ChartsView stats={state.stats} filters={filters} />;

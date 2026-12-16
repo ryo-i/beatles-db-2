@@ -2,18 +2,29 @@
 
 import React from "react";
 import ReactMarkdown from "react-markdown";
+import type { Element } from "hast";
+import { ContentFigure } from "@/components/ContentFigure";
+import { PageHeading, PageMain, pageLinkClass } from "@/components/page";
 
-const linkClass = "text-[#A63744] underline underline-offset-2";
+const soleImage = (node?: Element) => {
+  const kids = node?.children ?? [];
+  if (kids.length !== 1) {
+    return null;
+  }
+  const only = kids[0];
+  if (only.type !== "element" || only.tagName !== "img") {
+    return null;
+  }
+  return only;
+};
 
 export const AboutArticle = ({ markdown }: { markdown: string }) => {
   return (
-    <article className="mx-auto w-full max-w-3xl px-4 py-8 text-stone-800 sm:px-6">
+    <PageMain as="article" className="text-stone-800">
       <ReactMarkdown
         components={{
           h1: ({ children }) => (
-            <h1 className="mb-6 text-3xl font-bold tracking-tight text-stone-900">
-              {children}
-            </h1>
+            <PageHeading variant="article">{children}</PageHeading>
           ),
           h2: ({ children }) => (
             <h2 className="mb-4 mt-12 rounded bg-stone-200 px-3 py-2 text-xl font-bold text-stone-900">
@@ -30,14 +41,18 @@ export const AboutArticle = ({ markdown }: { markdown: string }) => {
               {children}
             </h4>
           ),
-          p: ({ children }) => <p className="mb-4 leading-7">{children}</p>,
-          img: ({ src, alt }) => (
-            <img
-              src={src}
-              alt={alt ?? ""}
-              className="mb-6 w-full max-w-md rounded-sm"
-            />
-          ),
+          p: ({ children, node }) => {
+            const image = soleImage(node);
+            if (image) {
+              return (
+                <ContentFigure
+                  src={String(image.properties?.src ?? "")}
+                  alt={String(image.properties?.alt ?? "")}
+                />
+              );
+            }
+            return <p className="mb-4 leading-7">{children}</p>;
+          },
           ul: ({ children }) => (
             <ul className="mb-4 list-disc pl-6 leading-7">{children}</ul>
           ),
@@ -47,7 +62,7 @@ export const AboutArticle = ({ markdown }: { markdown: string }) => {
             return (
               <a
                 href={href}
-                className={linkClass}
+                className={pageLinkClass}
                 target={external ? "_blank" : undefined}
                 rel={external ? "noopener noreferrer" : undefined}
               >
@@ -59,6 +74,6 @@ export const AboutArticle = ({ markdown }: { markdown: string }) => {
       >
         {markdown}
       </ReactMarkdown>
-    </article>
+    </PageMain>
   );
 };

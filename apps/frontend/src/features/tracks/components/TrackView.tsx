@@ -1,4 +1,5 @@
 import React from "react";
+import { PageHeading, PageMain, pageLinkClass } from "@/components/page";
 import {
   formatLabel,
   songListHref,
@@ -11,8 +12,6 @@ type TrackViewProps = {
   track: TrackDetail;
   total?: number | null;
 };
-
-const linkClass = "text-[#A63744] underline-offset-2 hover:underline";
 
 const billedLinks = (credits: BilledCredit[], role: string) => {
   if (credits.length === 0) {
@@ -84,7 +83,7 @@ const NameFilterList = ({
   <ul className="space-y-1">
     {names.map((name, index) => (
       <li key={`${name}-${index}`}>
-        <a className={linkClass} href={songListHref({ [field]: name })}>
+        <a className={pageLinkClass} href={songListHref({ [field]: name })}>
           {name}
         </a>
       </li>
@@ -105,7 +104,7 @@ const LinkList = ({
     <ul className="space-y-1">
       {items.map((item) => (
         <li key={`${item.href}-${item.label}`}>
-          <a className={linkClass} href={item.href}>
+          <a className={pageLinkClass} href={item.href}>
             {item.label}
           </a>
         </li>
@@ -125,7 +124,7 @@ const RoleCreditList = ({
     {credits.map(({ person, roles }) => (
       <li key={person.id}>
         <a
-          className={linkClass}
+          className={pageLinkClass}
           href={songListHref({ person: person.name, roleGroup })}
         >
           {person.name}
@@ -150,18 +149,18 @@ export const TrackView = ({ track, total = null }: TrackViewProps) => {
   const hasNext = total == null || track.id < total;
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+    <PageMain as="article">
       <nav aria-label="パンくず">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-stone-500">
           <li>
-            <a className={linkClass} href={songListPath}>
+            <a className={pageLinkClass} href={songListPath}>
               Home
             </a>
           </li>
           <li aria-hidden="true">/</li>
           <li>
             <a
-              className={linkClass}
+              className={pageLinkClass}
               href={songListHref({ category: track.release.path })}
             >
               {track.release.category}
@@ -175,9 +174,7 @@ export const TrackView = ({ track, total = null }: TrackViewProps) => {
       <p className="mt-6 text-sm font-medium tracking-wide text-stone-500">
         楽曲情報
       </p>
-      <h1 className="mt-1 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
-        {track.title}
-      </h1>
+      <PageHeading variant="detail">{track.title}</PageHeading>
 
       <dl className="mt-6">
         <InfoRow label="アーティスト">
@@ -221,14 +218,14 @@ export const TrackView = ({ track, total = null }: TrackViewProps) => {
         </InfoRow>
         <InfoRow label="収録作品">
           <a
-            className={linkClass}
+            className={pageLinkClass}
             href={songListHref({ catalogCode: track.release.catalogCode })}
           >
             {track.release.title}
           </a>
           （
           <a
-            className={linkClass}
+            className={pageLinkClass}
             href={songListHref({ format: track.release.format })}
           >
             {formatLabel(track.release.format)}
@@ -241,7 +238,7 @@ export const TrackView = ({ track, total = null }: TrackViewProps) => {
         <InfoRow label="発売日">
           {`${track.release.releaseDate}（`}
           <a
-            className={linkClass}
+            className={pageLinkClass}
             href={songListHref({ year: track.release.year })}
           >
             {`${track.release.year}年`}
@@ -266,7 +263,7 @@ export const TrackView = ({ track, total = null }: TrackViewProps) => {
               {sources.map((source) => (
                 <li key={source} className="break-all">
                   <a
-                    className={linkClass}
+                    className={pageLinkClass}
                     href={source}
                     target="_blank"
                     rel="noreferrer"
@@ -285,20 +282,20 @@ export const TrackView = ({ track, total = null }: TrackViewProps) => {
         className="mt-6 flex items-center justify-between rounded-md bg-stone-200 px-4 py-3 text-sm"
       >
         {previousId ? (
-          <a className={linkClass} href={`/track/${previousId}`}>
+          <a className={pageLinkClass} href={`/track/${previousId}`}>
             ◀ 前の曲
           </a>
         ) : (
           <span className="text-stone-400">◀ 前の曲</span>
         )}
         {hasNext ? (
-          <a className={linkClass} href={`/track/${track.id + 1}`}>
+          <a className={pageLinkClass} href={`/track/${track.id + 1}`}>
             次の曲 ▶
           </a>
         ) : (
           <span className="text-stone-400">次の曲 ▶</span>
         )}
       </nav>
-    </article>
+    </PageMain>
   );
 };

@@ -1,5 +1,6 @@
 import React from "react";
 import { CategoryNav } from "@/components/CategoryNav";
+import { PageHeading, PageMain, pageLinkClass } from "@/components/page";
 import { categories } from "@/lib/categories";
 import {
   formatLabel,
@@ -21,14 +22,17 @@ type TrackListViewProps = {
   release?: TrackReleaseSummary;
 };
 
-const songLinkClass = "text-[#A63744] underline";
 const textLinkClass = "text-[#666] underline underline-offset-2";
 const tagClass =
   "inline-block rounded bg-[#888] px-1 py-0.5 text-[10px] leading-tight text-white no-underline";
 const currentTagClass =
   "inline-block rounded bg-[#c26772] px-1 py-0.5 text-[10px] leading-tight text-white no-underline";
 
-export const TrackListView = ({ list, filters, release }: TrackListViewProps) => {
+export const TrackListView = ({
+  list,
+  filters,
+  release,
+}: TrackListViewProps) => {
   const categoryLabel =
     categories.find((category) => category.path === filters.category)?.label ??
     "楽曲一覧";
@@ -40,7 +44,7 @@ export const TrackListView = ({ list, filters, release }: TrackListViewProps) =>
   const queryText = listQueryText(filters, release);
 
   return (
-    <section className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+    <PageMain>
       <CategoryNav
         current={filters.category}
         hrefFor={(path) => songListHref({ category: path || undefined })}
@@ -50,7 +54,7 @@ export const TrackListView = ({ list, filters, release }: TrackListViewProps) =>
         <nav aria-label="パンくず" className="mt-4 text-sm">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <li>
-              <a className={songLinkClass} href={songListPath}>
+              <a className={pageLinkClass} href={songListPath}>
                 Home
               </a>
             </li>
@@ -62,7 +66,7 @@ export const TrackListView = ({ list, filters, release }: TrackListViewProps) =>
                 <li>
                   {queryText ? (
                     <a
-                      className={songLinkClass}
+                      className={pageLinkClass}
                       href={songListHref({ category: filters.category })}
                     >
                       {categoryLabel}
@@ -85,9 +89,7 @@ export const TrackListView = ({ list, filters, release }: TrackListViewProps) =>
         </nav>
       ) : null}
 
-      <h1 className="mt-6 text-3xl font-bold tracking-tight text-stone-900">
-        {heading}
-      </h1>
+      <PageHeading>{heading}</PageHeading>
 
       <div className="mt-4 flex flex-wrap gap-2 text-sm">
         {list.years.map((year) => (
@@ -150,7 +152,7 @@ export const TrackListView = ({ list, filters, release }: TrackListViewProps) =>
               <div className="min-w-0">
                 <a
                   href={`/track/${track.id}`}
-                  className={`flex items-center gap-2 text-lg ${songLinkClass}`}
+                  className={`flex items-center gap-2 text-lg ${pageLinkClass}`}
                 >
                   <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-stone-300 text-[10px] text-stone-900 no-underline">
                     {track.number}
@@ -208,7 +210,7 @@ export const TrackListView = ({ list, filters, release }: TrackListViewProps) =>
         current={list.page}
         filters={filters}
       />
-    </section>
+    </PageMain>
   );
 };
 

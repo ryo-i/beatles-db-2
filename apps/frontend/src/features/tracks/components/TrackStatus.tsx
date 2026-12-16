@@ -1,4 +1,5 @@
 import React from "react";
+import { PageMain } from "@/components/page";
 
 type TrackStatusProps = {
   tone: "loading" | "error" | "missing";
@@ -14,7 +15,7 @@ export const TrackStatus = ({ tone }: TrackStatusProps) => {
   const isError = tone === "error";
 
   return (
-    <section className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
+    <PageMain>
       <div
         className={`rounded-2xl border p-6 shadow-sm ${isError ? "border-rose-200 bg-rose-50" : "border-stone-200 bg-white"}`}
       >
@@ -24,6 +25,6 @@ export const TrackStatus = ({ tone }: TrackStatusProps) => {
           {message[tone]}
         </p>
       </div>
-    </section>
+    </PageMain>
   );
 };

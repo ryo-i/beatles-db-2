@@ -28,7 +28,7 @@
 - [x] **集計 API を足す。** 年×形式、カテゴリ、カバー率（自作／カバー）、人物×詳細項目（作者・演奏など）の件数を返す。カテゴリで絞れる。テーブルは増やさない。形は [ideas.md](ideas.md) の視覚化に合わせ、変えたら `npm run generate:api` する。
 - [x] **グラフページを足す。** 見出し・title は「グラフ」。`/charts` で Recharts の棒グラフを出す。並びは All のときカテゴリ → 年と形式 → カバー率 → 人物。カテゴリ図は All のときだけ。カテゴリタブは曲一覧と同じ（All が初期）。人物はリンクで切り替え、上位以外はその他。色はサイトの赤と stone 系。動いたパスは architecture.md に追記する。
 - [x] **About 冒頭にイラストを載せる。** `content/about.md` と `public/` の画像。一覧トップへの常設紹介や別 Home は作らない。
-- [ ] **見出しなど共通 UI をコンポーネントに切り出す。** Tailwind の class はコンポーネント側にまとめる（`components/`）。グラフの h1 などページ間でずれているトーンを揃える。
+- [x] **共通 UI をコンポーネントに切り出す。** `PageMain` / `PageHeading` / `PageSubheading` / `PageLead` / `pageLinkClass`（`components/page.tsx`）。本文画像は `ContentFigure`（`figure` + `border-stone-300`）。About の Markdown 専用見出し（背景付き h2 など）と、詳細の dl 本文はページ固有のまま。
 - [ ] **人物名の seed を直す。** （1）`Marshall Fallwell, Jr.` のカンマを外す。（2）`Uncredited` / `uncredited` など大文字小文字の揺れを統一し、修正前後で抜けがないか確認する。（3）`Peter Blake, Jann Haworth` のような連名を個人行に分け、詳細リンク・絞り込み・グラフが一人ずつになるようにする（`, Jr.` は接尾辞として残さない／分割しない）。旧サイトは表示でカンマ分割＋セル部分一致だったが、新サイトは persons を分ける。
 - [ ] **ナビの Home を Songs にする。** 画面の英語メニューだけ。コードや API の `track` はそのまま。About の「Home」表記も揃える。
 - [ ] **作品一覧（Releases）を足す。** ナビ名 Releases、見出しは「作品一覧」。Album → Single → EP の節に分け、各節はリリース日順。各作品から `catalogCode` で曲一覧へ絞る。全体の時系列混在は曲一覧側の役割のまま。動いたパスは architecture.md に追記する。

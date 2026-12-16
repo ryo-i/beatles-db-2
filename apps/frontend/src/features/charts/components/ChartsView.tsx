@@ -14,6 +14,14 @@ import {
   YAxis,
 } from "recharts";
 import { CategoryNav } from "@/components/CategoryNav";
+import {
+  PageHeading,
+  PageLead,
+  PageMain,
+  PageSubheading,
+  PageTertiaryHeading,
+  pageLinkClass,
+} from "@/components/page";
 import { categories } from "@/lib/categories";
 import {
   chartsHref,
@@ -30,7 +38,6 @@ const barColor = "#A63744";
 const otherColor = "#a8a29e";
 const selfColor = "#A63744";
 const coverColor = "#c26772";
-const pageLinkClass = "text-[#A63744] underline";
 const sectionClass = "border-b border-stone-200 py-6";
 
 type ChartsViewProps = {
@@ -49,7 +56,9 @@ export const ChartsView = ({ stats, filters }: ChartsViewProps) => {
     stats.peopleByRole.find((section) => section.role === role)?.people ?? [];
   const coverTotal = stats.covers.self + stats.covers.cover;
   const coverRate =
-    coverTotal === 0 ? 0 : Math.round((stats.covers.cover / coverTotal) * 1000) / 10;
+    coverTotal === 0
+      ? 0
+      : Math.round((stats.covers.cover / coverTotal) * 1000) / 10;
   const coverData = [
     {
       name: "曲",
@@ -59,7 +68,7 @@ export const ChartsView = ({ stats, filters }: ChartsViewProps) => {
   ];
 
   return (
-    <section className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+    <PageMain>
       <CategoryNav
         current={category}
         hrefFor={(path) =>
@@ -67,12 +76,12 @@ export const ChartsView = ({ stats, filters }: ChartsViewProps) => {
         }
       />
 
-      <h1 className="mt-6 text-2xl font-bold text-stone-800">グラフ</h1>
-      <p className="mt-2 text-sm text-stone-600">
+      <PageHeading>グラフ</PageHeading>
+      <PageLead>
         {categoryLabel === "All"
           ? "リリースとクレジットの件数です。"
           : `${categoryLabel}のリリースとクレジットの件数です。`}
-      </p>
+      </PageLead>
 
       {showCategories ? (
         <ChartBlock title="カテゴリ（リリース件数）">
@@ -119,7 +128,11 @@ export const ChartsView = ({ stats, filters }: ChartsViewProps) => {
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="#e7e5e4" />
                 <XAxis dataKey="year" tick={{ fontSize: 12 }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 12 }} width={28} />
+                <YAxis
+                  allowDecimals={false}
+                  tick={{ fontSize: 12 }}
+                  width={28}
+                />
                 <Tooltip />
                 <Legend />
                 <Bar
@@ -191,10 +204,10 @@ export const ChartsView = ({ stats, filters }: ChartsViewProps) => {
       </ChartBlock>
 
       <div className={`${sectionClass} last:border-b-0`}>
-        <h2 className="mb-2 text-lg font-bold text-stone-800">人物</h2>
-        <p className="mb-3 text-sm text-stone-600">
+        <PageSubheading className="mb-2">人物</PageSubheading>
+        <PageLead className="mb-3 mt-0">
           項目のリンクでグラフを切り替えられます。
-        </p>
+        </PageLead>
         <nav aria-label="人物の項目" className="mb-6 text-sm">
           <RoleLinkList
             links={peopleRoles.map((item) => ({
@@ -209,7 +222,7 @@ export const ChartsView = ({ stats, filters }: ChartsViewProps) => {
         </nav>
         <PeopleChart title={roleLabel} people={selectedPeople} />
       </div>
-    </section>
+    </PageMain>
   );
 };
 
@@ -262,7 +275,7 @@ function PeopleChart({
 
   return (
     <div>
-      <h3 className="mb-4 text-base font-bold text-stone-800">{title}</h3>
+      <PageTertiaryHeading>{title}</PageTertiaryHeading>
       {peopleData.length === 0 ? (
         <EmptyChart />
       ) : (
@@ -311,7 +324,7 @@ function ChartBlock({
 }) {
   return (
     <div className={sectionClass}>
-      <h2 className="mb-4 text-lg font-bold text-stone-800">{title}</h2>
+      <PageSubheading>{title}</PageSubheading>
       {children}
     </div>
   );

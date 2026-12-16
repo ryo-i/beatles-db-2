@@ -20,17 +20,21 @@ describe("AboutArticle", () => {
     expect(link).toHaveAttribute("target", "_blank");
   });
 
-  it("画像を出す", () => {
-    render(
+  it("画像を figure で出し、細い境界線を付ける", () => {
+    const { container } = render(
       <AboutArticle
         markdown={
-          '# このアプリについて\n\n![With the Beatles 風のイラスト](/with-the-beatles.jpg)'
+          "# このアプリについて\n\n![With the Beatles 風のイラスト](/with-the-beatles.jpg)"
         }
       />,
     );
 
-    expect(
-      screen.getByRole("img", { name: "With the Beatles 風のイラスト" }),
-    ).toHaveAttribute("src", "/with-the-beatles.jpg");
+    const image = screen.getByRole("img", {
+      name: "With the Beatles 風のイラスト",
+    });
+    expect(image).toHaveAttribute("src", "/with-the-beatles.jpg");
+    expect(image.closest("figure")).not.toBeNull();
+    expect(image).toHaveClass("border", "border-stone-300");
+    expect(container.querySelector("p > figure")).toBeNull();
   });
 });
