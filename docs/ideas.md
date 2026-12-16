@@ -8,7 +8,7 @@
 
 ### 採用した画面の形（2026-12-16）
 
-- ナビは Home / Charts / About（既存どおり英語）。パスは `/charts`。見出し・title・About の節は日本語（例: グラフ | ビートルズDB）。Charts は複数の図向きで、Graph より一般的。
+- ナビは Songs / Charts / About（英語）。パスは `/charts`。見出し・title・About の節は日本語（例: グラフ | ビートルズDB）。Charts は複数の図向きで、Graph より一般的。
 - パスは `/charts`。スマホでも同じ3メニューを出す。
 - カテゴリ切替は曲一覧と同じタブ（先頭 All）を流用する。初期表示は All（全体）。
 - ライブラリは **Recharts**。色はサイトの `#A63744` / `#c26772` / `#888` と stone 系に合わせる。

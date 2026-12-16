@@ -67,7 +67,7 @@ test("曲詳細を表示し、演奏クレジットから曲一覧へ絞り込�
   await expect(page.getByText("traditional")).toBeVisible();
   await expect(page.getByText("John Lennon: rhythm guitar")).toBeVisible();
   await expect(page.getByText("一行目")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Home" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Songs" }).first()).toBeVisible();
 
   const listRequest = page.waitForRequest(
     (request) => new URL(request.url()).pathname === "/tracks",

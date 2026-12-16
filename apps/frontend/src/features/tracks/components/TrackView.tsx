@@ -154,7 +154,7 @@ export const TrackView = ({ track, total = null }: TrackViewProps) => {
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-stone-500">
           <li>
             <a className={pageLinkClass} href={songListPath}>
-              Home
+              Songs
             </a>
           </li>
           <li aria-hidden="true">/</li>

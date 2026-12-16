@@ -81,7 +81,7 @@ describe("TrackListView", () => {
     expect(screen.getByText("該当する曲はありません。")).toBeInTheDocument();
   });
 
-  it("パンくずの Home とカテゴリで年と format を外せる", () => {
+  it("パンくずの Songs とカテゴリで年と format を外せる", () => {
     render(
       <TrackListView
         filters={{ ...filters, year: "1963", format: "Single", q: "love" }}
@@ -97,7 +97,7 @@ describe("TrackListView", () => {
     );
 
     const crumb = screen.getByRole("navigation", { name: "パンくず" });
-    expect(within(crumb).getByRole("link", { name: "Home" })).toHaveAttribute(
+    expect(within(crumb).getByRole("link", { name: "Songs" })).toHaveAttribute(
       "href",
       "/",
     );

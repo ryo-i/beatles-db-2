@@ -46,7 +46,7 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 
 - `app/page.tsx` : 全体の曲一覧 `/`。`SiteFrame` の中で、年、format、カタログ番号、アーティスト、オリジナル、フリーワード、人物と役割、ページを URL のクエリにして、ブラウザから `GET /tracks` を呼ぶ。`?category=` は `/category/:path` へ移す
 - `app/category/[category]/page.tsx` : カテゴリの曲一覧 `/category/:path`。絞り込みのクエリは `/` と同じ。カテゴリはパスなので、API へは `category` として付ける
-- `components/SiteFrame.tsx` : 曲一覧、曲詳細、About、グラフで使うヘッダー、検索、フッター。ナビは Home / Charts / About
+- `components/SiteFrame.tsx` : 曲一覧、曲詳細、About、グラフで使うヘッダー、検索、フッター。ナビは Songs / Charts / About
 - `components/CategoryNav.tsx` : カテゴリタブ。曲一覧とグラフで共有する
 - `components/ContentFigure.tsx` : 本文用の画像。`figure` と `border-stone-300` の細い線。About の Markdown 画像から使う
 - `components/page.tsx` : ページ幅（`PageMain`）、見出し（`PageHeading` など）、リード、リンク色。一覧・詳細・About・グラフで共有する

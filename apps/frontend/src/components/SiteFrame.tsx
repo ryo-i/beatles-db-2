@@ -53,7 +53,7 @@ export const SiteFrame = ({ children }: { children: React.ReactNode }) => {
                     aria-current={homeCurrent ? "page" : undefined}
                     className={menuItemClass(homeCurrent)}
                   >
-                    Home
+                    Songs
                   </a>
                 </li>
                 <li>

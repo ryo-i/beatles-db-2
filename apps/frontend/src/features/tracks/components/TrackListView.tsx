@@ -55,7 +55,7 @@ export const TrackListView = ({
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <li>
               <a className={pageLinkClass} href={songListPath}>
-                Home
+                Songs
               </a>
             </li>
             {filters.category ? (
