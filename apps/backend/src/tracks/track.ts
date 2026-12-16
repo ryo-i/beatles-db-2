@@ -8,6 +8,18 @@ export type TrackPerson = {
 
 export type Billing = 'primary' | 'secondary';
 
+export const BILLED_ROLE_NAMES: readonly string[] = [
+  'vocal',
+  'songwriter',
+  'producer',
+  'engineer',
+  'film director',
+  'mv director',
+];
+
+export const TRACK_ROLE_GROUPS = ['performance', 'artwork'] as const;
+export type TrackRoleGroup = (typeof TRACK_ROLE_GROUPS)[number];
+
 export type BilledCredit = {
   person: TrackPerson;
   billing: Billing;
@@ -96,9 +108,13 @@ export type TrackListQuery = {
   category?: string;
   year?: number;
   format?: 'Album' | 'Single' | 'EP';
+  catalogCode?: string;
+  artist?: string;
+  original?: string;
   q?: string;
   person?: string;
   role?: string;
+  roleGroup?: TrackRoleGroup;
   page: number;
 };
 
@@ -126,3 +142,5 @@ export type TrackList = {
   formats: Array<'Album' | 'Single' | 'EP'>;
   tracks: TrackListItem[];
 };
+
+export type TrackReleaseSummary = Pick<TrackListItem['release'], 'title' | 'format'>;

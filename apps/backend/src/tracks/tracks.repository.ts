@@ -1,7 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
-import { TrackList, TrackListQuery, TrackRecord } from './track';
+import {
+  BILLED_ROLE_NAMES,
+  TrackList,
+  TrackListQuery,
+  TrackRecord,
+  TrackReleaseSummary,
+} from './track';
 
 const trackInclude = {
   originals: { orderBy: { id: 'asc' as const } },
@@ -34,6 +40,13 @@ export class TracksRepository {
 
   countTracks(): Promise<number> {
     return this.prisma.track.count();
+  }
+
+  findRelease(catalogCode: string): Promise<TrackReleaseSummary | null> {
+    return this.prisma.release.findUnique({
+      where: { catalogCode },
+      select: { title: true, format: true },
+    });
   }
 
   async findById(id: number): Promise<TrackRecord | null> {
@@ -144,6 +157,9 @@ function listWhere(query: TrackListQuery): Prisma.TrackWhereInput {
   if (query.format) {
     release.format = query.format;
   }
+  if (query.catalogCode) {
+    release.catalogCode = query.catalogCode;
+  }
   if (query.year) {
     release.releaseDate = {
       gte: new Date(Date.UTC(query.year, 0, 1)),
@@ -155,9 +171,17 @@ function listWhere(query: TrackListQuery): Prisma.TrackWhereInput {
   if (Object.keys(release).length > 0) {
     where.release = release;
   }
+  if (query.artist) {
+    where.artist = query.artist;
+  }
+  if (query.original) {
+    where.originals = { some: { name: query.original } };
+  }
   const text = query.q ? textMatches(query.q) : undefined;
   const credits =
-    query.person || query.role ? personRoleMatches(query) : undefined;
+    query.person || query.role || query.roleGroup
+      ? personRoleMatches(query)
+      : undefined;
   if (text && credits) {
     where.AND = [{ OR: text }, { OR: credits }];
   } else if (text) {
@@ -169,14 +193,33 @@ function listWhere(query: TrackListQuery): Prisma.TrackWhereInput {
 }
 
 function personRoleMatches(query: TrackListQuery): Prisma.TrackWhereInput[] {
-  const sameCredit = {
-    ...(query.person ? { person: { name: query.person } } : {}),
-    ...(query.role ? { role: { name: query.role } } : {}),
-  };
-  return [
-    { credits: { some: sameCredit } },
-    { release: { credits: { some: sameCredit } } },
-  ];
+  const person = query.person ? { person: { name: query.person } } : {};
+  const role = query.role ? { role: { name: query.role } } : {};
+  const sameCredit = { ...person, ...role };
+  const trackCredit = { credits: { some: sameCredit } };
+  const releaseCredit = { release: { credits: { some: sameCredit } } };
+
+  if (query.roleGroup === 'performance') {
+    return [
+      {
+        credits: {
+          some: {
+            ...person,
+            role: {
+              name: {
+                ...(query.role ? { equals: query.role } : {}),
+                notIn: [...BILLED_ROLE_NAMES],
+              },
+            },
+          },
+        },
+      },
+    ];
+  }
+  if (query.roleGroup === 'artwork') {
+    return [releaseCredit];
+  }
+  return [trackCredit, releaseCredit];
 }
 
 function yearsOf(facets: { release: { releaseDate: Date } }[]): number[] {

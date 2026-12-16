@@ -1,6 +1,6 @@
 # アーキテクチャ
 
-いま動いている画面は、曲一覧 `/` と `/category/:path`、曲詳細 `/track/:id`、About `/about` です。曲一覧は `GET /tracks`、曲数は `GET /tracks/count`、曲詳細は `GET /tracks/:id` です。曲のテーブルは Prisma にあり、370曲は `data/seed/` から入ります。今後の曲データは `data/seed/` を直します。`data/data.json` は初期のスプシの書き出しです。実装の順番は [plan.md](plan.md) です。
+いま動いている画面は、曲一覧 `/` と `/category/:path`、曲詳細 `/track/:id`、About `/about` です。曲一覧は `GET /tracks`、曲数は `GET /tracks/count`、収録作品の表示名は `GET /tracks/release`、曲詳細は `GET /tracks/:id` です。曲のテーブルは Prisma にあり、370曲は `data/seed/` から入ります。今後の曲データは `data/seed/` を直します。`data/data.json` は初期のスプシの書き出しです。実装の順番は [plan.md](plan.md) です。
 
 ## バックエンド
 
@@ -36,7 +36,7 @@ title と description はページの metadata に置きます。`og:title` と 
 Page → Feature（Component / Hook / API） → 共通 axios クライアント
 ```
 
-- `app/page.tsx` : 全体の曲一覧 `/`。`SiteFrame` の中で、年、format、フリーワード、人物と役割、ページを URL のクエリにして、ブラウザから `GET /tracks` を呼ぶ。`?category=` は `/category/:path` へ移す
+- `app/page.tsx` : 全体の曲一覧 `/`。`SiteFrame` の中で、年、format、カタログ番号、アーティスト、オリジナル、フリーワード、人物と役割、ページを URL のクエリにして、ブラウザから `GET /tracks` を呼ぶ。`?category=` は `/category/:path` へ移す
 - `app/category/[category]/page.tsx` : カテゴリの曲一覧 `/category/:path`。絞り込みのクエリは `/` と同じ。カテゴリはパスなので、API へは `category` として付ける
 - `components/SiteFrame.tsx` : 曲一覧、曲詳細、About で使うヘッダー、検索、フッター
 - `app/about/layout.tsx` : About。中身は `SiteFrame`
@@ -54,8 +54,8 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 - `features/tracks/components/TrackListView.tsx` : 曲一覧の表示。Storybook で使う
 - `features/tracks/hooks/useTrack.ts` : 曲詳細の取得
 - `features/tracks/hooks/useTrackList.ts` : 曲一覧の取得
-- `features/tracks/api/track-api.ts` : `GET /tracks`、`GET /tracks/count`、`GET /tracks/:id`。フリーワードは曲名、アーティスト、収録作品名、オリジナル、人物、役割、レーベル、国、備考を見る
-- `features/tracks/types/track.ts` : 生成型から `TrackDetail` と `TrackList` を再エクスポート
+- `features/tracks/api/track-api.ts` : `GET /tracks`、`GET /tracks/count`、`GET /tracks/release`、`GET /tracks/:id`。フリーワードは曲名、アーティスト、収録作品名、オリジナル、人物、役割、レーベル、国、備考を見る。`GET /tracks/release` は一覧のパンくずと title 用に、カタログ番号から作品名と形式だけを取る
+- `features/tracks/types/track.ts` : 生成型から `TrackDetail` と `TrackList`、`TrackReleaseSummary` を再エクスポート
 - `lib/api-client.ts` : 共通 axios クライアント
 - `lib/openapi.d.ts` : OpenAPI から生成した型。直接編集しない
 

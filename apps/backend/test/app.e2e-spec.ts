@@ -6,9 +6,22 @@ import { PrismaService } from './../src/prisma/prisma.service';
 
 describe('API (e2e)', () => {
   let app: INestApplication;
+  let count: jest.Mock;
 
   beforeEach(async () => {
+    count = jest.fn().mockResolvedValue(1);
     const prismaServiceMock = {
+      release: {
+        findUnique: jest.fn().mockImplementation(({ where }) => {
+          if (where.catalogCode === 'BE-A-01') {
+            return { title: 'Please Please Me', format: 'Album' };
+          }
+          if (where.catalogCode === 'BE-S-02') {
+            return { title: 'Please Please Me', format: 'Single' };
+          }
+          return null;
+        }),
+      },
       track: {
         findUnique: jest.fn().mockImplementation(({ where }) => {
           if (where.id !== 10) {
@@ -16,7 +29,7 @@ describe('API (e2e)', () => {
           }
           return trackRow();
         }),
-        count: jest.fn().mockResolvedValue(1),
+        count,
         findMany: jest.fn().mockImplementation((args) => {
           if (args.select?.id) {
             return [listRow()];
@@ -97,6 +110,51 @@ describe('API (e2e)', () => {
       });
   });
 
+  it('/tracks (GET) filters artwork by person at the release level', async () => {
+    await request(app.getHttpServer())
+      .get('/tracks')
+      .query({ person: 'Robert Freeman', roleGroup: 'artwork' })
+      .expect(200);
+
+    expect(count).toHaveBeenCalledWith({
+      where: {
+        OR: [
+          {
+            release: {
+              credits: { some: { person: { name: 'Robert Freeman' } } },
+            },
+          },
+        ],
+      },
+    });
+  });
+
+  it('/tracks (GET) accepts exact release, artist, and original filters', async () => {
+    await request(app.getHttpServer())
+      .get('/tracks')
+      .query({
+        catalogCode: 'BE-A-01',
+        artist: 'The Beatles',
+        original: 'Carl Perkins',
+      })
+      .expect(200);
+
+    expect(count).toHaveBeenCalledWith({
+      where: {
+        release: { catalogCode: 'BE-A-01' },
+        artist: 'The Beatles',
+        originals: { some: { name: 'Carl Perkins' } },
+      },
+    });
+  });
+
+  it('/tracks (GET) returns 400 when roleGroup is unknown', () => {
+    return request(app.getHttpServer())
+      .get('/tracks')
+      .query({ roleGroup: 'unknown' })
+      .expect(400);
+  });
+
   it('/tracks (GET) returns 400 when format is unknown', () => {
     return request(app.getHttpServer())
       .get('/tracks')
@@ -109,6 +167,28 @@ describe('API (e2e)', () => {
       .get('/tracks/count')
       .expect(200)
       .expect({ total: 1 });
+  });
+
+  it.each([
+    ['BE-A-01', 'Album'],
+    ['BE-S-02', 'Single'],
+  ])('/tracks/release (GET) distinguishes %s from a same-named release', (catalogCode, format) => {
+    return request(app.getHttpServer())
+      .get('/tracks/release')
+      .query({ catalogCode })
+      .expect(200)
+      .expect({ title: 'Please Please Me', format });
+  });
+
+  it('/tracks/release (GET) returns 404 for an unknown release', () => {
+    return request(app.getHttpServer())
+      .get('/tracks/release')
+      .query({ catalogCode: 'NOT-A-RELEASE' })
+      .expect(404);
+  });
+
+  it('/tracks/release (GET) returns 400 for a missing code', () => {
+    return request(app.getHttpServer()).get('/tracks/release').expect(400);
   });
 
   it('/tracks/:id (GET)', () => {

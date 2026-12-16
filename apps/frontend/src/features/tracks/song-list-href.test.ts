@@ -1,4 +1,4 @@
-import { songListHead, songListQuery } from "./song-list-href";
+import { listQueryText, songListHead, songListQuery } from "./song-list-href";
 
 const homeDescription =
   "ビートルズが結成から解散までにリリースした楽曲（1961〜1970年）のデータベース";
@@ -34,19 +34,58 @@ describe("songListHead", () => {
       q: "love",
       person: "John Lennon",
       role: "vocal",
+      roleGroup: undefined,
     });
     expect(songListHead(undefined, query)).toEqual({
       title:
-        "year: 1965, format: Album, search: love, person: John Lennon, role: vocal の楽曲一覧 | ビートルズDB",
+        "発売年：1965年、収録形式：アルバム、フリーワード：「love」、人物：John Lennon、役割：リードボーカルの楽曲一覧 | ビートルズDB",
       description:
-        "year: 1965, format: Album, search: love, person: John Lennon, role: vocal の楽曲一覧です。",
+        "発売年：1965年、収録形式：アルバム、フリーワード：「love」、人物：John Lennon、役割：リードボーカルの楽曲一覧です。",
     });
+  });
+
+  it("URL のクレジット区分もメタデータでは役割として表示する", () => {
+    const query = songListQuery({
+      person: "Robert Freeman",
+      roleGroup: "artwork",
+    });
+
+    expect(songListHead(undefined, query)).toEqual({
+      title:
+        "人物：Robert Freeman、役割：アートワークの楽曲一覧 | ビートルズDB",
+      description: "人物：Robert Freeman、役割：アートワークの楽曲一覧です。",
+    });
+  });
+
+  it("作品・アーティスト・オリジナルの絞り込みをメタデータに入れる", () => {
+    const query = songListQuery(
+      new URLSearchParams(
+        "catalogCode=BE-A-01&artist=The+Beatles&original=Carl+Perkins",
+      ),
+    );
+    const release = { title: "Please Please Me", format: "Album" as const };
+    const condition =
+      "収録作品：Please Please Me（アルバム）、アーティスト：The Beatles、オリジナル：Carl Perkins";
+    expect(songListHead("beatles", query, release)).toEqual({
+      title: `Beatles（${condition}）の楽曲一覧 | ビートルズDB`,
+      description: `Beatles（${condition}）の楽曲一覧です。`,
+    });
+  });
+
+  it("作品名が取得できなくても識別用の番号を表示しない", () => {
+    expect(listQueryText({ catalogCode: "BE-A-01" })).toBe("収録作品で絞り込み");
   });
 
   it("カテゴリと検索条件を両方入れる", () => {
     expect(songListHead("beatles", { year: "1965" })).toEqual({
-      title: "Beatles（year: 1965）の楽曲一覧 | ビートルズDB",
-      description: "Beatles（year: 1965）の楽曲一覧です。",
+      title: "Beatles（発売年：1965年）の楽曲一覧 | ビートルズDB",
+      description: "Beatles（発売年：1965年）の楽曲一覧です。",
     });
+  });
+
+  it("区分と個別の役割が両方ある場合は、元の表記を括弧に入れる", () => {
+    expect(
+      listQueryText({ role: "rhythm guitar", roleGroup: "performance" }),
+    ).toBe("役割：演奏（rhythm guitar）");
   });
 });

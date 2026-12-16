@@ -55,6 +55,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/tracks/release": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** 曲一覧の表示に使う収録作品名と形式を取得する */
+    get: operations["TracksController_getRelease"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/tracks/{id}": {
     parameters: {
       query?: never;
@@ -126,6 +143,15 @@ export interface components {
     TrackCount: {
       /** @example 370 */
       total: number;
+    };
+    TrackReleaseSummary: {
+      /** @example Love Me Do */
+      title: string;
+      /**
+       * @example Single
+       * @enum {string}
+       */
+      format: "Album" | "Single" | "EP";
     };
     TrackOriginal: {
       /** @example The Beatles */
@@ -243,10 +269,18 @@ export interface operations {
         category?: string;
         year?: number;
         format?: "Album" | "Single" | "EP";
+        /** @description リリースのカタログ番号の完全一致 */
+        catalogCode?: string;
+        /** @description 曲のアーティスト表記の完全一致 */
+        artist?: string;
+        /** @description オリジナル欄のいずれか1件の名前との完全一致 */
+        original?: string;
         /** @description 曲名、アーティスト、収録作品名、オリジナル、人物、役割、レーベル、国、備考 */
         q?: string;
         person?: string;
         role?: string;
+        /** @description 曲詳細の欄で絞る。performance は演奏クレジット、artwork はリリースのアートワーク。person や role も指定した場合は同じクレジットに適用する。 */
+        roleGroup?: "performance" | "artwork";
         page?: number;
       };
       header?: never;
@@ -281,6 +315,41 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["TrackCount"];
         };
+      };
+    };
+  };
+  TracksController_getRelease: {
+    parameters: {
+      query: {
+        catalogCode: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TrackReleaseSummary"];
+        };
+      };
+      /** @description カタログ番号がない、または文字列でない */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 収録作品が見つからない */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

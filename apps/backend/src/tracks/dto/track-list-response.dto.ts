@@ -1,4 +1,4 @@
-import { ApiProperty, ApiSchema } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema, PickType } from '@nestjs/swagger';
 
 @ApiSchema({ name: 'TrackListRelease' })
 export class TrackListReleaseDto {
@@ -23,6 +23,12 @@ export class TrackListReleaseDto {
   @ApiProperty({ example: 'Beatles' })
   category: string;
 }
+
+@ApiSchema({ name: 'TrackReleaseSummary' })
+export class TrackReleaseSummaryDto extends PickType(TrackListReleaseDto, [
+  'title',
+  'format',
+]) {}
 
 @ApiSchema({ name: 'TrackListItem' })
 export class TrackListItemDto {

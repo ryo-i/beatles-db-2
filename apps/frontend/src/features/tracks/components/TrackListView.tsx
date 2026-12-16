@@ -1,25 +1,23 @@
 import React from "react";
 import {
   categories,
+  formatLabel,
   listQueryText,
   songListHref,
   songListPath,
+  type SongListQuery,
 } from "../song-list-href";
-import type { TrackList } from "../types/track";
+import type { TrackList, TrackReleaseSummary } from "../types/track";
 
-type TrackListFilters = {
+type TrackListFilters = SongListQuery & {
   category: string;
-  year: string;
-  format: string;
-  q: string;
-  person: string;
-  role: string;
   page: number;
 };
 
 type TrackListViewProps = {
   list: TrackList;
   filters: TrackListFilters;
+  release?: TrackReleaseSummary;
 };
 
 const songLinkClass = "text-[#A63744] underline";
@@ -29,16 +27,7 @@ const tagClass =
 const currentTagClass =
   "inline-block rounded bg-[#c26772] px-1 py-0.5 text-[10px] leading-tight text-white no-underline";
 
-const kept = (filters: TrackListFilters) => ({
-  category: filters.category || undefined,
-  year: filters.year || undefined,
-  format: filters.format || undefined,
-  q: filters.q || undefined,
-  person: filters.person || undefined,
-  role: filters.role || undefined,
-});
-
-export const TrackListView = ({ list, filters }: TrackListViewProps) => {
+export const TrackListView = ({ list, filters, release }: TrackListViewProps) => {
   const categoryLabel =
     categories.find((category) => category.path === filters.category)?.label ??
     "楽曲一覧";
@@ -47,7 +36,7 @@ export const TrackListView = ({ list, filters }: TrackListViewProps) => {
   const from = list.total === 0 ? 0 : (list.page - 1) * list.pageSize + 1;
   const to = Math.min(list.page * list.pageSize, list.total);
   const pageCount = Math.ceil(list.total / list.pageSize);
-  const queryText = listQueryText(filters);
+  const queryText = listQueryText(filters, release);
 
   return (
     <section className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
@@ -122,7 +111,7 @@ export const TrackListView = ({ list, filters }: TrackListViewProps) => {
           <a
             key={year}
             href={songListHref({
-              ...kept(filters),
+              ...filters,
               year: String(year) === filters.year ? undefined : year,
               page: undefined,
             })}
@@ -137,22 +126,20 @@ export const TrackListView = ({ list, filters }: TrackListViewProps) => {
           <a
             key={format}
             href={songListHref({
-              ...kept(filters),
+              ...filters,
               format: format === filters.format ? undefined : format,
               page: undefined,
             })}
             className={format === filters.format ? currentTagClass : tagClass}
           >
-            {format}
+            {formatLabel(format)}
           </a>
         ))}
       </div>
 
       <div className="mt-6">
         <p className="text-sm text-stone-600">
-          {list.total}曲中 {from}–{to}件{filters.q ? ` 「${filters.q}」` : ""}
-          {filters.person ? ` 人物: ${filters.person}` : ""}
-          {filters.role ? ` 役割: ${filters.role}` : ""}
+          {list.total}曲中 {from}–{to}件{queryText ? `　${queryText}` : ""}
         </p>
         <PageNumbers
           pageCount={pageCount}
@@ -204,13 +191,13 @@ export const TrackListView = ({ list, filters }: TrackListViewProps) => {
                       format: track.release.format,
                     })}
                   >
-                    {track.release.format}
+                    {formatLabel(track.release.format)}
                   </a>
                   <a
                     className={textLinkClass}
                     href={songListHref({
                       category: filters.category || undefined,
-                      q: track.release.title,
+                      catalogCode: track.release.catalogCode,
                     })}
                   >
                     {track.release.title}
@@ -221,7 +208,7 @@ export const TrackListView = ({ list, filters }: TrackListViewProps) => {
                     className={textLinkClass}
                     href={songListHref({
                       category: filters.category || undefined,
-                      q: track.artist,
+                      artist: track.artist,
                     })}
                   >
                     {track.artist}
@@ -267,7 +254,7 @@ const PageNumbers = ({
             <li key={page}>
               <a
                 href={songListHref({
-                  ...kept(filters),
+                  ...filters,
                   page: page === 1 ? undefined : page,
                 })}
                 aria-current={selected ? "page" : undefined}

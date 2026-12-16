@@ -40,5 +40,5 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     );
   }
 
-  return <SongListPage />;
+  return <SongListPage query={songListQuery(params)} />;
 }

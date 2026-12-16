@@ -1,5 +1,10 @@
 import React from "react";
-import { songListHref, songListPath } from "../song-list-href";
+import {
+  formatLabel,
+  songListHref,
+  songListPath,
+  type RoleGroup,
+} from "../song-list-href";
 import type { BilledCredit, RoleCredit, TrackDetail } from "../types/track";
 
 type TrackViewProps = {
@@ -21,16 +26,6 @@ const billedLinks = (credits: BilledCredit[], role: string) => {
         : credit.person.name,
     href: songListHref({ person: credit.person.name, role }),
   }));
-};
-
-const roleLines = (credits: RoleCredit[]) => {
-  if (credits.length === 0) {
-    return null;
-  }
-
-  return credits.map(
-    (credit) => `${credit.person.name}: ${credit.roles.join(", ")}`,
-  );
 };
 
 const slashParts = (value: string | null) => {
@@ -79,23 +74,23 @@ const InfoRow = ({
   );
 };
 
-const ItemList = ({ lines }: { lines: string[] | null }) => {
-  if (!lines) {
-    return null;
-  }
-
-  return (
-    <ul className="space-y-1">
-      {lines.map((line, index) => (
-        <li key={`${line}-${index}`}>
-          <a className={linkClass} href={songListHref({ q: line })}>
-            {line}
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-};
+const NameFilterList = ({
+  names,
+  field,
+}: {
+  names: string[];
+  field: "artist" | "original";
+}) => (
+  <ul className="space-y-1">
+    {names.map((name, index) => (
+      <li key={`${name}-${index}`}>
+        <a className={linkClass} href={songListHref({ [field]: name })}>
+          {name}
+        </a>
+      </li>
+    ))}
+  </ul>
+);
 
 const LinkList = ({
   items,
@@ -119,11 +114,31 @@ const LinkList = ({
   );
 };
 
+const RoleCreditList = ({
+  credits,
+  roleGroup,
+}: {
+  credits: RoleCredit[];
+  roleGroup: RoleGroup;
+}) => (
+  <ul className="space-y-1">
+    {credits.map(({ person, roles }) => (
+      <li key={person.id}>
+        <a
+          className={linkClass}
+          href={songListHref({ person: person.name, roleGroup })}
+        >
+          {person.name}
+        </a>
+        {`: ${roles.join(", ")}`}
+      </li>
+    ))}
+  </ul>
+);
+
 export const TrackView = ({ track, total = null }: TrackViewProps) => {
   const remarks = slashParts(track.remarks);
   const sources = slashParts(track.source);
-  const performers = roleLines(track.performers);
-  const artwork = roleLines(track.artwork);
   const originals = originalText(track);
   const songwriters = billedLinks(track.songwriters, "songwriter");
   const vocals = billedLinks(track.vocals, "vocal");
@@ -166,10 +181,12 @@ export const TrackView = ({ track, total = null }: TrackViewProps) => {
 
       <dl className="mt-6">
         <InfoRow label="アーティスト">
-          <ItemList lines={[track.artist]} />
+          <NameFilterList names={[track.artist]} field="artist" />
         </InfoRow>
         <InfoRow label="オリジナル">
-          {originals ? <ItemList lines={originals} /> : null}
+          {originals ? (
+            <NameFilterList names={originals} field="original" />
+          ) : null}
         </InfoRow>
         <InfoRow label="作者">
           {songwriters ? <LinkList items={songwriters} /> : null}
@@ -178,20 +195,11 @@ export const TrackView = ({ track, total = null }: TrackViewProps) => {
           {vocals ? <LinkList items={vocals} /> : null}
         </InfoRow>
         <InfoRow label="演奏">
-          {performers ? (
-            <ul className="space-y-1">
-              {track.performers.map((credit) => (
-                <li key={credit.person.id}>
-                  <a
-                    className={linkClass}
-                    href={songListHref({ person: credit.person.name })}
-                  >
-                    {credit.person.name}
-                  </a>
-                  {`: ${credit.roles.join(", ")}`}
-                </li>
-              ))}
-            </ul>
+          {track.performers.length > 0 ? (
+            <RoleCreditList
+              credits={track.performers}
+              roleGroup="performance"
+            />
           ) : null}
         </InfoRow>
         <InfoRow label="プロデューサー">
@@ -201,20 +209,8 @@ export const TrackView = ({ track, total = null }: TrackViewProps) => {
           {engineers ? <LinkList items={engineers} /> : null}
         </InfoRow>
         <InfoRow label="アートワーク">
-          {artwork ? (
-            <ul className="space-y-1">
-              {track.artwork.map((credit) => (
-                <li key={credit.person.id}>
-                  <a
-                    className={linkClass}
-                    href={songListHref({ person: credit.person.name })}
-                  >
-                    {credit.person.name}
-                  </a>
-                  {`: ${credit.roles.join(", ")}`}
-                </li>
-              ))}
-            </ul>
+          {track.artwork.length > 0 ? (
+            <RoleCreditList credits={track.artwork} roleGroup="artwork" />
           ) : null}
         </InfoRow>
         <InfoRow label="ディレクター（映画）">
@@ -226,16 +222,16 @@ export const TrackView = ({ track, total = null }: TrackViewProps) => {
         <InfoRow label="収録作品">
           <a
             className={linkClass}
-            href={songListHref({ q: track.release.title })}
+            href={songListHref({ catalogCode: track.release.catalogCode })}
           >
             {track.release.title}
           </a>
-          {`（${track.release.catalogCode}、`}
+          （
           <a
             className={linkClass}
             href={songListHref({ format: track.release.format })}
           >
-            {track.release.format}
+            {formatLabel(track.release.format)}
           </a>
           ）
         </InfoRow>
@@ -243,12 +239,14 @@ export const TrackView = ({ track, total = null }: TrackViewProps) => {
           {`No. ${track.number}（Disc ${track.disc}, Side ${track.side}）`}
         </InfoRow>
         <InfoRow label="発売日">
+          {`${track.release.releaseDate}（`}
           <a
             className={linkClass}
             href={songListHref({ year: track.release.year })}
           >
-            {`${track.release.releaseDate}（${track.release.year}年）`}
+            {`${track.release.year}年`}
           </a>
+          ）
         </InfoRow>
         <InfoRow label="レーベル">
           {`${track.release.label}（${track.release.country}）`}

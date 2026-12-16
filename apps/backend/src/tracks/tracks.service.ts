@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { TracksRepository } from './tracks.repository';
 import {
+  BILLED_ROLE_NAMES,
   BilledCredit,
   RoleCredit,
   TrackCredit,
@@ -8,16 +9,8 @@ import {
   TrackList,
   TrackListQuery,
   TrackRecord,
+  TrackReleaseSummary,
 } from './track';
-
-const BILLED_ROLE_NAMES = new Set([
-  'vocal',
-  'songwriter',
-  'producer',
-  'engineer',
-  'film director',
-  'mv director',
-]);
 
 @Injectable()
 export class TracksService {
@@ -32,6 +25,14 @@ export class TracksService {
       throw new NotFoundException('Track not found');
     }
     return toDetail(track);
+  }
+
+  async getRelease(catalogCode: string): Promise<TrackReleaseSummary> {
+    const release = await this.tracksRepository.findRelease(catalogCode);
+    if (!release) {
+      throw new NotFoundException('Release not found');
+    }
+    return release;
   }
 
   /**
@@ -60,7 +61,9 @@ function toDetail(track: TrackRecord): TrackDetail {
     songwriters: billed(track.credits, 'songwriter'),
     vocals: billed(track.credits, 'vocal'),
     performers: groupByPerson(
-      track.credits.filter((credit) => !BILLED_ROLE_NAMES.has(credit.role)),
+      track.credits.filter(
+        (credit) => !BILLED_ROLE_NAMES.includes(credit.role),
+      ),
     ),
     producers: billed(track.credits, 'producer'),
     engineers: billed(track.credits, 'engineer'),

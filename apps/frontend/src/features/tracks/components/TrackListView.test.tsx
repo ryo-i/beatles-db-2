@@ -23,7 +23,7 @@ const release = {
 };
 
 describe("TrackListView", () => {
-  it("曲名から曲詳細へ進む", () => {
+  it("曲名から詳細へ進み、作品名とアーティスト名で項目別に絞る", () => {
     render(
       <TrackListView
         filters={filters}
@@ -52,6 +52,14 @@ describe("TrackListView", () => {
     expect(screen.getByRole("link", { name: "1 Love Me Do" })).toHaveAttribute(
       "href",
       "/track/3",
+    );
+    expect(screen.getByRole("link", { name: "Love Me Do" })).toHaveAttribute(
+      "href",
+      "/category/beatles?catalogCode=BE-S-01",
+    );
+    expect(screen.getByRole("link", { name: "The Beatles" })).toHaveAttribute(
+      "href",
+      "/category/beatles?artist=The+Beatles",
     );
   });
 
@@ -96,14 +104,15 @@ describe("TrackListView", () => {
     expect(
       within(crumb).getByRole("link", { name: "Beatles" }),
     ).toHaveAttribute("href", "/category/beatles");
-    expect(
-      within(crumb).getByText("year: 1963, format: Single, search: love"),
-    ).toBeInTheDocument();
+    const condition =
+      "発売年：1963年、収録形式：シングル、フリーワード：「love」";
+    expect(within(crumb).getByText(condition)).toBeInTheDocument();
+    expect(screen.getByText(/^2曲中/)).toHaveTextContent(condition);
     expect(screen.getByRole("link", { name: "1963" })).toHaveAttribute(
       "href",
       "/category/beatles?format=Single&q=love",
     );
-    expect(screen.getByRole("link", { name: "Single" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "シングル" })).toHaveAttribute(
       "href",
       "/category/beatles?year=1963&q=love",
     );
@@ -135,6 +144,82 @@ describe("TrackListView", () => {
     expect(screen.getAllByRole("link", { name: "3" })[0]).toHaveAttribute(
       "href",
       "/category/beatles?page=3",
+    );
+  });
+
+  it("作品名は表示し、厳しく絞って0件でもパンくずの条件は残す", () => {
+    render(
+      <TrackListView
+        release={{ title: "Please Please Me", format: "Album" }}
+        filters={{
+          ...filters,
+          catalogCode: "BE-A-01",
+          person: "Nobody",
+        }}
+        list={{
+          total: 0,
+          page: 1,
+          pageSize: 50,
+          years: [1963],
+          formats: ["Album"],
+          tracks: [],
+        }}
+      />,
+    );
+
+    const condition = "収録作品：Please Please Me（アルバム）、人物：Nobody";
+    expect(
+      within(screen.getByRole("navigation", { name: "パンくず" })).getByText(
+        condition,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/^0曲中/)).toHaveTextContent(condition);
+    expect(screen.queryByText(/BE-A-01/)).not.toBeInTheDocument();
+    expect(screen.getByText("該当する曲はありません。")).toBeInTheDocument();
+  });
+
+  it("項目とクレジットの絞り込みを表示し、年・format・ページのリンクで保持する", () => {
+    render(
+      <TrackListView
+        release={{ title: "Please Please Me", format: "Album" }}
+        filters={{
+          ...filters,
+          catalogCode: "BE-A-01",
+          artist: "The Beatles",
+          original: "Carl Perkins",
+          person: "John Lennon",
+          roleGroup: "performance",
+          page: 2,
+        }}
+        list={{
+          total: 60,
+          page: 2,
+          pageSize: 50,
+          years: [1962],
+          formats: ["Single"],
+          tracks: [],
+        }}
+      />,
+    );
+
+    const crumb = screen.getByRole("navigation", { name: "パンくず" });
+    const condition =
+      "収録作品：Please Please Me（アルバム）、アーティスト：The Beatles、オリジナル：Carl Perkins、人物：John Lennon、役割：演奏";
+    expect(within(crumb).getByText(condition)).toBeInTheDocument();
+    expect(screen.getByText(/^60曲中/)).toHaveTextContent(condition);
+    const itemQuery =
+      "catalogCode=BE-A-01&artist=The+Beatles&original=Carl+Perkins&roleGroup=performance";
+    expect(screen.getByRole("link", { name: "1962" })).toHaveAttribute(
+      "href",
+      `/category/beatles?year=1962&person=John+Lennon&${itemQuery}`,
+    );
+    expect(screen.getByRole("link", { name: "シングル" })).toHaveAttribute(
+      "href",
+      `/category/beatles?format=Single&person=John+Lennon&${itemQuery}`,
+    );
+    expect(screen.getAllByRole("link", { name: "1" })[0]).toHaveAttribute(
+      "href",
+      `/category/beatles?person=John+Lennon&${itemQuery}`,
     );
   });
 });

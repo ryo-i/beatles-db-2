@@ -56,6 +56,36 @@
             }
           },
           {
+            "name": "catalogCode",
+            "required": false,
+            "in": "query",
+            "description": "リリースのカタログ番号の完全一致",
+            "schema": {
+              "example": "BE-A-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "artist",
+            "required": false,
+            "in": "query",
+            "description": "曲のアーティスト表記の完全一致",
+            "schema": {
+              "example": "The Beatles",
+              "type": "string"
+            }
+          },
+          {
+            "name": "original",
+            "required": false,
+            "in": "query",
+            "description": "オリジナル欄のいずれか1件の名前との完全一致",
+            "schema": {
+              "example": "Carl Perkins",
+              "type": "string"
+            }
+          },
+          {
             "name": "q",
             "required": false,
             "in": "query",
@@ -81,6 +111,16 @@
             "schema": {
               "example": "vocal",
               "type": "string"
+            }
+          },
+          {
+            "name": "roleGroup",
+            "required": false,
+            "in": "query",
+            "description": "曲詳細の欄で絞る。performance は演奏クレジット、artwork はリリースのアートワーク。person や role も指定した場合は同じクレジットに適用する。",
+            "schema": {
+              "type": "string",
+              "enum": ["performance", "artwork"]
             }
           },
           {
@@ -127,6 +167,42 @@
           }
         },
         "summary": "曲数を取得する",
+        "tags": ["tracks"]
+      }
+    },
+    "/tracks/release": {
+      "get": {
+        "operationId": "TracksController_getRelease",
+        "parameters": [
+          {
+            "name": "catalogCode",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "BE-A-01",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackReleaseSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "カタログ番号がない、または文字列でない"
+          },
+          "404": {
+            "description": "収録作品が見つからない"
+          }
+        },
+        "summary": "曲一覧の表示に使う収録作品名と形式を取得する",
         "tags": ["tracks"]
       }
     },
@@ -289,6 +365,21 @@
           }
         },
         "required": ["total"]
+      },
+      "TrackReleaseSummary": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Love Me Do"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["Album", "Single", "EP"],
+            "example": "Single"
+          }
+        },
+        "required": ["title", "format"]
       },
       "TrackOriginal": {
         "type": "object",

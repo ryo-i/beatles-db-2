@@ -1,6 +1,23 @@
 import { test, expect } from "@playwright/test";
 
-test("曲詳細を表示できる", async ({ page }) => {
+test("曲詳細を表示し、演奏クレジットから曲一覧へ絞り込む", async ({ page }) => {
+  await page.route("**/tracks/count", (route) =>
+    route.fulfill({ json: { total: 1 } }),
+  );
+  await page.route(
+    (url) => url.pathname === "/tracks",
+    (route) =>
+      route.fulfill({
+        json: {
+          total: 0,
+          page: 1,
+          pageSize: 50,
+          years: [],
+          formats: [],
+          tracks: [],
+        },
+      }),
+  );
   await page.route("**/tracks/1", async (route) => {
     await route.fulfill({
       status: 200,
@@ -51,4 +68,18 @@ test("曲詳細を表示できる", async ({ page }) => {
   await expect(page.getByText("John Lennon: rhythm guitar")).toBeVisible();
   await expect(page.getByText("一行目")).toBeVisible();
   await expect(page.getByRole("link", { name: "Home" }).first()).toBeVisible();
+
+  const listRequest = page.waitForRequest(
+    (request) => new URL(request.url()).pathname === "/tracks",
+  );
+  await page.getByRole("link", { name: "John Lennon" }).click();
+  const query = new URL((await listRequest).url()).searchParams;
+  expect(query.get("person")).toBe("John Lennon");
+  expect(query.get("roleGroup")).toBe("performance");
+  expect(query.has("role")).toBe(false);
+  await expect(
+    page
+      .getByRole("navigation", { name: "パンくず" })
+      .getByText("人物：John Lennon、役割：演奏"),
+  ).toBeVisible();
 });

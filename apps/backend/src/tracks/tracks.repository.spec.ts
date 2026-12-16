@@ -5,39 +5,49 @@ import { TracksRepository } from './tracks.repository';
 describe('TracksRepository', () => {
   let repository: TracksRepository;
   let findUnique: jest.Mock;
+  let findRelease: jest.Mock;
+  let count: jest.Mock;
+  let findMany: jest.Mock;
 
   beforeEach(async () => {
     findUnique = jest.fn().mockResolvedValue(null);
+    findRelease = jest.fn();
+    count = jest.fn().mockResolvedValue(0);
+    findMany = jest.fn().mockResolvedValue([]);
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         TracksRepository,
         {
           provide: PrismaService,
-          useValue: { track: { findUnique } },
+          useValue: {
+            track: { findUnique, count, findMany },
+            release: { findUnique: findRelease },
+          },
         },
       ],
     }).compile();
     repository = module.get(TracksRepository);
   });
 
-  it('filters a person and a role on the same credit', async () => {
-    const count = jest.fn().mockResolvedValue(0);
-    const findMany = jest.fn().mockResolvedValue([]);
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        TracksRepository,
-        {
-          provide: PrismaService,
-          useValue: { track: { count, findMany } },
-        },
-      ],
-    }).compile();
-    const listRepository = module.get(TracksRepository);
+  it('looks up the release independently of track filters', async () => {
+    const release = { title: 'Please Please Me', format: 'Album' };
+    findRelease.mockResolvedValue(release);
 
-    await listRepository.findList({
+    await expect(repository.findRelease('BE-A-01')).resolves.toEqual(release);
+    expect(findRelease).toHaveBeenCalledWith({
+      where: { catalogCode: 'BE-A-01' },
+      select: { title: true, format: true },
+    });
+  });
+
+  it('combines exact item filters, free text, and person and role on the same credit', async () => {
+    await repository.findList({
       category: 'beatles',
       year: 1962,
       format: 'Single',
+      catalogCode: 'BE-S-01',
+      artist: 'The Beatles',
+      original: 'Carl Perkins',
       q: 'love',
       person: 'John Lennon',
       role: 'vocal',
@@ -49,11 +59,14 @@ describe('TracksRepository', () => {
         release: {
           path: 'beatles',
           format: 'Single',
+          catalogCode: 'BE-S-01',
           releaseDate: {
             gte: new Date(Date.UTC(1962, 0, 1)),
             lt: new Date(Date.UTC(1963, 0, 1)),
           },
         },
+        artist: 'The Beatles',
+        originals: { some: { name: 'Carl Perkins' } },
         AND: [
           {
             OR: [
@@ -133,6 +146,94 @@ describe('TracksRepository', () => {
                 },
               },
             ],
+          },
+        ],
+      },
+    });
+  });
+
+  it('limits performance to the person’s non-billed track credits', async () => {
+    await repository.findList({
+      person: 'John Lennon',
+      roleGroup: 'performance',
+      page: 1,
+    });
+
+    const where = {
+      OR: [
+        {
+          credits: {
+            some: {
+              person: { name: 'John Lennon' },
+              role: {
+                name: {
+                  notIn: [
+                    'vocal',
+                    'songwriter',
+                    'producer',
+                    'engineer',
+                    'film director',
+                    'mv director',
+                  ],
+                },
+              },
+            },
+          },
+        },
+      ],
+    };
+    expect(count).toHaveBeenCalledWith({ where });
+    expect(findMany).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({ where }),
+    );
+  });
+
+  it('limits artwork to release credits without dropping release filters', async () => {
+    await repository.findList({
+      person: 'Robert Freeman',
+      roleGroup: 'artwork',
+      format: 'Album',
+      page: 1,
+    });
+
+    expect(count).toHaveBeenCalledWith({
+      where: {
+        release: { format: 'Album' },
+        OR: [
+          {
+            release: {
+              credits: { some: { person: { name: 'Robert Freeman' } } },
+            },
+          },
+        ],
+      },
+    });
+  });
+
+  it('applies an exact role and the performance group to the same credit', async () => {
+    await repository.findList({
+      person: 'John Lennon',
+      role: 'harmonica',
+      roleGroup: 'performance',
+      page: 1,
+    });
+
+    expect(count).toHaveBeenCalledWith({
+      where: {
+        OR: [
+          {
+            credits: {
+              some: {
+                person: { name: 'John Lennon' },
+                role: {
+                  name: {
+                    equals: 'harmonica',
+                    notIn: expect.arrayContaining(['vocal', 'songwriter']),
+                  },
+                },
+              },
+            },
           },
         ],
       },

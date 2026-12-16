@@ -1,15 +1,27 @@
-import { Controller, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
 import {
+  BadRequestException,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Query,
+} from '@nestjs/common';
+import {
+  ApiBadRequestResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
   ApiParam,
+  ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
 import { TrackDetailResponseDto } from './dto/track-detail-response.dto';
 import { TrackListQueryDto } from './dto/track-list-query.dto';
 import { TrackCountResponseDto } from './dto/track-count-response.dto';
-import { TrackListResponseDto } from './dto/track-list-response.dto';
+import {
+  TrackListResponseDto,
+  TrackReleaseSummaryDto,
+} from './dto/track-list-response.dto';
 import { TracksService } from './tracks.service';
 
 @ApiTags('tracks')
@@ -28,9 +40,13 @@ export class TracksController {
       category: blankToUndefined(query.category),
       year: query.year,
       format: query.format,
+      catalogCode: blankToUndefined(query.catalogCode),
+      artist: blankToUndefined(query.artist),
+      original: blankToUndefined(query.original),
       q: blankToUndefined(query.q),
       person: blankToUndefined(query.person),
       role: blankToUndefined(query.role),
+      roleGroup: query.roleGroup,
       page: query.page ?? 1,
     });
   }
@@ -43,6 +59,20 @@ export class TracksController {
   @ApiOkResponse({ type: TrackCountResponseDto })
   async getTrackCount() {
     return { total: await this.tracksService.countTracks() };
+  }
+
+  @Get('release')
+  @ApiOperation({ summary: '曲一覧の表示に使う収録作品名と形式を取得する' })
+  @ApiQuery({ name: 'catalogCode', type: String, example: 'BE-A-01' })
+  @ApiOkResponse({ type: TrackReleaseSummaryDto })
+  @ApiBadRequestResponse({ description: 'カタログ番号がない、または文字列でない' })
+  @ApiNotFoundResponse({ description: '収録作品が見つからない' })
+  async getRelease(@Query('catalogCode') value: unknown) {
+    const catalogCode = typeof value === 'string' ? blankToUndefined(value) : undefined;
+    if (!catalogCode) {
+      throw new BadRequestException('catalogCode is required');
+    }
+    return await this.tracksService.getRelease(catalogCode);
   }
 
   /**

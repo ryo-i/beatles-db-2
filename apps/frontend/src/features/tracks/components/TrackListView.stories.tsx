@@ -80,6 +80,26 @@ export const PageTwo: Story = {
   },
 };
 
+export const PerformanceCredits: Story = {
+  args: {
+    ...WithTracks.args,
+    filters: {
+      ...filters,
+      category: "",
+      person: "John Lennon",
+      roleGroup: "performance",
+    },
+  },
+};
+
+export const ByRelease: Story = {
+  args: {
+    ...WithTracks.args,
+    filters: { ...filters, catalogCode: "BE-S-01" },
+    release: { title: "Love Me Do", format: "Single" },
+  },
+};
+
 export const Empty: Story = {
   args: {
     filters: { ...filters, q: "zzz" },

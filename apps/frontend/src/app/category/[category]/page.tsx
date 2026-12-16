@@ -21,10 +21,13 @@ export async function generateMetadata({
   return songListMetadata(category, songListQuery(await searchParams));
 }
 
-export default async function CategoryPage({ params }: CategoryPageProps) {
+export default async function CategoryPage({
+  params,
+  searchParams,
+}: CategoryPageProps) {
   const { category } = await params;
   if (!knownCategory(category)) {
     notFound();
   }
-  return <SongListPage category={category} />;
+  return <SongListPage category={category} query={songListQuery(await searchParams)} />;
 }

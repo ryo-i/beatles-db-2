@@ -16,6 +16,7 @@ describe("Track", () => {
   it("読み込み中のメッセージを表示する", () => {
     mockedUseTrack.mockReturnValue({
       track: null,
+      total: null,
       loading: true,
       error: null,
     });
@@ -28,6 +29,7 @@ describe("Track", () => {
   it("取得失敗のメッセージを表示する", () => {
     mockedUseTrack.mockReturnValue({
       track: null,
+      total: null,
       loading: false,
       error: "error",
     });
@@ -42,6 +44,7 @@ describe("Track", () => {
   it("曲がないときのメッセージを表示する", () => {
     mockedUseTrack.mockReturnValue({
       track: null,
+      total: null,
       loading: false,
       error: "missing",
     });
@@ -54,6 +57,7 @@ describe("Track", () => {
   it("曲の見出しを表示する", () => {
     mockedUseTrack.mockReturnValue({
       track: coverTrack,
+      total: null,
       loading: false,
       error: null,
     });
@@ -67,6 +71,42 @@ describe("Track", () => {
 });
 
 describe("TrackView", () => {
+  it("作品、アーティスト、複数のオリジナルを項目別に絞り、年だけをリンクにする", () => {
+    render(
+      <TrackView
+        track={{
+          ...coverTrack,
+          originals: [
+            { name: "Carl Perkins" },
+            { name: "Tony Sheridan & The Beat Brothers" },
+          ],
+        }}
+      />,
+    );
+
+    expect(screen.getByRole("link", { name: "My Bonnie" })).toHaveAttribute(
+      "href",
+      "/?catalogCode=TB-S-01",
+    );
+    expect(screen.queryByText(/TB-S-01/)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Tony Sheridan and The Beat Brothers" }),
+    ).toHaveAttribute("href", "/?artist=Tony+Sheridan+and+The+Beat+Brothers");
+    expect(screen.getByRole("link", { name: "Carl Perkins" })).toHaveAttribute(
+      "href",
+      "/?original=Carl+Perkins",
+    );
+    expect(
+      screen.getByRole("link", { name: "Tony Sheridan & The Beat Brothers" }),
+    ).toHaveAttribute("href", "/?original=Tony+Sheridan+%26+The+Beat+Brothers");
+    expect(screen.getByText(/1961-10-23/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /1961-10-23/ })).toBeNull();
+    expect(screen.getByRole("link", { name: "1961年" })).toHaveAttribute(
+      "href",
+      "/?year=1961",
+    );
+  });
+
   it("カバー曲はオリジナルと備考と出典を出し、空の作者は出さない", () => {
     render(<TrackView track={coverTrack} />);
 
@@ -91,7 +131,7 @@ describe("TrackView", () => {
     ).toHaveAttribute("href", "/category/tony-beatles");
     expect(screen.getByRole("link", { name: "John Lennon" })).toHaveAttribute(
       "href",
-      "/?person=John+Lennon",
+      "/?person=John+Lennon&roleGroup=performance",
     );
     expect(
       screen.getByText(/rhythm guitar, backing vocals/),
@@ -110,10 +150,14 @@ describe("TrackView", () => {
     expect(
       screen.getByRole("link", { name: "（John Lennon）" }),
     ).toHaveAttribute("href", "/?person=John+Lennon&role=vocal");
+    expect(screen.getByRole("link", { name: "John Lennon" })).toHaveAttribute(
+      "href",
+      "/?person=John+Lennon&roleGroup=performance",
+    );
     expect(screen.getByText(/vocals, harmonica/)).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Robert Freeman" }),
-    ).toHaveAttribute("href", "/?person=Robert+Freeman");
+    ).toHaveAttribute("href", "/?person=Robert+Freeman&roleGroup=artwork");
     expect(screen.getByRole("link", { name: /前の曲/ })).toHaveAttribute(
       "href",
       "/track/9",
