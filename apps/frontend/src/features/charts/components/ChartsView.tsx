@@ -67,7 +67,7 @@ export const ChartsView = ({ stats, filters }: ChartsViewProps) => {
         }
       />
 
-      <h1 className="mt-6 text-2xl font-bold text-stone-800">Charts</h1>
+      <h1 className="mt-6 text-2xl font-bold text-stone-800">グラフ</h1>
       <p className="mt-2 text-sm text-stone-600">
         {categoryLabel === "All"
           ? "リリースとクレジットの件数です。"

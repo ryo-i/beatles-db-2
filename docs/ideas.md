@@ -8,7 +8,7 @@
 
 ### 採用した画面の形（2026-12-16）
 
-- ナビは Home / **Charts** / About。英語メニューに揃える。Charts は複数の図のページ向きで、Graph より一般的。
+- ナビは Home / Charts / About（既存どおり英語）。パスは `/charts`。見出し・title・About の節は日本語（例: グラフ | ビートルズDB）。Charts は複数の図向きで、Graph より一般的。
 - パスは `/charts`。スマホでも同じ3メニューを出す。
 - カテゴリ切替は曲一覧と同じタブ（先頭 All）を流用する。初期表示は All（全体）。
 - ライブラリは **Recharts**。色はサイトの `#A63744` / `#c26772` / `#888` と stone 系に合わせる。
@@ -97,7 +97,7 @@ catalog: TB-S-01
 
 ## カバー
 
-`track_originals` の407行のうち、`The Beatles` は208行です。George Harrison、John Lennon、Paul McCartney、Ringo Starr、Yoko Ono、Plastic Ono Band も、自分たちの曲として残します。それ以外の名前が付いた曲をカバーとして一覧します。Carl Perkins が4行、Larry Williams が4行、`traditional` が5行です。Charts のカバー率も同じ定義です（一覧画面は未着手）。
+`track_originals` の407行のうち、`The Beatles` は208行です。George Harrison、John Lennon、Paul McCartney、Ringo Starr、Yoko Ono、Plastic Ono Band も、自分たちの曲として残します。それ以外の名前が付いた曲をカバーとして一覧します。Carl Perkins が4行、Larry Williams が4行、`traditional` が5行です。グラフのカバー率も同じ定義です（一覧画面は未着手）。
 
 ## 映画と MV
 

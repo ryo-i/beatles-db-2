@@ -52,13 +52,13 @@ export function chartsHead(category?: string) {
   const named = Boolean(categoryName && categoryName !== "All");
   if (!named) {
     return {
-      title: "Charts | ビートルズDB",
+      title: "グラフ | ビートルズDB",
       description:
         "ビートルズ関連リリースの年・形式・カテゴリ・カバー率・人物の件数をグラフで見られます。",
     };
   }
   return {
-    title: `${categoryName}の Charts | ビートルズDB`,
+    title: `${categoryName}のグラフ | ビートルズDB`,
     description: `${categoryName}のリリースとクレジット件数をグラフで見られます。`,
   };
 }

@@ -10,7 +10,7 @@ HTTP の API を足すときと、URL、返す JSON、ステータスを変え�
 
 ## フロント
 
-部品とフックは Vitest の単体にする。Playwright の E2E は、曲詳細を開くのように、ユーザーが通る流れを足したときに書く。表示専用の部品を1つ足すだけでは書かない。Charts（`/charts`）のように画面を足したら `e2e/charts.spec.ts` を足す。集計 API の形が変わったらモック JSON も揃える。Playwright はコミットでは走らせず、push と pull request の CI で走る。画面の E2E は API を差し替え、起動中の本物の応答は使わない。手元でバックエンドが動いていてもいなくても同じ結果にする。E2E 用の Next は `NEXT_DIST_DIR=.next-e2e` で、手元の `.next` と分けている。
+部品とフックは Vitest の単体にする。Playwright の E2E は、曲詳細を開くのように、ユーザーが通る流れを足したときに書く。表示専用の部品を1つ足すだけでは書かない。グラフ（`/charts`）のように画面を足したら `e2e/charts.spec.ts` を足す。集計 API の形が変わったらモック JSON も揃える。Playwright はコミットでは走らせず、push と pull request の CI で走る。画面の E2E は API を差し替え、起動中の本物の応答は使わない。手元でバックエンドが動いていてもいなくても同じ結果にする。E2E 用の Next は `NEXT_DIST_DIR=.next-e2e` で、手元の `.next` と分けている。
 
 ## Swagger
 

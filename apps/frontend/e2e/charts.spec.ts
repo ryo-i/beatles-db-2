@@ -43,8 +43,8 @@ test("Charts を表示できる", async ({ page }) => {
 
   await page.goto("/charts");
 
-  await expect(page).toHaveTitle("Charts | ビートルズDB");
-  await expect(page.getByRole("heading", { name: "Charts" })).toBeVisible();
+  await expect(page).toHaveTitle("グラフ | ビートルズDB");
+  await expect(page.getByRole("heading", { name: "グラフ" })).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "カテゴリ（リリース件数）" }),
   ).toBeVisible();
