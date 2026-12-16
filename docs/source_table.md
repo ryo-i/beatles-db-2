@@ -54,7 +54,7 @@ npm run test:reconcile --workspace=apps/backend
 | film          | その曲の映画監督                                  | Richard Lester, The Beatles / Bernard Knowles      | `/` で複数人。曲ごとに違う |
 | mv            | その曲のMV監督                                    | Joseph McGrath, John Lennon / Yoko Ono             | `/` で複数人。曲ごとに違う |
 | remarks       | 備考                                              | Polydorから発売されたトニーのシングルのA面 / ...   | 文字列のまま。`/` は文の区切り |
-| source        | 情報源URL等                                       | https://en.wikipedia.org/... / ...                 | 文字列のまま。中身があるのは1行 |
+| source        | 情報源URL等                                       | `-`                                                | 文字列のまま。長い出典は解説 Markdown へ |
 
 ---
 

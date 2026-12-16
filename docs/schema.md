@@ -124,7 +124,7 @@ erDiagram
 | artwork | `release_persons`。同じリリースでは全曲とも同じ文字列 |
 | film, mv | `track_persons` |
 
-`remarks` の `/` は文の区切りです。`source` に中身があるのは1行で、URL の中の `/` はパスです。
+`remarks` の `/` は文の区切りです。`source` の URL の中の `/` はパスです。長い解説と出典は seed に置かず、`apps/frontend/content/tracks/:id.md` へ退避します（[ideas.md](ideas.md)）。
 
 ---
 
