@@ -31,6 +31,13 @@ export const AboutArticle = ({ markdown }: { markdown: string }) => {
             </h4>
           ),
           p: ({ children }) => <p className="mb-4 leading-7">{children}</p>,
+          img: ({ src, alt }) => (
+            <img
+              src={src}
+              alt={alt ?? ""}
+              className="mb-6 w-full max-w-md rounded-sm"
+            />
+          ),
           ul: ({ children }) => (
             <ul className="mb-4 list-disc pl-6 leading-7">{children}</ul>
           ),

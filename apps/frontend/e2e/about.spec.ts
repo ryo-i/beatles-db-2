@@ -21,5 +21,7 @@ test("About を表示できる", async ({ page }) => {
     "href",
     "/about",
   );
-  await expect(page.locator("article").getByRole("img")).toHaveCount(0);
+  await expect(
+    page.getByRole("img", { name: "With the Beatles 風のイラスト" }),
+  ).toBeVisible();
 });

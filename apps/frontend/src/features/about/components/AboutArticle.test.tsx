@@ -19,4 +19,18 @@ describe("AboutArticle", () => {
     expect(link).toHaveAttribute("href", "https://github.com/ryo-i/beatles-db");
     expect(link).toHaveAttribute("target", "_blank");
   });
+
+  it("画像を出す", () => {
+    render(
+      <AboutArticle
+        markdown={
+          '# このアプリについて\n\n![With the Beatles 風のイラスト](/with-the-beatles.jpg)'
+        }
+      />,
+    );
+
+    expect(
+      screen.getByRole("img", { name: "With the Beatles 風のイラスト" }),
+    ).toHaveAttribute("src", "/with-the-beatles.jpg");
+  });
 });
