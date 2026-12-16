@@ -138,7 +138,7 @@ erDiagram
 
 `playing` は役割のない人名だけで、`john` / `paul` / `george` / `ringo` / `musician` と同じ事実です。役割がある側だけを `track_persons` に入れます。
 
-`vocal` の `(John Lennon)` のように、`/` で分けた全体が括弧なものは `billing = secondary` です。括弧なしは `primary` です。同じ人のパート列に、すでに vocal を含む役割があるときは、括弧なしの側は足しません。括弧の中は、パート列だけでは主と補助が残らないので足します。`Uncredited (played by the Beatles) : tambourine` のように、名前の途中にある括弧は補助クレジットではありません。
+`vocal` の `(John Lennon)` のように、`/` で分けた全体が括弧なものは `billing = secondary` です。括弧なしは `primary` です。パート列に `vocals` などがあっても、`vocal` 列の内容はリードボーカル用にそのまま残します。`Uncredited (played by the Beatles) : tambourine` のように、名前の途中にある括弧は補助クレジットではありません。
 
 `songwriter` も同じです。`Lennon-McCartney / John Lennon / (Paul McCartney)` は3行で、役割はすべて `songwriter`、括弧だけ `secondary` です。
 

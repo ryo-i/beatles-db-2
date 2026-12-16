@@ -76,12 +76,6 @@ function personBilling(segment: string): { name: string; billing: Billing } {
   return { name: trimmed, billing: 'primary' };
 }
 
-function hasVocal(credits: Credit[], person: string): boolean {
-  return credits.some(
-    (credit) => credit.person === person && /vocal/i.test(credit.role),
-  );
-}
-
 function addCredit(credits: Credit[], credit: Credit) {
   const existing = credits.find(
     (item) => item.person === credit.person && item.role === credit.role,
@@ -156,9 +150,6 @@ export function parseRow(row: SheetRow): {
   for (const segment of splitSlash(row.vocal)) {
     const { name, billing } = personBilling(segment);
     if (name === '') {
-      continue;
-    }
-    if (billing === 'primary' && hasVocal(credits, name)) {
       continue;
     }
     addCredit(credits, { person: name, role: 'vocal', billing });

@@ -84,11 +84,11 @@ describe('parseRow', () => {
     ]);
   });
 
-  it('括弧のボーカルは補助にし、パート列にある主ボーカルは足さない', () => {
+  it('括弧のボーカルは補助にし、パート列に vocals があっても vocal 列の主は残す', () => {
     const { track } = parseRow(
       row({
         john: 'vocals, harmonica',
-        paul: 'bass',
+        paul: 'vocals, bass',
         vocal: 'Paul McCartney / (John Lennon)',
       }),
     );
@@ -99,20 +99,20 @@ describe('parseRow', () => {
       billing: 'primary',
     });
     expect(track.credits).toContainEqual({
-      person: 'John Lennon',
-      role: 'vocal',
-      billing: 'secondary',
+      person: 'Paul McCartney',
+      role: 'vocals',
+      billing: 'primary',
     });
     expect(track.credits).toContainEqual({
       person: 'Paul McCartney',
       role: 'vocal',
       billing: 'primary',
     });
-    expect(
-      track.credits.filter(
-        (credit) => credit.person === 'John Lennon' && credit.role === 'vocal',
-      ),
-    ).toHaveLength(1);
+    expect(track.credits).toContainEqual({
+      person: 'John Lennon',
+      role: 'vocal',
+      billing: 'secondary',
+    });
   });
 
   it('Lennon-McCartney は分けず、名前の途中の括弧は補助にしない', () => {

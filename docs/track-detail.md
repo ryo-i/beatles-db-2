@@ -18,7 +18,7 @@
 
 `billing` は `primary` と `secondary` である。公開中の画面は、`secondary` の名前を括弧で示す。
 
-演奏に入る役割は、`vocal`、`songwriter`、`producer`、`engineer`、`film director`、`mv director` 以外である。`lead vocals` や `backing vocals` は演奏側に残す。リードボーカルは、役割が `vocal` のものだけである。
+演奏に入る役割は、`vocal`、`songwriter`、`producer`、`engineer`、`film director`、`mv director` 以外である。`vocals` や `lead vocals`、`backing vocals` は演奏側に残す。リードボーカルは、スプレッドシートの `vocal` 列から作った役割 `vocal` だけである。パート列の歌唱表記と重複しても、`vocal` 列の主・補助はどちらも残す。
 
 アートワークは曲ではなくリリースのクレジットである。`billing` はない。
 
