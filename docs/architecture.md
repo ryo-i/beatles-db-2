@@ -1,6 +1,6 @@
 # アーキテクチャ
 
-いま動いている画面は、曲一覧 `/` と `/category/:path`、曲詳細 `/track/:id`、About `/about` です。曲一覧は `GET /tracks`、曲数は `GET /tracks/count`、収録作品の表示名は `GET /tracks/release`、曲詳細は `GET /tracks/:id` です。曲のテーブルは Prisma にあり、370曲は `data/seed/` から入ります。今後の曲データは `data/seed/` を直します。`data/data.json` は初期のスプシの書き出しです。実装の順番は [plan.md](plan.md) です。
+いま動いている画面は、曲一覧 `/` と `/category/:path`、曲詳細 `/track/:id`、About `/about`、Charts `/charts` です。曲一覧は `GET /tracks`、曲数は `GET /tracks/count`、収録作品の表示名は `GET /tracks/release`、集計は `GET /tracks/stats`、曲詳細は `GET /tracks/:id` です。曲のテーブルは Prisma にあり、370曲は `data/seed/` から入ります。今後の曲データは `data/seed/` を直します。`data/data.json` は初期のスプシの書き出しです。実装の順番は [plan.md](plan.md) です。
 
 ## バックエンド
 
@@ -22,9 +22,9 @@ TracksController → TracksService → TracksRepository → Prisma
 
 ## フロントエンド
 
-Next.js の App Router はルーティングと metadata（OGP）に使います。曲一覧、曲詳細の中身は、ブラウザから API を呼びます。About は `content/about.md` を表示し、API は呼びません。
+Next.js の App Router はルーティングと metadata（OGP）に使います。曲一覧、曲詳細、Charts の中身は、ブラウザから API を呼びます。About は `content/about.md` を表示し、API は呼びません。
 
-画面の機能は `features/tracks/` と `features/about/` にまとめます。feature をまたぐ UI は `components` に置き、そこから feature を import しません。`features` 同士は import しません。ページは各 feature の `index` だけを使います。サーバーで metadata を取るときだけ、`"use client"` の外にある API を直接 import します。
+画面の機能は `features/tracks/`、`features/about/`、`features/charts/` にまとめます。feature をまたぐ UI は `components` に置き、そこから feature を import しません。`features` 同士は import しません。カテゴリ定数は `lib/categories.ts` に置き、曲一覧と Charts の両方から使います。ページは各 feature の `index` だけを使います。サーバーで metadata を取るときだけ、`"use client"` の外にある API を直接 import します。
 
 title と description はページの metadata に置きます。`og:title` と `og:description` も同じ文にします。画面の見出しと title は同じでなくてよいです。条件が URL にある一覧は、`generateMetadata` がパスとクエリから title と description を作ります。件数は使いません。ページ番号と、何件中の何件かは画面に残し、title と description には入れません。URL に名前が無い1件のページは、`generateMetadata` が API から名前を取ります。文章が決まっているページは metadata に直接書きます。
 
@@ -38,12 +38,21 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 
 - `app/page.tsx` : 全体の曲一覧 `/`。`SiteFrame` の中で、年、format、カタログ番号、アーティスト、オリジナル、フリーワード、人物と役割、ページを URL のクエリにして、ブラウザから `GET /tracks` を呼ぶ。`?category=` は `/category/:path` へ移す
 - `app/category/[category]/page.tsx` : カテゴリの曲一覧 `/category/:path`。絞り込みのクエリは `/` と同じ。カテゴリはパスなので、API へは `category` として付ける
-- `components/SiteFrame.tsx` : 曲一覧、曲詳細、About で使うヘッダー、検索、フッター
+- `components/SiteFrame.tsx` : 曲一覧、曲詳細、About、Charts で使うヘッダー、検索、フッター。ナビは Home / Charts / About
+- `components/CategoryNav.tsx` : カテゴリタブ。曲一覧と Charts で共有する
+- `lib/categories.ts` : カテゴリの path と表示名（先頭 All）
 - `app/about/layout.tsx` : About。中身は `SiteFrame`
 - `app/about/page.tsx` : 固定ページ。`content/about.md` を読み、API は呼ばない。title と description は metadata に書く
 - `content/about.md` : About の文章
 - `features/about/index.ts` : About の公開口。`"use client"` の境界にする
 - `features/about/components/AboutArticle.tsx` : Markdown の表示。`react-markdown` を使う
+- `app/charts/layout.tsx` : Charts。中身は `SiteFrame`
+- `app/charts/page.tsx` : 集計グラフ。`?category=` と人物の `?role=` で絞る。中身は `@/features/charts` の `Charts`
+- `features/charts/index.ts` : Charts feature の公開口。`"use client"` の境界にする
+- `features/charts/components/Charts.tsx` : 集計の取得を持つラッパー
+- `features/charts/components/ChartsView.tsx` : Recharts の棒グラフ。All のときカテゴリ → 年と形式 → カバー率 → 人物。カテゴリ図は All のときだけ。人物はリンク切替（`scroll={false}`）・上位以外はその他。カバー率は自作／カバーの割合
+- `features/charts/hooks/useTrackStats.ts` : 集計の取得
+- `features/charts/api/charts-api.ts` : `GET /tracks/stats`（`years`、`categories`、`covers`、`peopleByRole`）
 - `app/track/layout.tsx` : 曲ページ。中身は `SiteFrame`
 - `app/track/[id]/page.tsx` : 曲詳細。`generateMetadata` が `GET /tracks/:id` から title と description を取る。中身は `@/features/tracks` の `Track`
 - `features/tracks/index.ts` : 曲 feature の公開口。`"use client"` の境界にする

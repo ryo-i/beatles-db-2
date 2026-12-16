@@ -10,6 +10,8 @@ import {
   TrackListQuery,
   TrackRecord,
   TrackReleaseSummary,
+  TrackStats,
+  TrackStatsQuery,
 } from './track';
 
 @Injectable()
@@ -48,6 +50,13 @@ export class TracksService {
    */
   async countTracks(): Promise<number> {
     return await this.tracksRepository.countTracks();
+  }
+
+  /**
+   * Charts 用の集計を返します。年×形式、カテゴリ、カバー率、人物×役割です。
+   */
+  async getStats(query: TrackStatsQuery): Promise<TrackStats> {
+    return await this.tracksRepository.findStats(query);
   }
 }
 

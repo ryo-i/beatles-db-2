@@ -206,6 +206,37 @@
         "tags": ["tracks"]
       }
     },
+    "/tracks/stats": {
+      "get": {
+        "operationId": "TracksController_getStats",
+        "parameters": [
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "releases.path",
+            "schema": {
+              "example": "beatles",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackStatsResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Charts 用の集計を取得する",
+        "tags": ["tracks"]
+      }
+    },
     "/tracks/{id}": {
       "get": {
         "operationId": "TracksController_getTrack",
@@ -380,6 +411,129 @@
           }
         },
         "required": ["title", "format"]
+      },
+      "TrackStatsYearDto": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "number",
+            "example": 1963
+          },
+          "Album": {
+            "type": "number",
+            "example": 2
+          },
+          "Single": {
+            "type": "number",
+            "example": 4
+          },
+          "EP": {
+            "type": "number",
+            "example": 0
+          }
+        },
+        "required": ["year", "Album", "Single", "EP"]
+      },
+      "TrackStatsCategoryDto": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "example": "beatles"
+          },
+          "category": {
+            "type": "string",
+            "example": "Beatles"
+          },
+          "count": {
+            "type": "number",
+            "example": 39
+          }
+        },
+        "required": ["path", "category", "count"]
+      },
+      "TrackStatsCoversDto": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "number",
+            "example": 320,
+            "description": "自作扱いの曲数"
+          },
+          "cover": {
+            "type": "number",
+            "example": 50,
+            "description": "カバーの曲数"
+          }
+        },
+        "required": ["self", "cover"]
+      },
+      "TrackStatsPersonDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "John Lennon"
+          },
+          "count": {
+            "type": "number",
+            "example": 120
+          }
+        },
+        "required": ["name", "count"]
+      },
+      "TrackStatsPeopleRoleDto": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "songwriter",
+              "vocal",
+              "performance",
+              "producer",
+              "engineer",
+              "artwork",
+              "film director",
+              "mv director"
+            ],
+            "example": "songwriter"
+          },
+          "people": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackStatsPersonDto"
+            }
+          }
+        },
+        "required": ["role", "people"]
+      },
+      "TrackStatsResponseDto": {
+        "type": "object",
+        "properties": {
+          "years": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackStatsYearDto"
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackStatsCategoryDto"
+            }
+          },
+          "covers": {
+            "$ref": "#/components/schemas/TrackStatsCoversDto"
+          },
+          "peopleByRole": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackStatsPeopleRoleDto"
+            }
+          }
+        },
+        "required": ["years", "categories", "covers", "peopleByRole"]
       },
       "TrackOriginal": {
         "type": "object",

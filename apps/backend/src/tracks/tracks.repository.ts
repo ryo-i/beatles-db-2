@@ -3,10 +3,17 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import {
   BILLED_ROLE_NAMES,
+  SELF_ORIGINAL_NAMES,
+  TRACK_STATS_PEOPLE_TOP,
+  TRACK_STATS_ROLES,
   TrackList,
   TrackListQuery,
   TrackRecord,
   TrackReleaseSummary,
+  TrackStats,
+  TrackStatsCovers,
+  TrackStatsPerson,
+  TrackStatsQuery,
 } from './track';
 
 const trackInclude = {
@@ -101,6 +108,131 @@ export class TracksRepository {
         },
       })),
     };
+  }
+
+  async findStats(query: TrackStatsQuery): Promise<TrackStats> {
+    const releaseWhere: Prisma.ReleaseWhereInput = query.category
+      ? { path: query.category }
+      : {};
+    const releases = await this.prisma.release.findMany({
+      where: releaseWhere,
+      select: {
+        format: true,
+        releaseDate: true,
+        path: true,
+        category: true,
+      },
+    });
+    const [peopleByRole, covers] = await Promise.all([
+      Promise.all(
+        TRACK_STATS_ROLES.map(async (role) => ({
+          role,
+          people:
+            role === 'artwork'
+              ? await this.peopleFromReleaseCredits(releaseWhere)
+              : role === 'performance'
+                ? await this.peopleFromPerformanceCredits(query.category)
+                : await this.peopleFromTrackCredits(role, query.category),
+        })),
+      ),
+      this.countCovers(query.category),
+    ]);
+
+    return {
+      years: yearsByFormat(releases),
+      categories: categoriesOf(releases),
+      covers,
+      peopleByRole,
+    };
+  }
+
+  private async countCovers(category?: string): Promise<TrackStatsCovers> {
+    const selfNames = new Set<string>(SELF_ORIGINAL_NAMES);
+    const tracks = await this.prisma.track.findMany({
+      where: category ? { release: { path: category } } : {},
+      select: { originals: { select: { name: true } } },
+    });
+    let self = 0;
+    let cover = 0;
+    for (const track of tracks) {
+      const isCover = track.originals.some(
+        (original) => !selfNames.has(original.name),
+      );
+      if (isCover) {
+        cover += 1;
+      } else {
+        self += 1;
+      }
+    }
+    return { self, cover };
+  }
+
+  private async peopleFromTrackCredits(
+    role: string,
+    category?: string,
+  ): Promise<TrackStatsPerson[]> {
+    const groups = await this.prisma.trackPerson.groupBy({
+      by: ['personId'],
+      where: {
+        role: { name: role },
+        ...(category ? { track: { release: { path: category } } } : {}),
+      },
+      _count: { _all: true },
+      orderBy: { _count: { personId: 'desc' } },
+    });
+    return this.toPeopleBars(groups);
+  }
+
+  private async peopleFromPerformanceCredits(
+    category?: string,
+  ): Promise<TrackStatsPerson[]> {
+    const groups = await this.prisma.trackPerson.groupBy({
+      by: ['personId'],
+      where: {
+        role: { name: { notIn: [...BILLED_ROLE_NAMES] } },
+        ...(category ? { track: { release: { path: category } } } : {}),
+      },
+      _count: { _all: true },
+      orderBy: { _count: { personId: 'desc' } },
+    });
+    return this.toPeopleBars(groups);
+  }
+
+  private async peopleFromReleaseCredits(
+    releaseWhere: Prisma.ReleaseWhereInput,
+  ): Promise<TrackStatsPerson[]> {
+    const groups = await this.prisma.releasePerson.groupBy({
+      by: ['personId'],
+      where:
+        Object.keys(releaseWhere).length > 0 ? { release: releaseWhere } : {},
+      _count: { _all: true },
+      orderBy: { _count: { personId: 'desc' } },
+    });
+    return this.toPeopleBars(groups);
+  }
+
+  private async toPeopleBars(
+    groups: Array<{ personId: number; _count: { _all: number } }>,
+  ): Promise<TrackStatsPerson[]> {
+    if (groups.length === 0) {
+      return [];
+    }
+    const top = groups.slice(0, TRACK_STATS_PEOPLE_TOP);
+    const rest = groups.slice(TRACK_STATS_PEOPLE_TOP);
+    const persons = await this.prisma.person.findMany({
+      where: { id: { in: top.map((row) => row.personId) } },
+      select: { id: true, name: true },
+    });
+    const nameById = new Map(persons.map((person) => [person.id, person.name]));
+    const people = top.map((row) => ({
+      name: nameById.get(row.personId) ?? String(row.personId),
+      count: row._count._all,
+    }));
+    const other = rest.reduce((sum, row) => sum + row._count._all, 0);
+    if (other > 0) {
+      people.push({ name: 'その他', count: other });
+    }
+    return people;
   }
 }
 
@@ -226,6 +358,49 @@ function yearsOf(facets: { release: { releaseDate: Date } }[]): number[] {
   return [
     ...new Set(facets.map((row) => row.release.releaseDate.getUTCFullYear())),
   ].sort((a, b) => a - b);
+}
+
+function yearsByFormat(
+  releases: Array<{
+    format: 'Album' | 'Single' | 'EP';
+    releaseDate: Date;
+  }>,
+): TrackStats['years'] {
+  const byYear = new Map<
+    number,
+    { year: number; Album: number; Single: number; EP: number }
+  >();
+  for (const release of releases) {
+    const year = release.releaseDate.getUTCFullYear();
+    const row = byYear.get(year) ?? {
+      year,
+      Album: 0,
+      Single: 0,
+      EP: 0,
+    };
+    row[release.format] += 1;
+    byYear.set(year, row);
+  }
+  return [...byYear.values()].sort((a, b) => a.year - b.year);
+}
+
+function categoriesOf(
+  releases: Array<{ path: string; category: string }>,
+): TrackStats['categories'] {
+  const byPath = new Map<
+    string,
+    { path: string; category: string; count: number }
+  >();
+  for (const release of releases) {
+    const row = byPath.get(release.path) ?? {
+      path: release.path,
+      category: release.category,
+      count: 0,
+    };
+    row.count += 1;
+    byPath.set(release.path, row);
+  }
+  return [...byPath.values()].sort((a, b) => b.count - a.count);
 }
 
 function formatsOf(

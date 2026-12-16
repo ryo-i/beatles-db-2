@@ -2,7 +2,7 @@
 
 2026-11-25 時点の順番です。テーブルの形は [schema.md](schema.md)、列の分け方は [source_table.md](source_table.md)、曲詳細のレスポンスは [track-detail.md](track-detail.md)、公開中のサイトを残す判断は [decision.md](decision.md)、一覧のあとに検討するアイデアは [ideas.md](ideas.md) にあります。
 
-いま動いている画面は、曲一覧 `/` と `/category/:path`、曲詳細 `/track/:id`、About `/about` です。370曲は PostgreSQL に入っています。
+いま動いている画面は、曲一覧 `/` と `/category/:path`、曲詳細 `/track/:id`、About `/about`、Charts `/charts` です。370曲は PostgreSQL に入っています。
 
 ## 先に docs へ書くもの
 
@@ -25,6 +25,8 @@
 - [x] **一覧と絞り込みを同じ形で足す。** カテゴリ、年、format、フリーワード、人物と役割。公開中の一覧は、カテゴリのあと1条件だけです。人物と役割を横断して引くのは、ここでの新しい動作です。一覧はブラウザから API を呼ぶ。
 - [x] **固定ページを Markdown にする。** About のような文章と案内リンクは、リポジトリの Markdown に書く。API は呼ばない。曲の一覧と詳細は、これまでどおり API から取る。
 - [x] **人物一覧の見本を外す。** フロントの `features/persons/` と `/` の見本画面、`GET /persons`、`POST /persons` を外す。`persons` テーブルとクレジットの人物は残す。曲一覧は `/` と `/category/:path` にする。
+- [x] **集計 API を足す。** 年×形式、カテゴリ、カバー率（自作／カバー）、人物×詳細項目（作者・演奏など）の件数を返す。カテゴリで絞れる。テーブルは増やさない。形は [ideas.md](ideas.md) の視覚化に合わせ、変えたら `npm run generate:api` する。
+- [x] **Charts ページを足す。** ナビは Home / Charts / About。`/charts` で Recharts の棒グラフを出す。並びは All のときカテゴリ → 年と形式 → カバー率 → 人物。カテゴリ図は All のときだけ。カテゴリタブは曲一覧と同じ（All が初期）。人物はリンクで切り替え、上位以外はその他。色はサイトの赤と stone 系。動いたパスは architecture.md に追記する。
 - [ ] **公開中のサイトを切り替える。** 公開中の [beatles-db](https://github.com/ryo-i/beatles-db) をこのアプリに切り替えるかは、見本を外したあとで考える。それまで公開サイトはそのまま残す。
 
 各項目で足すテスト、Swagger、Storybook の範囲は [checks.md](checks.md) にあります。
@@ -40,4 +42,4 @@
 - OpenAPI からフロントの型を生成する。API と画面の間に入ります。
 - 取り込み結果を件数で確認する。取り込みの完了条件です。
 - 公開サイトの切り替えは、見本を外したあとの項目です。
-- 一覧のあとで検討するアイデアは [ideas.md](ideas.md) にあります。今の順番には入れません。
+- 視覚化以外の一覧のあとで検討するアイデアは [ideas.md](ideas.md) にあります。Charts は上のリストで進めます。

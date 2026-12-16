@@ -144,3 +144,69 @@ export type TrackList = {
 };
 
 export type TrackReleaseSummary = Pick<TrackListItem['release'], 'title' | 'format'>;
+
+/** 曲詳細のクレジット欄と同じ順。performance は billed 以外の演奏クレジット。 */
+export const TRACK_STATS_ROLES = [
+  'songwriter',
+  'vocal',
+  'performance',
+  'producer',
+  'engineer',
+  'artwork',
+  'film director',
+  'mv director',
+] as const;
+
+export type TrackStatsRole = (typeof TRACK_STATS_ROLES)[number];
+
+export type TrackStatsQuery = {
+  category?: string;
+};
+
+export type TrackStatsYear = {
+  year: number;
+  Album: number;
+  Single: number;
+  EP: number;
+};
+
+export type TrackStatsCategory = {
+  path: string;
+  category: string;
+  count: number;
+};
+
+export type TrackStatsPerson = {
+  name: string;
+  count: number;
+};
+
+export type TrackStatsPeopleRole = {
+  role: TrackStatsRole;
+  people: TrackStatsPerson[];
+};
+
+export type TrackStatsCovers = {
+  self: number;
+  cover: number;
+};
+
+export type TrackStats = {
+  years: TrackStatsYear[];
+  categories: TrackStatsCategory[];
+  covers: TrackStatsCovers;
+  peopleByRole: TrackStatsPeopleRole[];
+};
+
+export const TRACK_STATS_PEOPLE_TOP = 10;
+
+/** ideas.md のカバー定義。これ以外のオリジナル名が付いた曲をカバーにする。 */
+export const SELF_ORIGINAL_NAMES = [
+  'The Beatles',
+  'George Harrison',
+  'John Lennon',
+  'Paul McCartney',
+  'Ringo Starr',
+  'Yoko Ono',
+  'Plastic Ono Band',
+] as const;

@@ -103,7 +103,7 @@ Logs に `The SSL modes ... are treated as aliases for 'verify-full'` と出る�
 
 移したあとは、`https://beatles-db.vercel.app/tracks/count` が 200 で `{ "total": 370 }` になります。`/` は曲一覧です。`https://beatles-db-2.vercel.app/` は `https://beatles-db.vercel.app/` へ転送されます。共有するアドレスは `https://beatles-db.vercel.app/` です。
 
-`/`、`/category/paul`、`/track/1`、`/about` は元のサイトと同じパスです。絞り込みのクエリは違います。元の `search` や `artist` を付けた URL は、同じ結果になりません。
+`/`、`/category/paul`、`/track/1`、`/about` は元のサイトと同じパスです。`/charts` はこのリニューアルで足した集計画面です。絞り込みのクエリは違います。元の `search` や `artist` を付けた URL は、同じ結果になりません。
 
 ## ローカルに残すもの
 

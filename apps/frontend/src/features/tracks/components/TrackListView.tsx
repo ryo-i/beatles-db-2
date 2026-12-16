@@ -1,6 +1,7 @@
 import React from "react";
+import { CategoryNav } from "@/components/CategoryNav";
+import { categories } from "@/lib/categories";
 import {
-  categories,
   formatLabel,
   listQueryText,
   songListHref,
@@ -40,28 +41,10 @@ export const TrackListView = ({ list, filters, release }: TrackListViewProps) =>
 
   return (
     <section className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
-      <nav aria-label="カテゴリ">
-        <ul className="flex gap-1 overflow-x-auto border-b border-stone-300 text-sm">
-          {categories.map((category) => {
-            const current = category.path === filters.category;
-            return (
-              <li key={category.path || "all"} className="shrink-0">
-                <a
-                  href={songListHref({ category: category.path || undefined })}
-                  className={
-                    current
-                      ? "block border-b-2 border-[#A63744] px-3 pb-2 text-[#A63744]"
-                      : "block px-3 pb-2 text-stone-600"
-                  }
-                  aria-current={current ? "page" : undefined}
-                >
-                  {category.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+      <CategoryNav
+        current={filters.category}
+        hrefFor={(path) => songListHref({ category: path || undefined })}
+      />
 
       {filters.category || queryText ? (
         <nav aria-label="パンくず" className="mt-4 text-sm">

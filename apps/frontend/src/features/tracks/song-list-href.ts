@@ -1,16 +1,8 @@
+import { categories } from "@/lib/categories";
 import type { TrackReleaseSummary } from "./types/track";
 
+export { categories };
 export const songListPath = "/";
-
-export const categories = [
-  { path: "", label: "All" },
-  { path: "beatles", label: "Beatles" },
-  { path: "john-yoko", label: "John & Yoko" },
-  { path: "paul", label: "Paul McCartney" },
-  { path: "george", label: "George Harrison" },
-  { path: "ringo", label: "Ringo Starr" },
-  { path: "tony-beatles", label: "Tony & Beatles" },
-] as const;
 
 const siteName = "ビートルズDB";
 const homeDescription =

@@ -22,6 +22,8 @@ import {
   TrackListResponseDto,
   TrackReleaseSummaryDto,
 } from './dto/track-list-response.dto';
+import { TrackStatsQueryDto } from './dto/track-stats-query.dto';
+import { TrackStatsResponseDto } from './dto/track-stats-response.dto';
 import { TracksService } from './tracks.service';
 
 @ApiTags('tracks')
@@ -61,6 +63,9 @@ export class TracksController {
     return { total: await this.tracksService.countTracks() };
   }
 
+  /**
+   * 曲一覧のパンくずと title 用に、収録作品名と形式を返すエンドポイントです。
+   */
   @Get('release')
   @ApiOperation({ summary: '曲一覧の表示に使う収録作品名と形式を取得する' })
   @ApiQuery({ name: 'catalogCode', type: String, example: 'BE-A-01' })
@@ -73,6 +78,18 @@ export class TracksController {
       throw new BadRequestException('catalogCode is required');
     }
     return await this.tracksService.getRelease(catalogCode);
+  }
+
+  /**
+   * Charts 用に、年×形式・カテゴリ・カバー率・人物の件数を返すエンドポイントです。
+   */
+  @Get('stats')
+  @ApiOperation({ summary: 'Charts 用の集計を取得する' })
+  @ApiOkResponse({ type: TrackStatsResponseDto })
+  async getStats(@Query() query: TrackStatsQueryDto) {
+    return await this.tracksService.getStats({
+      category: blankToUndefined(query.category),
+    });
   }
 
   /**

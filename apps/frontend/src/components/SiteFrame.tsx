@@ -13,7 +13,9 @@ const menuItemClass = (current: boolean) =>
 export const SiteFrame = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
   const aboutCurrent = pathname === "/about" || pathname.startsWith("/about/");
-  const homeCurrent = !aboutCurrent;
+  const chartsCurrent =
+    pathname === "/charts" || pathname.startsWith("/charts/");
+  const homeCurrent = !aboutCurrent && !chartsCurrent;
 
   return (
     <div className="min-h-screen bg-stone-100 text-stone-800">
@@ -28,23 +30,23 @@ export const SiteFrame = ({ children }: { children: React.ReactNode }) => {
           <p className="mt-2 text-sm leading-6 text-stone-600">
             ビートルズが結成から解散までにリリースした楽曲（1961〜1970年）のデータベース
           </p>
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <form action={songListPath} className="flex shrink-0">
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <form action={songListPath} className="flex w-full sm:w-auto sm:shrink-0">
               <input
                 name="q"
                 type="search"
                 aria-label="フリーワード"
-                className="w-32 rounded-l-md border border-stone-400 bg-white px-2 py-1 text-sm text-stone-900 sm:w-52"
+                className="min-w-0 flex-1 rounded-l-md border border-stone-400 bg-white px-2 py-1 text-sm text-stone-900 sm:w-52 sm:flex-none"
               />
               <button
                 type="submit"
-                className="rounded-r-md border border-stone-500 bg-stone-600 px-3 py-1 text-sm text-white"
+                className="shrink-0 rounded-r-md border border-stone-500 bg-stone-600 px-3 py-1 text-sm text-white"
               >
                 検索
               </button>
             </form>
-            <nav aria-label="サイト">
-              <ul className="flex items-center gap-1">
+            <nav aria-label="サイト" className="w-full sm:w-auto">
+              <ul className="flex flex-wrap items-center gap-1">
                 <li>
                   <a
                     href={songListPath}
@@ -52,6 +54,15 @@ export const SiteFrame = ({ children }: { children: React.ReactNode }) => {
                     className={menuItemClass(homeCurrent)}
                   >
                     Home
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/charts"
+                    aria-current={chartsCurrent ? "page" : undefined}
+                    className={menuItemClass(chartsCurrent)}
+                  >
+                    Charts
                   </a>
                 </li>
                 <li>

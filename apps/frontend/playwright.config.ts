@@ -24,7 +24,10 @@ export default defineConfig({
     {
       command: `npm run dev -- --hostname ${host} --port ${frontendPort}`,
       url: baseURL,
-      env: { NEXT_PUBLIC_API_URL: apiURL },
+      env: {
+        NEXT_PUBLIC_API_URL: apiURL,
+        NEXT_DIST_DIR: ".next-e2e",
+      },
       timeout: 120000,
     },
   ],

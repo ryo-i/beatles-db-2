@@ -8,12 +8,20 @@ describe('TracksRepository', () => {
   let findRelease: jest.Mock;
   let count: jest.Mock;
   let findMany: jest.Mock;
+  let releaseFindMany: jest.Mock;
+  let trackPersonGroupBy: jest.Mock;
+  let releasePersonGroupBy: jest.Mock;
+  let personFindMany: jest.Mock;
 
   beforeEach(async () => {
     findUnique = jest.fn().mockResolvedValue(null);
     findRelease = jest.fn();
     count = jest.fn().mockResolvedValue(0);
     findMany = jest.fn().mockResolvedValue([]);
+    releaseFindMany = jest.fn().mockResolvedValue([]);
+    trackPersonGroupBy = jest.fn().mockResolvedValue([]);
+    releasePersonGroupBy = jest.fn().mockResolvedValue([]);
+    personFindMany = jest.fn().mockResolvedValue([]);
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         TracksRepository,
@@ -21,7 +29,10 @@ describe('TracksRepository', () => {
           provide: PrismaService,
           useValue: {
             track: { findUnique, count, findMany },
-            release: { findUnique: findRelease },
+            release: { findUnique: findRelease, findMany: releaseFindMany },
+            trackPerson: { groupBy: trackPersonGroupBy },
+            releasePerson: { groupBy: releasePersonGroupBy },
+            person: { findMany: personFindMany },
           },
         },
       ],
@@ -268,5 +279,81 @@ describe('TracksRepository', () => {
         },
       },
     });
+  });
+
+  it('aggregates years, categories, and people by role with その他', async () => {
+    releaseFindMany.mockResolvedValue([
+      {
+        format: 'Single',
+        releaseDate: new Date('1963-01-01T00:00:00.000Z'),
+        path: 'beatles',
+        category: 'Beatles',
+      },
+      {
+        format: 'Album',
+        releaseDate: new Date('1963-03-22T00:00:00.000Z'),
+        path: 'beatles',
+        category: 'Beatles',
+      },
+      {
+        format: 'Single',
+        releaseDate: new Date('1969-01-01T00:00:00.000Z'),
+        path: 'john-yoko',
+        category: 'John & Yoko',
+      },
+    ]);
+    findMany.mockResolvedValue([
+      { originals: [{ name: 'The Beatles' }] },
+      { originals: [{ name: 'Carl Perkins' }] },
+      { originals: [] },
+    ]);
+    trackPersonGroupBy.mockResolvedValue(
+      Array.from({ length: 12 }, (_, index) => ({
+        personId: index + 1,
+        _count: { _all: 12 - index },
+      })),
+    );
+    releasePersonGroupBy.mockResolvedValue([
+      { personId: 99, _count: { _all: 5 } },
+    ]);
+    personFindMany.mockImplementation(async ({ where }) => {
+      const ids = where.id.in as number[];
+      return ids.map((id: number) =>
+        id === 99
+          ? { id, name: 'Robert Freeman' }
+          : { id, name: `Person ${id}` },
+      );
+    });
+
+    const stats = await repository.findStats({});
+    expect(stats.years).toEqual([
+      { year: 1963, Album: 1, Single: 1, EP: 0 },
+      { year: 1969, Album: 0, Single: 1, EP: 0 },
+    ]);
+    expect(stats.categories).toEqual([
+      { path: 'beatles', category: 'Beatles', count: 2 },
+      { path: 'john-yoko', category: 'John & Yoko', count: 1 },
+    ]);
+    expect(stats.covers).toEqual({ self: 2, cover: 1 });
+    expect(stats.peopleByRole.map((row) => row.role)).toEqual([
+      'songwriter',
+      'vocal',
+      'performance',
+      'producer',
+      'engineer',
+      'artwork',
+      'film director',
+      'mv director',
+    ]);
+    expect(stats.peopleByRole[0].people).toEqual([
+      ...Array.from({ length: 10 }, (_, index) => ({
+        name: `Person ${index + 1}`,
+        count: 12 - index,
+      })),
+      { name: 'その他', count: 3 },
+    ]);
+    expect(stats.peopleByRole[5].people).toEqual([
+      { name: 'Robert Freeman', count: 5 },
+    ]);
   });
 });

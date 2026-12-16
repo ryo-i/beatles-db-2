@@ -10,6 +10,13 @@ test("About を表示できる", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "作者について" }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Charts", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "Charts" })).toHaveAttribute(
+    "href",
+    "/charts",
+  );
   await expect(page.getByRole("link", { name: "About" })).toHaveAttribute(
     "href",
     "/about",

@@ -72,6 +72,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/tracks/stats": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Charts 用の集計を取得する */
+    get: operations["TracksController_getStats"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/tracks/{id}": {
     parameters: {
       query?: never;
@@ -152,6 +169,64 @@ export interface components {
        * @enum {string}
        */
       format: "Album" | "Single" | "EP";
+    };
+    TrackStatsYearDto: {
+      /** @example 1963 */
+      year: number;
+      /** @example 2 */
+      Album: number;
+      /** @example 4 */
+      Single: number;
+      /** @example 0 */
+      EP: number;
+    };
+    TrackStatsCategoryDto: {
+      /** @example beatles */
+      path: string;
+      /** @example Beatles */
+      category: string;
+      /** @example 39 */
+      count: number;
+    };
+    TrackStatsCoversDto: {
+      /**
+       * @description 自作扱いの曲数
+       * @example 320
+       */
+      self: number;
+      /**
+       * @description カバーの曲数
+       * @example 50
+       */
+      cover: number;
+    };
+    TrackStatsPersonDto: {
+      /** @example John Lennon */
+      name: string;
+      /** @example 120 */
+      count: number;
+    };
+    TrackStatsPeopleRoleDto: {
+      /**
+       * @example songwriter
+       * @enum {string}
+       */
+      role:
+        | "songwriter"
+        | "vocal"
+        | "performance"
+        | "producer"
+        | "engineer"
+        | "artwork"
+        | "film director"
+        | "mv director";
+      people: components["schemas"]["TrackStatsPersonDto"][];
+    };
+    TrackStatsResponseDto: {
+      years: components["schemas"]["TrackStatsYearDto"][];
+      categories: components["schemas"]["TrackStatsCategoryDto"][];
+      covers: components["schemas"]["TrackStatsCoversDto"];
+      peopleByRole: components["schemas"]["TrackStatsPeopleRoleDto"][];
     };
     TrackOriginal: {
       /** @example The Beatles */
@@ -350,6 +425,28 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  TracksController_getStats: {
+    parameters: {
+      query?: {
+        /** @description releases.path */
+        category?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TrackStatsResponseDto"];
+        };
       };
     };
   };

@@ -19,9 +19,11 @@ DB の公開ポートは `55432` です。このマシンに入っている Post
 | 曲一覧 API | http://localhost:3001/tracks |
 | 曲数 API | http://localhost:3001/tracks/count |
 | 収録作品 API | http://localhost:3001/tracks/release?catalogCode=BE-S-01 |
+| 集計 API | http://localhost:3001/tracks/stats |
 | 曲詳細 API | http://localhost:3001/tracks/1 |
 | 曲一覧の画面 | http://localhost:3000/ |
 | カテゴリの画面 | http://localhost:3000/category/paul |
+| Charts の画面 | http://localhost:3000/charts |
 | 曲詳細の画面 | http://localhost:3000/track/1 |
 | Swagger | http://localhost:3001/api |
 | DB | localhost:55432 |
@@ -67,7 +69,7 @@ npm run studio
 
 通常の `npm run test:e2e --workspace=apps/frontend` は、成否だけを出します。画面の HTML レポートが欲しいときだけ、次を実行します。
 
-フロントの E2E は専用の画面とモック API を立てます。既定は `127.0.0.1:3100` と `:3101` です。変わるときは `E2E_HOST`、`E2E_FRONTEND_PORT`、`E2E_API_PORT` を付けます。
+フロントの E2E は専用の画面とモック API を立てます。既定は `127.0.0.1:3100` と `:3101` です。変わるときは `E2E_HOST`、`E2E_FRONTEND_PORT`、`E2E_API_PORT` を付けます。E2E 用の `NEXT_PUBLIC_API_URL` もその場の環境変数だけです（ソースには書きません）。ビルド出力は `.next-e2e` に分け、手元の `npm run dev`（`.next`）へ同じ埋め込みが混ざらないようにしています。
 
 ```bash
 npm run test:e2e:report --workspace=apps/frontend

@@ -4,10 +4,10 @@
 
 ## 技術スタック
 
-- フロントエンド: Next.js 15（App Router）、React 19、TypeScript、Tailwind CSS
+- フロントエンド: Next.js 15（App Router）、React 19、TypeScript、Tailwind CSS、Recharts（Charts）
 - バックエンド: NestJS 11、TypeScript
 - DB: PostgreSQL 16、Prisma
-- API: OpenAPI からフロントの型を生成する。Swagger は `/api`
+- API: OpenAPI からフロントの型を生成する。Swagger は `/api`。集計は `GET /tracks/stats`
 - テスト: フロントは Vitest と Playwright、バックエンドは Jest。足す範囲は [docs/checks.md](docs/checks.md)
 - 開発環境: Docker Compose
 
