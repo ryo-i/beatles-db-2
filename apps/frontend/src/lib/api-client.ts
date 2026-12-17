@@ -17,4 +17,5 @@ export function resolveApiBaseUrl() {
 
 export const apiClient = axios.create({
   baseURL: resolveApiBaseUrl(),
+  timeout: 10_000,
 });

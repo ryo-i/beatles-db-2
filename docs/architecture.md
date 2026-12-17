@@ -45,6 +45,8 @@ title と description はページの metadata に置きます。`og:title` と 
 Page → Feature（Component / Hook / API） → 共通 axios クライアント
 ```
 
+- `app/layout.tsx` : ルート layout。`lang="ja"`、サイト名の metadata、`next/font`（Geist）。見た目の枠は `SiteFrame`
+- `app/globals.css` : Tailwind（Preflight 含む）とサイト固有の `@layer base` だけ。別途 normalize / reset は入れない
 - `app/page.tsx` : 全体の曲一覧 `/`。`SiteFrame` の中で、年、format、カタログ番号、アーティスト、オリジナル、フリーワード、人物と役割、並び（`sort=newest` / `sort=title`）、ページを URL のクエリにして、ブラウザから `GET /tracks` を呼ぶ。`?category=` は `/category/:path` へ移す
 - `app/category/[category]/page.tsx` : カテゴリの曲一覧 `/category/:path`。絞り込みのクエリは `/` と同じ。カテゴリはパスなので、API へは `category` として付ける
 - `components/SiteFrame.tsx` : 曲一覧、曲詳細、作品一覧、About、グラフで使うヘッダー、検索、フッター。ナビは Songs / Releases / Charts / About
@@ -81,7 +83,7 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 - `features/tracks/hooks/useTrackList.ts` : 曲一覧の取得
 - `features/tracks/api/track-api.ts` : `GET /tracks`、`GET /tracks/count`、`GET /tracks/release`、`GET /tracks/:id`。フリーワードは曲名、アーティスト、収録作品名、オリジナル、人物、役割、レーベル、国、備考を見る。`GET /tracks/release` はカタログ番号から作品名と形式だけを取る。一覧のパンくずはクライアント（`useTrackRelease`）、title / OGP はサーバーの `generateMetadata` から呼ぶ
 - `features/tracks/types/track.ts` : 生成型から `TrackDetail` と `TrackList`、`TrackReleaseSummary` を再エクスポート
-- `lib/api-client.ts` : 共通 axios クライアント
+- `lib/api-client.ts` : 共通 axios クライアント（`timeout: 10s`。超過は各 hook のエラー表示へ）
 - `lib/openapi.d.ts` : OpenAPI から生成した型。直接編集しない
 
 ## API 型
