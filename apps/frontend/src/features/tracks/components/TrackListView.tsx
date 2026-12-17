@@ -136,7 +136,7 @@ export const TrackListView = ({
                   href={`/track/${track.id}`}
                   className="flex items-center gap-2 text-lg text-[#A63744]"
                 >
-                  <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-stone-300 text-[10px] text-stone-900">
+                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded bg-stone-300 text-[10px] text-stone-900">
                     {track.number}
                   </span>
                   <span className="underline underline-offset-2">

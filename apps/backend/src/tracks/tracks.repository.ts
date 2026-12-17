@@ -305,7 +305,13 @@ function listOrderBy(
   sort: TrackListQuery['sort'],
 ): Prisma.TrackOrderByWithRelationInput | Prisma.TrackOrderByWithRelationInput[] {
   if (sort === 'newest') {
-    return [{ release: { releaseDate: 'desc' } }, { id: 'desc' }];
+    return [
+      { release: { releaseDate: 'desc' } },
+      { release: { catalogCode: 'asc' } },
+      { disc: 'asc' },
+      { side: 'asc' },
+      { number: 'asc' },
+    ];
   }
   if (sort === 'title') {
     return [{ title: 'asc' }, { id: 'asc' }];

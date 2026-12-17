@@ -158,7 +158,13 @@ describe('TracksRepository', () => {
     await repository.findList({ sort: 'newest', page: 1 });
     expect(findMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        orderBy: [{ release: { releaseDate: 'desc' } }, { id: 'desc' }],
+        orderBy: [
+          { release: { releaseDate: 'desc' } },
+          { release: { catalogCode: 'asc' } },
+          { disc: 'asc' },
+          { side: 'asc' },
+          { number: 'asc' },
+        ],
       }),
     );
 
