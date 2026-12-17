@@ -3,6 +3,14 @@ import { test, expect } from "@playwright/test";
 test("カテゴリ一覧から作品を絞り込み、検索窓からは横断検索できる", async ({
   page,
 }) => {
+  await page.route(
+    (url) => url.pathname === "/tracks/release",
+    async (route) => {
+      await route.fulfill({
+        json: { title: "Love Me Do", format: "Single" },
+      });
+    },
+  );
   await page.route("**/tracks?**", async (route) => {
     await route.fulfill({
       status: 200,
@@ -108,6 +116,14 @@ test("知らないカタログ番号は見つからない。ある作品を厳�
   const unknown = await page.goto("/?catalogCode=NOT-A-RELEASE");
   expect(unknown?.status()).toBe(404);
 
+  await page.route(
+    (url) => url.pathname === "/tracks/release",
+    async (route) => {
+      await route.fulfill({
+        json: { title: "Please Please Me", format: "Album" },
+      });
+    },
+  );
   await page.route("**/tracks?**", async (route) => {
     await route.fulfill({
       status: 200,
