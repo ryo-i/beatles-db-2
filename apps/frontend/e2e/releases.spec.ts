@@ -63,10 +63,11 @@ test("作品一覧を表示できる", async ({ page }) => {
     "/?catalogCode=BE-S-01",
   );
   await expect(page.getByText("レーベル：Parlophone（UK）")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Releases" })).toHaveAttribute(
-    "href",
-    "/releases",
-  );
+  await expect(
+    page
+      .getByRole("navigation", { name: "パンくず" })
+      .getByRole("link", { name: "Releases" }),
+  ).toHaveAttribute("href", "/releases");
   await expect(
     page.getByRole("navigation", { name: "カテゴリ" }),
   ).toBeVisible();
