@@ -101,6 +101,6 @@ Swagger は `@nestjs/swagger` でコードから生成します。一覧のク�
 
 ## データベース
 
-backend コンテナは、プロセスの起動前に `prisma migrate deploy` を実行します。適用済みの migration は再実行しません。新しい migration を作るときは `prisma migrate dev` を使います。
+backend コンテナは、プロセスの起動前に `prisma migrate deploy` を実行します。フォルダが複数あってもコマンドは1回で、未適用分を時系列どおりまとめて適用します。適用済みは再実行しません。新しい migration を作るときは `prisma migrate dev` を使います。
 
 `prisma/seed.ts` は何も入れません。370曲は `npm run import:data` で `data/seed/` から入れます。入れる前に、テーブル同士の紐づきを確認します。`data/data.json` との完全一致は `npm run test:reconcile --workspace=apps/backend` で、毎回のテストでは見ません。起動時には実行しません。
