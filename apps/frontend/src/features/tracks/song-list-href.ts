@@ -18,6 +18,8 @@ export type SongListQuery = {
   person?: string;
   role?: string;
   roleGroup?: string;
+  /** newest / title のときだけ。古い順は URL に出さない。 */
+  sort?: "newest" | "title";
 };
 
 const roleGroupLabels = {
@@ -84,6 +86,7 @@ export function songListQuery(
     const text = Array.isArray(value) ? value[0] : value;
     return text || undefined;
   };
+  const sort = one("sort");
   return {
     year: one("year"),
     format: one("format"),
@@ -94,6 +97,7 @@ export function songListQuery(
     person: one("person"),
     role: one("role"),
     roleGroup: one("roleGroup"),
+    sort: sort === "newest" || sort === "title" ? sort : undefined,
   };
 }
 

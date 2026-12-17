@@ -1,6 +1,15 @@
 import React from "react";
 import { render, screen, within } from "@testing-library/react";
+import { vi } from "vitest";
 import { TrackListView } from "./TrackListView";
+
+const searchParams = new URLSearchParams();
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn() }),
+  usePathname: () => "/category/beatles",
+  useSearchParams: () => searchParams,
+}));
 
 const filters = {
   category: "beatles",
@@ -61,6 +70,31 @@ describe("TrackListView", () => {
       "href",
       "/category/beatles?artist=The+Beatles",
     );
+    expect(screen.getByRole("combobox", { name: "並び替え" })).toHaveValue(
+      "oldest",
+    );
+  });
+
+  it("曲名順のときは並びの選択が title になる", () => {
+    searchParams.set("sort", "title");
+    render(
+      <TrackListView
+        filters={{ ...filters, sort: "title" }}
+        list={{
+          total: 1,
+          page: 1,
+          pageSize: 50,
+          years: [1962],
+          formats: ["Single"],
+          tracks: [],
+        }}
+      />,
+    );
+
+    expect(screen.getByRole("combobox", { name: "並び替え" })).toHaveValue(
+      "title",
+    );
+    searchParams.delete("sort");
   });
 
   it("該当がないときは空のメッセージを出す", () => {

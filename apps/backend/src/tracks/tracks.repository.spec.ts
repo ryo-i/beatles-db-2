@@ -149,6 +149,27 @@ describe('TracksRepository', () => {
     });
   });
 
+  it('orders by id, newest release date, or title', async () => {
+    await repository.findList({ page: 1 });
+    expect(findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ orderBy: { id: 'asc' } }),
+    );
+
+    await repository.findList({ sort: 'newest', page: 1 });
+    expect(findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        orderBy: [{ release: { releaseDate: 'desc' } }, { id: 'desc' }],
+      }),
+    );
+
+    await repository.findList({ sort: 'title', page: 1 });
+    expect(findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        orderBy: [{ title: 'asc' }, { id: 'asc' }],
+      }),
+    );
+  });
+
   it('combines exact item filters, free text, and person and role on the same credit', async () => {
     await repository.findList({
       category: 'beatles',

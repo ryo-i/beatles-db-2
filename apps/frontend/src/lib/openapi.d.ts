@@ -401,6 +401,8 @@ export interface operations {
         role?: string;
         /** @description 曲詳細の欄で絞る。performance は演奏クレジット、artwork はリリースのアートワーク。person や role も指定した場合は同じクレジットに適用する。 */
         roleGroup?: "performance" | "artwork";
+        /** @description 並び。省略時は発売日の古い順（id 昇順）。newest は発売日の新しい順、title は曲名 A→Z。 */
+        sort?: "newest" | "title";
         page?: number;
       };
       header?: never;

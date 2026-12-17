@@ -104,6 +104,10 @@ export type TrackDetail = {
   source: string | null;
 };
 
+/** 省略時は発売日の古い順（id 昇順）。newest は新しい順、title は曲名 A→Z。 */
+export const TRACK_LIST_SORTS = ['newest', 'title'] as const;
+export type TrackListSort = (typeof TRACK_LIST_SORTS)[number];
+
 export type TrackListQuery = {
   category?: string;
   year?: number;
@@ -115,6 +119,7 @@ export type TrackListQuery = {
   person?: string;
   role?: string;
   roleGroup?: TrackRoleGroup;
+  sort?: TrackListSort;
   page: number;
 };
 

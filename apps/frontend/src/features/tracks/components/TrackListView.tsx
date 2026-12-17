@@ -11,6 +11,7 @@ import {
   type SongListQuery,
 } from "../song-list-href";
 import type { TrackList, TrackReleaseSummary } from "../types/track";
+import { TrackListSort } from "./TrackListSort";
 
 type TrackListFilters = SongListQuery & {
   category: string;
@@ -101,9 +102,12 @@ export const TrackListView = ({
       </div>
 
       <div className="mt-6">
-        <p className="text-sm text-stone-600">
-          {list.total}曲中 {from}–{to}件
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-stone-600">
+            {list.total}曲中 {from}–{to}件
+          </p>
+          <TrackListSort />
+        </div>
         <PageNumbers
           pageCount={pageCount}
           current={list.page}

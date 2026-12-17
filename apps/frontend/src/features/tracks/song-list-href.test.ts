@@ -35,6 +35,7 @@ describe("songListHead", () => {
       person: "John Lennon",
       role: "vocal",
       roleGroup: undefined,
+      sort: undefined,
     });
     expect(songListHead(undefined, query)).toEqual({
       title:
@@ -74,6 +75,26 @@ describe("songListHead", () => {
 
   it("作品名が取得できなくても識別用の番号を表示しない", () => {
     expect(listQueryText({ catalogCode: "BE-A-01" })).toBe("収録作品で絞り込み");
+  });
+
+  it("sort はクエリに残すが title / パンくず文には入れない", () => {
+    const query = songListQuery({ sort: "title", year: "1965", page: "2" });
+    expect(query).toEqual({
+      year: "1965",
+      format: undefined,
+      catalogCode: undefined,
+      artist: undefined,
+      original: undefined,
+      q: undefined,
+      person: undefined,
+      role: undefined,
+      roleGroup: undefined,
+      sort: "title",
+    });
+    expect(listQueryText(query)).toBe("発売年：1965年");
+    expect(songListHead("beatles", query).title).toBe(
+      "Beatles（発売年：1965年）の楽曲一覧 | ビートルズDB",
+    );
   });
 
   it("カテゴリと検索条件を両方入れる", () => {

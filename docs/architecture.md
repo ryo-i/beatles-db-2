@@ -36,7 +36,7 @@ Next.js の App Router はルーティングと metadata（OGP）に使います
 
 title と description はページの metadata に置きます。`og:title` と `og:description` も同じ文にします。画面の見出しと title は同じでなくてよいです。条件が URL にある一覧は、`generateMetadata` がパスとクエリから title と description を作ります。件数は使いません。ページ番号と、何件中の何件かは画面に残し、title と description には入れません。URL に名前が無い1件のページは、`generateMetadata` が API から名前を取ります。文章が決まっているページは metadata に直接書きます。
 
-曲一覧は、絞り込みが無いとき title をサイト名だけにします。カテゴリと検索条件が両方あるときは、カテゴリ名を先にし、条件は括弧に入れます。`page` は入れません。
+曲一覧は、絞り込みが無いとき title をサイト名だけにします。カテゴリと検索条件が両方あるときは、カテゴリ名を先にし、条件は括弧に入れます。`page` と `sort` は入れません。並びの既定は発売日の古い順（API は id 昇順）。新しい順は `?sort=newest`、曲名順は `?sort=title` です。切替は件数横のプルダウンです。
 
 `#A63744` は曲名、サイト内の案内、選択中のカテゴリに使う。一覧の年と format は灰色のタグ、収録作品名とアーティストは濃い色の下線にする。見出しと本文は濃い色にする。
 
@@ -44,7 +44,7 @@ title と description はページの metadata に置きます。`og:title` と 
 Page → Feature（Component / Hook / API） → 共通 axios クライアント
 ```
 
-- `app/page.tsx` : 全体の曲一覧 `/`。`SiteFrame` の中で、年、format、カタログ番号、アーティスト、オリジナル、フリーワード、人物と役割、ページを URL のクエリにして、ブラウザから `GET /tracks` を呼ぶ。`?category=` は `/category/:path` へ移す
+- `app/page.tsx` : 全体の曲一覧 `/`。`SiteFrame` の中で、年、format、カタログ番号、アーティスト、オリジナル、フリーワード、人物と役割、並び（`sort=newest` / `sort=title`）、ページを URL のクエリにして、ブラウザから `GET /tracks` を呼ぶ。`?category=` は `/category/:path` へ移す
 - `app/category/[category]/page.tsx` : カテゴリの曲一覧 `/category/:path`。絞り込みのクエリは `/` と同じ。カテゴリはパスなので、API へは `category` として付ける
 - `components/SiteFrame.tsx` : 曲一覧、曲詳細、作品一覧、About、グラフで使うヘッダー、検索、フッター。ナビは Songs / Releases / Charts / About
 - `components/CategoryNav.tsx` : カテゴリタブ。曲一覧・作品一覧・グラフで共有する

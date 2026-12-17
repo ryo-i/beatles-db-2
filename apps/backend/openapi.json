@@ -124,6 +124,16 @@
             }
           },
           {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "並び。省略時は発売日の古い順（id 昇順）。newest は発売日の新しい順、title は曲名 A→Z。",
+            "schema": {
+              "type": "string",
+              "enum": ["newest", "title"]
+            }
+          },
+          {
             "name": "page",
             "required": false,
             "in": "query",

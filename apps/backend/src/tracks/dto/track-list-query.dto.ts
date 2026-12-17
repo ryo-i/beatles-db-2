@@ -1,7 +1,12 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsIn, IsInt, IsOptional, IsString, Min } from 'class-validator';
-import { TRACK_ROLE_GROUPS, type TrackRoleGroup } from '../track';
+import {
+  TRACK_LIST_SORTS,
+  TRACK_ROLE_GROUPS,
+  type TrackListSort,
+  type TrackRoleGroup,
+} from '../track';
 
 export class TrackListQueryDto {
   @ApiPropertyOptional({ example: 'beatles', description: 'releases.path' })
@@ -71,6 +76,15 @@ export class TrackListQueryDto {
   @IsOptional()
   @IsIn([...TRACK_ROLE_GROUPS])
   roleGroup?: TrackRoleGroup;
+
+  @ApiPropertyOptional({
+    enum: [...TRACK_LIST_SORTS],
+    description:
+      '並び。省略時は発売日の古い順（id 昇順）。newest は発売日の新しい順、title は曲名 A→Z。',
+  })
+  @IsOptional()
+  @IsIn([...TRACK_LIST_SORTS])
+  sort?: TrackListSort;
 
   @ApiPropertyOptional({ example: 1, default: 1 })
   @IsOptional()

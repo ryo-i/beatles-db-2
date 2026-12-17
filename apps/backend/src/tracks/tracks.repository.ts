@@ -118,7 +118,7 @@ export class TracksRepository {
       this.prisma.track.count({ where }),
       this.prisma.track.findMany({
         where,
-        orderBy: { id: 'asc' },
+        orderBy: listOrderBy(query.sort),
         skip: (query.page - 1) * PAGE_SIZE,
         take: PAGE_SIZE,
         select: listSelect,
@@ -300,6 +300,18 @@ const listSelect = {
     },
   },
 } satisfies Prisma.TrackSelect;
+
+function listOrderBy(
+  sort: TrackListQuery['sort'],
+): Prisma.TrackOrderByWithRelationInput | Prisma.TrackOrderByWithRelationInput[] {
+  if (sort === 'newest') {
+    return [{ release: { releaseDate: 'desc' } }, { id: 'desc' }];
+  }
+  if (sort === 'title') {
+    return [{ title: 'asc' }, { id: 'asc' }];
+  }
+  return { id: 'asc' };
+}
 
 function textMatches(q: string): Prisma.TrackWhereInput[] {
   const contains = { contains: q, mode: 'insensitive' as const };

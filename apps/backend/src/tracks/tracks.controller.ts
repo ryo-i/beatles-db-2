@@ -51,6 +51,7 @@ export class TracksController {
       person: blankToUndefined(query.person),
       role: blankToUndefined(query.role),
       roleGroup: query.roleGroup,
+      sort: query.sort,
       page: query.page ?? 1,
     });
   }

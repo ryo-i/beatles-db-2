@@ -33,6 +33,7 @@
 - [x] **ナビの Home を Songs にする。** 画面の英語メニューだけ。コードや API の `track` はそのまま。About の「Home」表記も揃える。
 - [x] **作品一覧（Releases）を足す。** ナビ名 Releases、見出しは「作品一覧」。`/releases` と `?category=`。形式はアルバム／シングル／EP をリンク切替（`?format=`、初期はアルバム）。各形式はリリース日順。発売日・レーベル（国）は曲詳細と同じ文言。見た目は曲一覧寄り。各作品から `catalogCode` で曲一覧へ絞る。全体の時系列混在は曲一覧側の役割のまま。動いたパスは architecture.md に追記する。
 - [x] **公開中のサイトを切り替える。** 公開 URL はこのアプリ（beatles-db-2）に切り替え済み。旧 [beatles-db](https://github.com/ryo-i/beatles-db) リポジトリは残す。
+- [x] **曲一覧に並び替えを足す。** 件数横のプルダウン。既定は発売日の古い順（クエリ無し）。`?sort=newest` は新しい順、`?sort=title` は曲名 A→Z。カタログ番号順は作らない。絞り込みと併用可。パンくず・title には入れない（`page` と同じ）。`GET /tracks` の orderBy、OpenAPI、About / architecture / ideas を揃える。
 
 各項目で足すテスト、Swagger、Storybook の範囲は [checks.md](checks.md) にあります。項目は上の塊ごとにコミットする（About イラスト、共通 UI、seed 修正、Songs、Releases など）。seed を直したらローカルと Neon の両方へ `import:data` する。
 
