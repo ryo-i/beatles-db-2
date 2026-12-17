@@ -138,6 +138,14 @@ describe("TrackView", () => {
     ).toBeInTheDocument();
   });
 
+  it("パンくずの区切りは一覧と同じ > にする", () => {
+    render(<TrackView track={beatlesTrack} />);
+    const crumb = screen.getByRole("navigation", { name: "パンくず" });
+    expect(crumb).toHaveTextContent("Songs");
+    expect(crumb.textContent).toContain(">");
+    expect(crumb.textContent).not.toMatch(/Songs\s*\//);
+  });
+
   it("アーティストと同じオリジナルは隠す。secondary は括弧にする", () => {
     render(<TrackView track={beatlesTrack} />);
 

@@ -10,7 +10,7 @@ type PageBreadcrumbProps = {
   items: PageBreadcrumbItem[];
 };
 
-/** 一覧系のパンくず（Songs / Releases / Charts） */
+/** 一覧・曲詳細のパンくず */
 export const PageBreadcrumb = ({ items }: PageBreadcrumbProps) => {
   if (items.length <= 1) {
     return null;

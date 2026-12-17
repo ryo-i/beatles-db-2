@@ -1,4 +1,5 @@
 import React from "react";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import { PageHeading, PageMain, pageLinkClass } from "@/components/page";
 import {
   formatLabel,
@@ -150,26 +151,16 @@ export const TrackView = ({ track, total = null }: TrackViewProps) => {
 
   return (
     <PageMain as="article">
-      <nav aria-label="パンくず">
-        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-stone-500">
-          <li>
-            <a className={pageLinkClass} href={songListPath}>
-              Songs
-            </a>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <a
-              className={pageLinkClass}
-              href={songListHref({ category: track.release.path })}
-            >
-              {track.release.category}
-            </a>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li className="text-stone-800">{track.title}</li>
-        </ol>
-      </nav>
+      <PageBreadcrumb
+        items={[
+          { label: "Songs", href: songListPath },
+          {
+            label: track.release.category,
+            href: songListHref({ category: track.release.path }),
+          },
+          { label: track.title },
+        ]}
+      />
 
       <p className="mt-6 text-sm font-medium tracking-wide text-stone-500">
         楽曲情報

@@ -96,7 +96,8 @@ async function main() {
         `SELECT setval(pg_get_serial_sequence('tracks', 'id'), (SELECT MAX(id) FROM tracks))`,
       );
     },
-    { timeout: 20000 },
+    // Neon は接続の取得や一括入れ直しに時間がかかることがある
+    { maxWait: 60_000, timeout: 120_000 },
   );
 
   console.log(`releases ${seed.releases.length}, tracks ${seed.tracks.length}`);

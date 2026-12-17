@@ -8,9 +8,8 @@ import {
   songListHead,
   type SongListQuery,
 } from "@/features/tracks/song-list-href";
-import type { TrackReleaseSummary } from "@/features/tracks/types/track";
 
-// The page and its metadata resolve the same release within one request.
+/** title / OGP と、存在しない catalogCode の 404 判定用。パンくず表示には渡さない。 */
 const fetchRelease = cache((catalogCode: string) =>
   trackApi.getRelease(catalogCode).catch(() => undefined),
 );
@@ -47,11 +46,11 @@ export async function SongListPage({
   category?: string;
   query: SongListQuery;
 }) {
-  const release: TrackReleaseSummary | undefined = await songListRelease(query);
+  await songListRelease(query);
   return (
     <SiteFrame>
       <Suspense fallback={<TrackStatus tone="loading" />}>
-        <TrackList category={category} release={release} />
+        <TrackList category={category} />
       </Suspense>
     </SiteFrame>
   );

@@ -48,7 +48,7 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 - `app/category/[category]/page.tsx` : カテゴリの曲一覧 `/category/:path`。絞り込みのクエリは `/` と同じ。カテゴリはパスなので、API へは `category` として付ける
 - `components/SiteFrame.tsx` : 曲一覧、曲詳細、作品一覧、About、グラフで使うヘッダー、検索、フッター。ナビは Songs / Releases / Charts / About
 - `components/CategoryNav.tsx` : カテゴリタブ。曲一覧・作品一覧・グラフで共有する
-- `components/PageBreadcrumb.tsx` : 一覧系のパンくず。曲一覧・作品一覧・グラフで共有する
+- `components/PageBreadcrumb.tsx` : パンくず。曲一覧・作品一覧・グラフ・曲詳細で共有する
 - `components/ContentFigure.tsx` : 本文用の画像。`figure` と `border-stone-300` の細い線。About の Markdown 画像から使う
 - `components/page.tsx` : ページ幅（`PageMain`）、見出し（`PageHeading` など）、リード、リンク色、読み込み／エラー（`PageStatus`）。一覧・詳細・About・グラフで共有する
 - `lib/categories.ts` : カテゴリの path と表示名（先頭 All）
@@ -77,7 +77,7 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 - `features/tracks/components/TrackListView.tsx` : 曲一覧の表示。Storybook で使う
 - `features/tracks/hooks/useTrack.ts` : 曲詳細の取得
 - `features/tracks/hooks/useTrackList.ts` : 曲一覧の取得
-- `features/tracks/api/track-api.ts` : `GET /tracks`、`GET /tracks/count`、`GET /tracks/release`、`GET /tracks/:id`。フリーワードは曲名、アーティスト、収録作品名、オリジナル、人物、役割、レーベル、国、備考を見る。`GET /tracks/release` は一覧のパンくずと title 用に、カタログ番号から作品名と形式だけを取る
+- `features/tracks/api/track-api.ts` : `GET /tracks`、`GET /tracks/count`、`GET /tracks/release`、`GET /tracks/:id`。フリーワードは曲名、アーティスト、収録作品名、オリジナル、人物、役割、レーベル、国、備考を見る。`GET /tracks/release` はカタログ番号から作品名と形式だけを取る。一覧のパンくずはクライアント（`useTrackRelease`）、title / OGP はサーバーの `generateMetadata` から呼ぶ
 - `features/tracks/types/track.ts` : 生成型から `TrackDetail` と `TrackList`、`TrackReleaseSummary` を再エクスポート
 - `lib/api-client.ts` : 共通 axios クライアント
 - `lib/openapi.d.ts` : OpenAPI から生成した型。直接編集しない

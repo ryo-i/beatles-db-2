@@ -12,6 +12,10 @@ vi.mock("../hooks/useTrackList", () => ({
   useTrackList: vi.fn(),
 }));
 
+vi.mock("../hooks/useTrackRelease", () => ({
+  useTrackRelease: () => undefined,
+}));
+
 const mockedUseTrackList = vi.mocked(useTrackList);
 
 describe("TrackList", () => {
