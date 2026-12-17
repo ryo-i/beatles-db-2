@@ -2323,7 +2323,7 @@
   },
   {
     "trackId": 31,
-    "person": "uncredited (played by the Beatles)",
+    "person": "Uncredited (played by the Beatles)",
     "role": "handclaps",
     "billing": "primary"
   },
@@ -9973,7 +9973,13 @@
   },
   {
     "trackId": 124,
-    "person": "John Skinner, Terry Condon",
+    "person": "John Skinner",
+    "role": "sound effects (chains in bathtub)",
+    "billing": "primary"
+  },
+  {
+    "trackId": 124,
+    "person": "Terry Condon",
     "role": "sound effects (chains in bathtub)",
     "billing": "primary"
   },
@@ -10723,7 +10729,13 @@
   },
   {
     "trackId": 131,
-    "person": "John Skinner, Terry Condon",
+    "person": "John Skinner",
+    "role": "sound effects (chains in bathtub)",
+    "billing": "primary"
+  },
+  {
+    "trackId": 131,
+    "person": "Terry Condon",
     "role": "sound effects (chains in bathtub)",
     "billing": "primary"
   },
@@ -11797,7 +11809,7 @@
   },
   {
     "trackId": 141,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "tack piano",
     "billing": "primary"
   },
@@ -11947,13 +11959,37 @@
   },
   {
     "trackId": 142,
-    "person": "Ray Swinfield, P. Goody, Manny Winters",
+    "person": "Ray Swinfield",
     "role": "flutes",
     "billing": "primary"
   },
   {
     "trackId": 142,
-    "person": "Ray Swinfield, P. Goody, Manny Winters",
+    "person": "P. Goody",
+    "role": "flutes",
+    "billing": "primary"
+  },
+  {
+    "trackId": 142,
+    "person": "Manny Winters",
+    "role": "flutes",
+    "billing": "primary"
+  },
+  {
+    "trackId": 142,
+    "person": "Ray Swinfield",
+    "role": "piccolos",
+    "billing": "primary"
+  },
+  {
+    "trackId": 142,
+    "person": "P. Goody",
+    "role": "piccolos",
+    "billing": "primary"
+  },
+  {
+    "trackId": 142,
+    "person": "Manny Winters",
     "role": "piccolos",
     "billing": "primary"
   },
@@ -11965,25 +12001,73 @@
   },
   {
     "trackId": 142,
-    "person": "Leon Calvert, Freddy Clayton, Bert Courtley, Duncan Campbell",
+    "person": "Leon Calvert",
     "role": "trumpets",
     "billing": "primary"
   },
   {
     "trackId": 142,
-    "person": "Leon Calvert, Freddy Clayton, Bert Courtley, Duncan Campbell",
+    "person": "Freddy Clayton",
+    "role": "trumpets",
+    "billing": "primary"
+  },
+  {
+    "trackId": 142,
+    "person": "Bert Courtley",
+    "role": "trumpets",
+    "billing": "primary"
+  },
+  {
+    "trackId": 142,
+    "person": "Duncan Campbell",
+    "role": "trumpets",
+    "billing": "primary"
+  },
+  {
+    "trackId": 142,
+    "person": "Leon Calvert",
     "role": "flugelhorn",
     "billing": "primary"
   },
   {
     "trackId": 142,
-    "person": "Dick Morgan, Mike Winfield",
+    "person": "Freddy Clayton",
+    "role": "flugelhorn",
+    "billing": "primary"
+  },
+  {
+    "trackId": 142,
+    "person": "Bert Courtley",
+    "role": "flugelhorn",
+    "billing": "primary"
+  },
+  {
+    "trackId": 142,
+    "person": "Duncan Campbell",
+    "role": "flugelhorn",
+    "billing": "primary"
+  },
+  {
+    "trackId": 142,
+    "person": "Dick Morgan",
     "role": "oboes",
     "billing": "primary"
   },
   {
     "trackId": 142,
-    "person": "Dick Morgan, Mike Winfield",
+    "person": "Mike Winfield",
+    "role": "oboes",
+    "billing": "primary"
+  },
+  {
+    "trackId": 142,
+    "person": "Dick Morgan",
+    "role": "cor anglais",
+    "billing": "primary"
+  },
+  {
+    "trackId": 142,
+    "person": "Mike Winfield",
     "role": "cor anglais",
     "billing": "primary"
   },
@@ -12919,13 +13003,67 @@
   },
   {
     "trackId": 150,
-    "person": "Erich Gruenberg, Alan Loveday, Julien Gaillard, Paul Scherman, Ralph Elman, David Wolfsthal, Jack Rothstein, Jack Greene",
+    "person": "Erich Gruenberg",
     "role": "violins",
     "billing": "primary"
   },
   {
     "trackId": 150,
-    "person": "Reginald Kilbey, Allen Ford, Peter Beavan",
+    "person": "Alan Loveday",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 150,
+    "person": "Julien Gaillard",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 150,
+    "person": "Paul Scherman",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 150,
+    "person": "Ralph Elman",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 150,
+    "person": "David Wolfsthal",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 150,
+    "person": "Jack Rothstein",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 150,
+    "person": "Jack Greene",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 150,
+    "person": "Reginald Kilbey",
+    "role": "cellos",
+    "billing": "primary"
+  },
+  {
+    "trackId": 150,
+    "person": "Allen Ford",
+    "role": "cellos",
+    "billing": "primary"
+  },
+  {
+    "trackId": 150,
+    "person": "Peter Beavan",
     "role": "cellos",
     "billing": "primary"
   },
@@ -13513,25 +13651,139 @@
   },
   {
     "trackId": 155,
-    "person": "Erich Gruenberg, Granville Jones, Bill Monro, Jurgen Hess, Hans Geiger, D. Bradley, Lionel Bentley, David McCallum, Donald Weekes, Henry Datyner, Sidney Sax, Ernest Scott, Carlos Villa",
+    "person": "Erich Gruenberg",
     "role": "violin",
     "billing": "primary"
   },
   {
     "trackId": 155,
-    "person": "John Underwood, Gwynne Edwards, Bernard Davis, John Meek",
+    "person": "Granville Jones",
+    "role": "violin",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Bill Monro",
+    "role": "violin",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Jurgen Hess",
+    "role": "violin",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Hans Geiger",
+    "role": "violin",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "D. Bradley",
+    "role": "violin",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Lionel Bentley",
+    "role": "violin",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "David McCallum",
+    "role": "violin",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Donald Weekes",
+    "role": "violin",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Henry Datyner",
+    "role": "violin",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Sidney Sax",
+    "role": "violin",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Ernest Scott",
+    "role": "violin",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Carlos Villa",
+    "role": "violin",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "John Underwood",
     "role": "viola",
     "billing": "primary"
   },
   {
     "trackId": 155,
-    "person": "Francisco Gabarro, Dennis Vigay, Alan Delziel, Alex Nifosi",
+    "person": "Gwynne Edwards",
+    "role": "viola",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Bernard Davis",
+    "role": "viola",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "John Meek",
+    "role": "viola",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Francisco Gabarro",
     "role": "cello",
     "billing": "primary"
   },
   {
     "trackId": 155,
-    "person": "Cyril Mac Arther, Gordon Pearce",
+    "person": "Dennis Vigay",
+    "role": "cello",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Alan Delziel",
+    "role": "cello",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Alex Nifosi",
+    "role": "cello",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Cyril Mac Arther",
+    "role": "double bass",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Gordon Pearce",
     "role": "double bass",
     "billing": "primary"
   },
@@ -13549,37 +13801,85 @@
   },
   {
     "trackId": 155,
-    "person": "Basil Tschaikov, Jack Brymer",
+    "person": "Basil Tschaikov",
     "role": "clarinet",
     "billing": "primary"
   },
   {
     "trackId": 155,
-    "person": "N. Fawcett, Alfred Waters",
+    "person": "Jack Brymer",
+    "role": "clarinet",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "N. Fawcett",
     "role": "bassoon",
     "billing": "primary"
   },
   {
     "trackId": 155,
-    "person": "Clifford Seville, David Sandeman",
+    "person": "Alfred Waters",
+    "role": "bassoon",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Clifford Seville",
     "role": "flute\nAlan Civil",
     "billing": "primary"
   },
   {
     "trackId": 155,
-    "person": "Clifford Seville, David Sandeman",
+    "person": "David Sandeman",
+    "role": "flute\nAlan Civil",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Clifford Seville",
     "role": "Neil Sanders : French horn",
     "billing": "primary"
   },
   {
     "trackId": 155,
-    "person": "David Mason, Monty Montgomery, Harold Jackson",
+    "person": "David Sandeman",
+    "role": "Neil Sanders : French horn",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "David Mason",
     "role": "trumpet",
     "billing": "primary"
   },
   {
     "trackId": 155,
-    "person": "Raymond Brown, Raymond Premru, T. Moore",
+    "person": "Monty Montgomery",
+    "role": "trumpet",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Harold Jackson",
+    "role": "trumpet",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Raymond Brown",
+    "role": "trombone",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "Raymond Premru",
+    "role": "trombone",
+    "billing": "primary"
+  },
+  {
+    "trackId": 155,
+    "person": "T. Moore",
     "role": "trombone",
     "billing": "primary"
   },
@@ -13735,19 +14035,49 @@
   },
   {
     "trackId": 156,
-    "person": "Sidney Sax, Patrick Halling, Eric Bowie, John Ronayne",
+    "person": "Sidney Sax",
     "role": "violins",
     "billing": "primary"
   },
   {
     "trackId": 156,
-    "person": "Lionel Ross, Jack Holmes",
+    "person": "Patrick Halling",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Eric Bowie",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "John Ronayne",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Lionel Ross",
     "role": "cellos",
     "billing": "primary"
   },
   {
     "trackId": 156,
-    "person": "Rex Morris, Don Honeywill",
+    "person": "Jack Holmes",
+    "role": "cellos",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Rex Morris",
+    "role": "tenor saxophones",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Don Honeywill",
     "role": "tenor saxophones",
     "billing": "primary"
   },
@@ -13771,7 +14101,13 @@
   },
   {
     "trackId": 156,
-    "person": "Evan Watkins, Harry Spain",
+    "person": "Evan Watkins",
+    "role": "trombones",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Harry Spain",
     "role": "trombones",
     "billing": "primary"
   },
@@ -13783,7 +14119,67 @@
   },
   {
     "trackId": 156,
-    "person": "Mick Jagger, Keith Richards, Eric Clapton, Marianne Faithfull, Jane Asher, Pattie Boyd, Mike McGear, Keith Moon, Graham Nash, Hunter Davies, Gary Walker and others",
+    "person": "Mick Jagger",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Keith Richards",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Eric Clapton",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Marianne Faithfull",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Jane Asher",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Pattie Boyd",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Mike McGear",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Keith Moon",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Graham Nash",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Hunter Davies",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 156,
+    "person": "Gary Walker and others",
     "role": "background vocals",
     "billing": "primary"
   },
@@ -14161,7 +14557,7 @@
   },
   {
     "trackId": 159,
-    "person": "Mike Sammes singers",
+    "person": "The Mike Sammes Singers",
     "role": "backing vocals",
     "billing": "primary"
   },
@@ -14545,7 +14941,7 @@
   },
   {
     "trackId": 162,
-    "person": "Mike Sammes singers",
+    "person": "The Mike Sammes Singers",
     "role": "backing vocals",
     "billing": "primary"
   },
@@ -14695,7 +15091,19 @@
   },
   {
     "trackId": 163,
-    "person": "Christopher Taylor, Richard Taylor, Jack Ellory",
+    "person": "Christopher Taylor",
+    "role": "flutes",
+    "billing": "primary"
+  },
+  {
+    "trackId": 163,
+    "person": "Richard Taylor",
+    "role": "flutes",
+    "billing": "primary"
+  },
+  {
+    "trackId": 163,
+    "person": "Jack Ellory",
     "role": "flutes",
     "billing": "primary"
   },
@@ -15181,7 +15589,7 @@
   },
   {
     "trackId": 167,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "tabla tarang",
     "billing": "primary"
   },
@@ -17881,19 +18289,55 @@
   },
   {
     "trackId": 190,
-    "person": "Mal Evans, Jackie Lomax, John McCartney",
+    "person": "Mal Evans",
     "role": "backing vocals",
     "billing": "primary"
   },
   {
     "trackId": 190,
-    "person": "Mal Evans, Jackie Lomax, John McCartney",
+    "person": "Jackie Lomax",
+    "role": "backing vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 190,
+    "person": "John McCartney",
+    "role": "backing vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 190,
+    "person": "Mal Evans",
     "role": "handclaps",
     "billing": "primary"
   },
   {
     "trackId": 190,
-    "person": "Mal Evans, Jackie Lomax, John McCartney",
+    "person": "Jackie Lomax",
+    "role": "handclaps",
+    "billing": "primary"
+  },
+  {
+    "trackId": 190,
+    "person": "John McCartney",
+    "role": "handclaps",
+    "billing": "primary"
+  },
+  {
+    "trackId": 190,
+    "person": "Mal Evans",
+    "role": "unspecified percussion",
+    "billing": "primary"
+  },
+  {
+    "trackId": 190,
+    "person": "Jackie Lomax",
+    "role": "unspecified percussion",
+    "billing": "primary"
+  },
+  {
+    "trackId": 190,
+    "person": "John McCartney",
     "role": "unspecified percussion",
     "billing": "primary"
   },
@@ -18049,7 +18493,7 @@
   },
   {
     "trackId": 191,
-    "person": "Reginald Kilby",
+    "person": "Reginald Kilbey",
     "role": "cello",
     "billing": "primary"
   },
@@ -18757,19 +19201,55 @@
   },
   {
     "trackId": 197,
-    "person": "Bernard Mille, Dennis McConnell, Lou Sofier, Les Maddox",
+    "person": "Bernard Mille",
     "role": "violins",
     "billing": "primary"
   },
   {
     "trackId": 197,
-    "person": "Leo Birnbaum, Henry Myerscough",
+    "person": "Dennis McConnell",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 197,
+    "person": "Lou Sofier",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 197,
+    "person": "Les Maddox",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 197,
+    "person": "Leo Birnbaum",
     "role": "violas",
     "billing": "primary"
   },
   {
     "trackId": 197,
-    "person": "Reginald Kilby, Frederick Alexander, Peter Halling",
+    "person": "Henry Myerscough",
+    "role": "violas",
+    "billing": "primary"
+  },
+  {
+    "trackId": 197,
+    "person": "Reginald Kilbey",
+    "role": "cellos",
+    "billing": "primary"
+  },
+  {
+    "trackId": 197,
+    "person": "Frederick Alexander",
+    "role": "cellos",
+    "billing": "primary"
+  },
+  {
+    "trackId": 197,
+    "person": "Peter Halling",
     "role": "cellos",
     "billing": "primary"
   },
@@ -18787,7 +19267,13 @@
   },
   {
     "trackId": 197,
-    "person": "Stan Reynolds, Ronnie Hughes",
+    "person": "Stan Reynolds",
+    "role": "trumpets",
+    "billing": "primary"
+  },
+  {
+    "trackId": 197,
+    "person": "Ronnie Hughes",
     "role": "trumpets",
     "billing": "primary"
   },
@@ -19147,7 +19633,7 @@
   },
   {
     "trackId": 200,
-    "person": "Reginald Kilby",
+    "person": "Reginald Kilbey",
     "role": "cello",
     "billing": "primary"
   },
@@ -20509,13 +20995,37 @@
   },
   {
     "trackId": 213,
-    "person": "Derek Watkins, Freddy Clayton",
+    "person": "Derek Watkins",
     "role": "trumpets",
     "billing": "primary"
   },
   {
     "trackId": 213,
-    "person": "Don Lang, Rex Morris, J. Power, Bill Povey",
+    "person": "Freddy Clayton",
+    "role": "trumpets",
+    "billing": "primary"
+  },
+  {
+    "trackId": 213,
+    "person": "Don Lang",
+    "role": "trombones",
+    "billing": "primary"
+  },
+  {
+    "trackId": 213,
+    "person": "Rex Morris",
+    "role": "trombones",
+    "billing": "primary"
+  },
+  {
+    "trackId": 213,
+    "person": "J. Power",
+    "role": "trombones",
+    "billing": "primary"
+  },
+  {
+    "trackId": 213,
+    "person": "Bill Povey",
     "role": "trombones",
     "billing": "primary"
   },
@@ -20755,7 +21265,7 @@
   },
   {
     "trackId": 215,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "tambourine",
     "billing": "primary"
   },
@@ -21787,7 +22297,13 @@
   },
   {
     "trackId": 221,
-    "person": "John Skinner, Terry Condon",
+    "person": "John Skinner",
+    "role": "sound effects (chains in bathtub)",
+    "billing": "primary"
+  },
+  {
+    "trackId": 221,
+    "person": "Terry Condon",
     "role": "sound effects (chains in bathtub)",
     "billing": "primary"
   },
@@ -21919,19 +22435,19 @@
   },
   {
     "trackId": 222,
-    "person": "uncredited (played by the Beatles)",
+    "person": "Uncredited (played by the Beatles)",
     "role": "timpani",
     "billing": "primary"
   },
   {
     "trackId": 222,
-    "person": "uncredited (played by the Beatles)",
+    "person": "Uncredited (played by the Beatles)",
     "role": "Mellotron",
     "billing": "primary"
   },
   {
     "trackId": 222,
-    "person": "uncredited (played by the Beatles)",
+    "person": "Uncredited (played by the Beatles)",
     "role": "additional percussion",
     "billing": "primary"
   },
@@ -22429,19 +22945,49 @@
   },
   {
     "trackId": 226,
-    "person": "Sidney Sax, Patrick Halling, Eric Bowie, John Ronayne",
+    "person": "Sidney Sax",
     "role": "violins",
     "billing": "primary"
   },
   {
     "trackId": 226,
-    "person": "Lionel Ross, Jack Holmes",
+    "person": "Patrick Halling",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Eric Bowie",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "John Ronayne",
+    "role": "violins",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Lionel Ross",
     "role": "cellos",
     "billing": "primary"
   },
   {
     "trackId": 226,
-    "person": "Rex Morris, Don Honeywill",
+    "person": "Jack Holmes",
+    "role": "cellos",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Rex Morris",
+    "role": "tenor saxophones",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Don Honeywill",
     "role": "tenor saxophones",
     "billing": "primary"
   },
@@ -22465,7 +23011,13 @@
   },
   {
     "trackId": 226,
-    "person": "Evan Watkins, Harry Spain",
+    "person": "Evan Watkins",
+    "role": "trombones",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Harry Spain",
     "role": "trombones",
     "billing": "primary"
   },
@@ -22477,7 +23029,67 @@
   },
   {
     "trackId": 226,
-    "person": "Mick Jagger, Keith Richards, Eric Clapton, Marianne Faithfull, Jane Asher, Pattie Boyd, Mike McGear, Keith Moon, Graham Nash, Hunter Davies, Gary Walker and others",
+    "person": "Mick Jagger",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Keith Richards",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Eric Clapton",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Marianne Faithfull",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Jane Asher",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Pattie Boyd",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Mike McGear",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Keith Moon",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Graham Nash",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Hunter Davies",
+    "role": "background vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 226,
+    "person": "Gary Walker and others",
     "role": "background vocals",
     "billing": "primary"
   },
@@ -23131,7 +23743,13 @@
   },
   {
     "trackId": 238,
-    "person": "Timothy Leary, Petula Clark",
+    "person": "Timothy Leary",
+    "role": "backing vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 238,
+    "person": "Petula Clark",
     "role": "backing vocals",
     "billing": "primary"
   },
@@ -23713,9 +24331,9 @@
   },
   {
     "trackId": 244,
-    "person": "[George Harrison]",
+    "person": "George Harrison",
     "role": "songwriter",
-    "billing": "primary"
+    "billing": "secondary"
   },
   {
     "trackId": 244,
@@ -24427,25 +25045,25 @@
   },
   {
     "trackId": 251,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "tambourine",
     "billing": "primary"
   },
   {
     "trackId": 251,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "maracas",
     "billing": "primary"
   },
   {
     "trackId": 251,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "cowbell",
     "billing": "primary"
   },
   {
     "trackId": 251,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "\"whipcrack\" percussion",
     "billing": "primary"
   },
@@ -24529,19 +25147,19 @@
   },
   {
     "trackId": 252,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "tambourine",
     "billing": "primary"
   },
   {
     "trackId": 252,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "maracas",
     "billing": "primary"
   },
   {
     "trackId": 252,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "\"whipcrack\" percussion",
     "billing": "primary"
   },
@@ -24961,43 +25579,43 @@
   },
   {
     "trackId": 255,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "12 violins",
     "billing": "primary"
   },
   {
     "trackId": 255,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "four violas",
     "billing": "primary"
   },
   {
     "trackId": 255,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "one double-bass",
     "billing": "primary"
   },
   {
     "trackId": 255,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "four horns",
     "billing": "primary"
   },
   {
     "trackId": 255,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "three trumpets",
     "billing": "primary"
   },
   {
     "trackId": 255,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "one trombone",
     "billing": "primary"
   },
   {
     "trackId": 255,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "one bass trombone",
     "billing": "primary"
   },
@@ -25633,7 +26251,7 @@
   },
   {
     "trackId": 263,
-    "person": "Lennon–McCartney",
+    "person": "Lennon-McCartney",
     "role": "songwriter",
     "billing": "primary"
   },
@@ -26467,7 +27085,7 @@
   },
   {
     "trackId": 272,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "tambourine",
     "billing": "primary"
   },
@@ -31333,7 +31951,7 @@
   },
   {
     "trackId": 327,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "zithers",
     "billing": "primary"
   },
@@ -31453,7 +32071,7 @@
   },
   {
     "trackId": 328,
-    "person": "uncredited players",
+    "person": "Uncredited players",
     "role": "percussion",
     "billing": "primary"
   },
@@ -31531,13 +32149,13 @@
   },
   {
     "trackId": 329,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "harmonium",
     "billing": "primary"
   },
   {
     "trackId": 329,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "vibraphone",
     "billing": "primary"
   },
@@ -31699,7 +32317,7 @@
   },
   {
     "trackId": 330,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "zithers",
     "billing": "primary"
   },
@@ -31831,13 +32449,13 @@
   },
   {
     "trackId": 331,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "maracas",
     "billing": "primary"
   },
   {
     "trackId": 331,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "congas",
     "billing": "primary"
   },
@@ -31957,7 +32575,7 @@
   },
   {
     "trackId": 332,
-    "person": "uncredited players",
+    "person": "Uncredited players",
     "role": "percussion",
     "billing": "primary"
   },
@@ -32179,7 +32797,7 @@
   },
   {
     "trackId": 334,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "harmonium",
     "billing": "primary"
   },
@@ -32419,7 +33037,7 @@
   },
   {
     "trackId": 336,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "shaker",
     "billing": "primary"
   },
@@ -32611,7 +33229,7 @@
   },
   {
     "trackId": 338,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "vibraphone",
     "billing": "primary"
   },
@@ -32773,7 +33391,7 @@
   },
   {
     "trackId": 340,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "tambourine",
     "billing": "primary"
   },
@@ -32905,13 +33523,13 @@
   },
   {
     "trackId": 341,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "piano",
     "billing": "primary"
   },
   {
     "trackId": 341,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "maracas",
     "billing": "primary"
   },
@@ -33151,7 +33769,7 @@
   },
   {
     "trackId": 343,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "tambourine",
     "billing": "primary"
   },
@@ -33259,7 +33877,7 @@
   },
   {
     "trackId": 344,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "percussion",
     "billing": "primary"
   },
@@ -33463,13 +34081,13 @@
   },
   {
     "trackId": 346,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "tambourine",
     "billing": "primary"
   },
   {
     "trackId": 346,
-    "person": "uncredited",
+    "person": "Uncredited",
     "role": "shaker",
     "billing": "primary"
   },
@@ -33517,19 +34135,37 @@
   },
   {
     "trackId": 347,
-    "person": "Eric Clapton, Klaus Voormann",
+    "person": "Eric Clapton",
     "role": "electric guitar",
     "billing": "primary"
   },
   {
     "trackId": 347,
-    "person": "Bobby Keys , Jim Price",
+    "person": "Klaus Voormann",
+    "role": "electric guitar",
+    "billing": "primary"
+  },
+  {
+    "trackId": 347,
+    "person": "Bobby Keys",
     "role": "horn section",
     "billing": "primary"
   },
   {
     "trackId": 347,
-    "person": "Bobby Whitlock , Gary Wright",
+    "person": "Jim Price",
+    "role": "horn section",
+    "billing": "primary"
+  },
+  {
+    "trackId": 347,
+    "person": "Bobby Whitlock",
+    "role": "keyboard",
+    "billing": "primary"
+  },
+  {
+    "trackId": 347,
+    "person": "Gary Wright",
     "role": "keyboard",
     "billing": "primary"
   },
@@ -33601,7 +34237,13 @@
   },
   {
     "trackId": 348,
-    "person": "Mal Evans , Eddie Klein",
+    "person": "Mal Evans",
+    "role": "vocals",
+    "billing": "primary"
+  },
+  {
+    "trackId": 348,
+    "person": "Eddie Klein",
     "role": "vocals",
     "billing": "primary"
   },
@@ -33655,7 +34297,13 @@
   },
   {
     "trackId": 349,
-    "person": "Eric Clapton, Dave Mason",
+    "person": "Eric Clapton",
+    "role": "electric guitar",
+    "billing": "primary"
+  },
+  {
+    "trackId": 349,
+    "person": "Dave Mason",
     "role": "electric guitar",
     "billing": "primary"
   },
@@ -33781,7 +34429,13 @@
   },
   {
     "trackId": 351,
-    "person": "Eric Clapton, Dave Mason",
+    "person": "Eric Clapton",
+    "role": "electric guitar",
+    "billing": "primary"
+  },
+  {
+    "trackId": 351,
+    "person": "Dave Mason",
     "role": "electric guitar",
     "billing": "primary"
   },

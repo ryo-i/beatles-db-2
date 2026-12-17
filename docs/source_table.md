@@ -108,6 +108,18 @@ npm run test:reconcile --workspace=apps/backend
 - `,` 区切り：1人が複数の役割を持つときの担当。1行1役割にする。
 - `|` は、この JSON には出てこない。
 
+### 人物名の手直し（seed）
+
+`data/data.json` は触らず、`data/seed/` だけ直したメモです。
+
+- `Lennon–McCartney`（en-dash）→ `Lennon-McCartney`（ハイフン）。*Across the Universe*（BE-CA-02）1件。
+- `Mike Sammes singers` → `The Mike Sammes Singers`。*I Am the Walrus* 2収録。
+- `Reginald Kilby` → `Reginald Kilbey`。*Glass Onion* / *Piggies* / *Martha My Dear*（連名内も含む）。*Within You Without You* はもともと Kilbey。
+- 連名のカンマ前スペース（`Keys , Jim` など）3件を除去。
+- `[George Harrison]`（*Octopus's Garden* 作者）→ 人物名 `George Harrison` + `billing: secondary`。画面の `（…）` は Love Me Do の John と同じく secondary 表示。名前に括弧を含めない。
+- カンマ連名37件を個人に分割（例: `Peter Blake, Jann Haworth` → 各1人）。クレジットは同じ曲・役割のまま行を増やす。末尾の `Gary Walker and others` は1名として残す。persons 380→426、track-credits 5880→5989、release-credits 64→68。
+- `Dave Mason` と `David Mason`、`Unknown` / `Unnamed…` 系はそのまま（別人または別ラベル）。
+
 ---
 
 ## 参考

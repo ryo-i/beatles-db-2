@@ -86,7 +86,12 @@
   },
   {
     "catalogCode": "BE-A-08",
-    "person": "Peter Blake, Jann Haworth",
+    "person": "Peter Blake",
+    "role": "design"
+  },
+  {
+    "catalogCode": "BE-A-08",
+    "person": "Jann Haworth",
     "role": "design"
   },
   {
@@ -246,7 +251,12 @@
   },
   {
     "catalogCode": "PM-A-01",
-    "person": "Gordon House, Roger Huggett",
+    "person": "Gordon House",
+    "role": "design (gatefold cover)"
+  },
+  {
+    "catalogCode": "PM-A-01",
+    "person": "Roger Huggett",
     "role": "design (gatefold cover)"
   },
   {
@@ -266,7 +276,7 @@
   },
   {
     "catalogCode": "RS-A-02",
-    "person": "Marshall Fallwell, Jr.",
+    "person": "Marshall Fallwell Jr.",
     "role": "photography"
   },
   {
@@ -291,7 +301,12 @@
   },
   {
     "catalogCode": "JY-A-04J",
-    "person": "John Lennon, Yoko Ono",
+    "person": "John Lennon",
+    "role": "sleeve design"
+  },
+  {
+    "catalogCode": "JY-A-04J",
+    "person": "Yoko Ono",
     "role": "sleeve design"
   },
   {
@@ -306,7 +321,12 @@
   },
   {
     "catalogCode": "JY-A-05Y",
-    "person": "John Lennon, Yoko Ono",
+    "person": "John Lennon",
+    "role": "sleeve design"
+  },
+  {
+    "catalogCode": "JY-A-05Y",
+    "person": "Yoko Ono",
     "role": "sleeve design"
   },
   {
