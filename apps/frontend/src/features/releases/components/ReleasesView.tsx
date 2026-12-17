@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { CategoryNav } from "@/components/CategoryNav";
 import { FilterChipList } from "@/components/FilterChipList";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
