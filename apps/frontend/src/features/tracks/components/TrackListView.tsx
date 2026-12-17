@@ -102,7 +102,7 @@ export const TrackListView = ({
 
       <div className="mt-6">
         <p className="text-sm text-stone-600">
-          {list.total}曲中 {from}–{to}件{queryText ? `　${queryText}` : ""}
+          {list.total}曲中 {from}–{to}件
         </p>
         <PageNumbers
           pageCount={pageCount}

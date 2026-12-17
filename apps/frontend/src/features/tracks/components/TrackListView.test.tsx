@@ -107,7 +107,7 @@ describe("TrackListView", () => {
     const condition =
       "発売年：1963年、収録形式：シングル、フリーワード：「love」";
     expect(within(crumb).getByText(condition)).toBeInTheDocument();
-    expect(screen.getByText(/^2曲中/)).toHaveTextContent(condition);
+    expect(screen.getByText(/^2曲中/)).toHaveTextContent("2曲中 1–2件");
     expect(screen.getByRole("link", { name: "1963" })).toHaveAttribute(
       "href",
       "/category/beatles?format=Single&q=love",
@@ -173,7 +173,7 @@ describe("TrackListView", () => {
         condition,
       ),
     ).toBeInTheDocument();
-    expect(screen.getByText(/^0曲中/)).toHaveTextContent(condition);
+    expect(screen.getByText(/^0曲中/)).toHaveTextContent("0曲中 0–0件");
     expect(screen.queryByText(/BE-A-01/)).not.toBeInTheDocument();
     expect(screen.getByText("該当する曲はありません。")).toBeInTheDocument();
   });
@@ -206,7 +206,7 @@ describe("TrackListView", () => {
     const condition =
       "収録作品：Please Please Me（アルバム）、アーティスト：The Beatles、オリジナル：Carl Perkins、人物：John Lennon、役割：演奏";
     expect(within(crumb).getByText(condition)).toBeInTheDocument();
-    expect(screen.getByText(/^60曲中/)).toHaveTextContent(condition);
+    expect(screen.getByText(/^60曲中/)).toHaveTextContent("60曲中 51–60件");
     const itemQuery =
       "catalogCode=BE-A-01&artist=The+Beatles&original=Carl+Perkins&roleGroup=performance";
     expect(screen.getByRole("link", { name: "1962" })).toHaveAttribute(
