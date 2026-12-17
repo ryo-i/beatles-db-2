@@ -9,10 +9,21 @@ const releases = new Map([
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT);
 
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+};
+
 createServer((request, response) => {
+  if (request.method === "OPTIONS") {
+    response.writeHead(204, cors).end();
+    return;
+  }
+
   const url = new URL(request.url, `http://${host}`);
   if (url.pathname === "/") {
-    response.writeHead(200).end();
+    response.writeHead(200, cors).end();
     return;
   }
   const release =
@@ -20,6 +31,9 @@ createServer((request, response) => {
       ? releases.get(url.searchParams.get("catalogCode"))
       : undefined;
   response
-    .writeHead(release ? 200 : 404, { "Content-Type": "application/json" })
+    .writeHead(release ? 200 : 404, {
+      ...cors,
+      "Content-Type": "application/json",
+    })
     .end(JSON.stringify(release ?? { message: "Not found" }));
 }).listen(port, host);
