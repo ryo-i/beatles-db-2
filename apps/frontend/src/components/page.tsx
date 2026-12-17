@@ -78,3 +78,29 @@ export const PageLead = ({
   children: React.ReactNode;
   className?: string;
 }) => <p className={`text-sm text-stone-600 ${className}`}>{children}</p>;
+
+type PageStatusProps = {
+  tone: "loading" | "error" | "missing";
+  children: React.ReactNode;
+};
+
+/** 読み込み中・取得失敗・見つからないときの共通表示 */
+export const PageStatus = ({ tone, children }: PageStatusProps) => {
+  const isError = tone === "error" || tone === "missing";
+
+  return (
+    <PageMain>
+      <div
+        className={`rounded-2xl border p-6 shadow-sm ${
+          isError ? "border-rose-200 bg-rose-50" : "border-stone-200 bg-white"
+        }`}
+      >
+        <p
+          className={isError ? "font-semibold text-rose-700" : "text-stone-700"}
+        >
+          {children}
+        </p>
+      </div>
+    </PageMain>
+  );
+};

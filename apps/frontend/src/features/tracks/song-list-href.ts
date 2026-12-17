@@ -39,6 +39,7 @@ const roleLabels = new Map([
 export function formatLabel(format: string) {
   if (format === "Album") return "アルバム";
   if (format === "Single") return "シングル";
+  if (format === "EP") return "EP";
   return format;
 }
 

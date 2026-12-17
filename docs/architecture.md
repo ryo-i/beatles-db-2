@@ -1,6 +1,6 @@
 # アーキテクチャ
 
-いま動いている画面は、曲一覧 `/` と `/category/:path`、曲詳細 `/track/:id`、About `/about`、グラフ `/charts` です。曲一覧は `GET /tracks`、曲数は `GET /tracks/count`、収録作品の表示名は `GET /tracks/release`、集計は `GET /tracks/stats`、曲詳細は `GET /tracks/:id` です。曲のテーブルは Prisma にあり、370曲は `data/seed/` から入ります。今後の曲データは `data/seed/` を直します。`data/data.json` は初期のスプシの書き出しです。実装の順番は [plan.md](plan.md) です。
+いま動いている画面は、曲一覧 `/` と `/category/:path`、曲詳細 `/track/:id`、作品一覧 `/releases`、About `/about`、グラフ `/charts` です。曲一覧は `GET /tracks`、曲数は `GET /tracks/count`、収録作品の表示名は `GET /tracks/release`、作品一覧は `GET /tracks/releases`、集計は `GET /tracks/stats`、曲詳細は `GET /tracks/:id` です。曲のテーブルは Prisma にあり、370曲は `data/seed/` から入ります。今後の曲データは `data/seed/` を直します。`data/data.json` は初期のスプシの書き出しです。実装の順番は [plan.md](plan.md) です。
 
 ## バックエンド
 
@@ -22,9 +22,9 @@ TracksController → TracksService → TracksRepository → Prisma
 
 ## フロントエンド
 
-Next.js の App Router はルーティングと metadata（OGP）に使います。曲一覧、曲詳細、グラフの中身は、ブラウザから API を呼びます。About は `content/about.md` を表示し、API は呼びません。
+Next.js の App Router はルーティングと metadata（OGP）に使います。曲一覧、曲詳細、作品一覧、グラフの中身は、ブラウザから API を呼びます。About は `content/about.md` を表示し、API は呼びません。
 
-画面の機能は `features/tracks/`、`features/about/`、`features/charts/` にまとめます。feature をまたぐ UI は `components` に置き、そこから feature を import しません。`features` 同士は import しません。カテゴリ定数は `lib/categories.ts` に置き、曲一覧とグラフの両方から使います。ページは各 feature の `index` だけを使います。サーバーで metadata を取るときだけ、`"use client"` の外にある API を直接 import します。
+画面の機能は `features/tracks/`、`features/about/`、`features/charts/`、`features/releases/` にまとめます。feature をまたぐ UI は `components` に置き、そこから feature を import しません。`features` 同士は import しません。カテゴリ定数は `lib/categories.ts` に置き、曲一覧・作品一覧・グラフから使います。ページは各 feature の `index` だけを使います。サーバーで metadata を取るときだけ、`"use client"` の外にある API を直接 import します。
 
 ### 共通 UI（`components/`）
 
@@ -46,11 +46,15 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 
 - `app/page.tsx` : 全体の曲一覧 `/`。`SiteFrame` の中で、年、format、カタログ番号、アーティスト、オリジナル、フリーワード、人物と役割、ページを URL のクエリにして、ブラウザから `GET /tracks` を呼ぶ。`?category=` は `/category/:path` へ移す
 - `app/category/[category]/page.tsx` : カテゴリの曲一覧 `/category/:path`。絞り込みのクエリは `/` と同じ。カテゴリはパスなので、API へは `category` として付ける
-- `components/SiteFrame.tsx` : 曲一覧、曲詳細、About、グラフで使うヘッダー、検索、フッター。ナビは Songs / Charts / About
-- `components/CategoryNav.tsx` : カテゴリタブ。曲一覧とグラフで共有する
+- `components/SiteFrame.tsx` : 曲一覧、曲詳細、作品一覧、About、グラフで使うヘッダー、検索、フッター。ナビは Songs / Releases / Charts / About
+- `components/CategoryNav.tsx` : カテゴリタブ。曲一覧・作品一覧・グラフで共有する
+- `components/PageBreadcrumb.tsx` : 一覧系のパンくず。曲一覧・作品一覧・グラフで共有する
 - `components/ContentFigure.tsx` : 本文用の画像。`figure` と `border-stone-300` の細い線。About の Markdown 画像から使う
-- `components/page.tsx` : ページ幅（`PageMain`）、見出し（`PageHeading` など）、リード、リンク色。一覧・詳細・About・グラフで共有する
+- `components/page.tsx` : ページ幅（`PageMain`）、見出し（`PageHeading` など）、リード、リンク色、読み込み／エラー（`PageStatus`）。一覧・詳細・About・グラフで共有する
 - `lib/categories.ts` : カテゴリの path と表示名（先頭 All）
+- `app/releases/layout.tsx` : 作品一覧。中身は `SiteFrame`
+- `app/releases/page.tsx` : 作品一覧。`?category=` と `?format=`（Album / Single / EP。省略時は Album）で絞る。中身は `@/features/releases` の `Releases`
+- `features/releases/` : 作品一覧 feature。形式はグラフの人物と同じくリンク切替（`scroll={false}`）。アルバム内はカタログ区分で「アルバム（スタジオ／編集盤／ライブ）」に分け、各区分は発売日順。作品名横の番号はカタログ末尾（`BE-S-12` → 12）。発売日・レーベルの文言は曲詳細と同じ。見た目は曲一覧寄り（小さい字・作品間の線）
 - `app/about/layout.tsx` : About。中身は `SiteFrame`
 - `app/about/page.tsx` : 固定ページ。`content/about.md` を読み、API は呼ばない。title と description は metadata に書く
 - `content/about.md` : About の文章
@@ -68,7 +72,7 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 - `features/tracks/index.ts` : 曲 feature の公開口。`"use client"` の境界にする
 - `features/tracks/components/Track.tsx` : 曲詳細の取得を持つラッパー
 - `features/tracks/components/TrackList.tsx` : 曲一覧の取得を持つラッパー
-- `features/tracks/components/TrackStatus.tsx` : loading、error、曲がないとき
+- `features/tracks/components/TrackStatus.tsx` : loading、error、曲がないとき（見た目は `PageStatus`）
 - `features/tracks/components/TrackView.tsx` : 曲詳細の表示。Storybook で使う
 - `features/tracks/components/TrackListView.tsx` : 曲一覧の表示。Storybook で使う
 - `features/tracks/hooks/useTrack.ts` : 曲詳細の取得

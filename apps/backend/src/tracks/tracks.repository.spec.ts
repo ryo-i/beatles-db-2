@@ -51,6 +51,104 @@ describe('TracksRepository', () => {
     });
   });
 
+  it('lists releases as Album then Single then EP by date', async () => {
+    releaseFindMany.mockResolvedValue([
+      {
+        catalogCode: 'BE-S-01',
+        title: 'Love Me Do',
+        format: 'Single',
+        releaseDate: new Date('1962-10-05T00:00:00.000Z'),
+        country: 'UK',
+        category: 'Beatles',
+        path: 'beatles',
+        icon: 'BE',
+        label: { name: 'Parlophone' },
+      },
+      {
+        catalogCode: 'BE-E-01',
+        title: 'Twist and Shout',
+        format: 'EP',
+        releaseDate: new Date('1963-07-12T00:00:00.000Z'),
+        country: 'UK',
+        category: 'Beatles',
+        path: 'beatles',
+        icon: 'BE',
+        label: { name: 'Parlophone' },
+      },
+      {
+        catalogCode: 'BE-A-01',
+        title: 'Please Please Me',
+        format: 'Album',
+        releaseDate: new Date('1963-03-22T00:00:00.000Z'),
+        country: 'UK',
+        category: 'Beatles',
+        path: 'beatles',
+        icon: 'BE',
+        label: { name: 'Parlophone' },
+      },
+    ]);
+
+    await expect(repository.findReleases({})).resolves.toEqual({
+      releases: [
+        {
+          catalogCode: 'BE-A-01',
+          title: 'Please Please Me',
+          format: 'Album',
+          releaseDate: '1963-03-22',
+          year: 1963,
+          label: 'Parlophone',
+          country: 'UK',
+          category: 'Beatles',
+          path: 'beatles',
+          icon: 'BE',
+        },
+        {
+          catalogCode: 'BE-S-01',
+          title: 'Love Me Do',
+          format: 'Single',
+          releaseDate: '1962-10-05',
+          year: 1962,
+          label: 'Parlophone',
+          country: 'UK',
+          category: 'Beatles',
+          path: 'beatles',
+          icon: 'BE',
+        },
+        {
+          catalogCode: 'BE-E-01',
+          title: 'Twist and Shout',
+          format: 'EP',
+          releaseDate: '1963-07-12',
+          year: 1963,
+          label: 'Parlophone',
+          country: 'UK',
+          category: 'Beatles',
+          path: 'beatles',
+          icon: 'BE',
+        },
+      ],
+    });
+    expect(releaseFindMany).toHaveBeenCalledWith({
+      where: {},
+      orderBy: [
+        { format: 'asc' },
+        { releaseDate: 'asc' },
+        { catalogCode: 'asc' },
+      ],
+      select: {
+        catalogCode: true,
+        title: true,
+        format: true,
+        releaseDate: true,
+        country: true,
+        category: true,
+        path: true,
+        icon: true,
+        label: { select: { name: true } },
+      },
+    });
+  });
+
   it('combines exact item filters, free text, and person and role on the same credit', async () => {
     await repository.findList({
       category: 'beatles',

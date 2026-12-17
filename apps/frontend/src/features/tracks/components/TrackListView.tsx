@@ -1,6 +1,7 @@
 import React from "react";
 import { CategoryNav } from "@/components/CategoryNav";
-import { PageHeading, PageMain, pageLinkClass } from "@/components/page";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
+import { PageHeading, PageMain } from "@/components/page";
 import { categories } from "@/lib/categories";
 import {
   formatLabel,
@@ -42,6 +43,20 @@ export const TrackListView = ({
   const to = Math.min(list.page * list.pageSize, list.total);
   const pageCount = Math.ceil(list.total / list.pageSize);
   const queryText = listQueryText(filters, release);
+  const breadcrumb = [
+    { label: "Songs", href: songListPath },
+    ...(filters.category
+      ? [
+          {
+            label: categoryLabel,
+            href: queryText
+              ? songListHref({ category: filters.category })
+              : undefined,
+          },
+        ]
+      : []),
+    ...(queryText ? [{ label: queryText }] : []),
+  ];
 
   return (
     <PageMain>
@@ -50,44 +65,7 @@ export const TrackListView = ({
         hrefFor={(path) => songListHref({ category: path || undefined })}
       />
 
-      {filters.category || queryText ? (
-        <nav aria-label="パンくず" className="mt-4 text-sm">
-          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <li>
-              <a className={pageLinkClass} href={songListPath}>
-                Songs
-              </a>
-            </li>
-            {filters.category ? (
-              <>
-                <li aria-hidden="true" className="text-stone-400">
-                  &gt;
-                </li>
-                <li>
-                  {queryText ? (
-                    <a
-                      className={pageLinkClass}
-                      href={songListHref({ category: filters.category })}
-                    >
-                      {categoryLabel}
-                    </a>
-                  ) : (
-                    <span className="text-stone-800">{categoryLabel}</span>
-                  )}
-                </li>
-              </>
-            ) : null}
-            {queryText ? (
-              <>
-                <li aria-hidden="true" className="text-stone-400">
-                  &gt;
-                </li>
-                <li className="text-stone-800">{queryText}</li>
-              </>
-            ) : null}
-          </ol>
-        </nav>
-      ) : null}
+      <PageBreadcrumb items={breadcrumb} />
 
       <PageHeading>{heading}</PageHeading>
 
@@ -152,12 +130,14 @@ export const TrackListView = ({
               <div className="min-w-0">
                 <a
                   href={`/track/${track.id}`}
-                  className={`flex items-center gap-2 text-lg ${pageLinkClass}`}
+                  className="flex items-center gap-2 text-lg text-[#A63744]"
                 >
-                  <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-stone-300 text-[10px] text-stone-900 no-underline">
+                  <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-stone-300 text-[10px] text-stone-900">
                     {track.number}
                   </span>
-                  {track.title}
+                  <span className="underline underline-offset-2">
+                    {track.title}
+                  </span>
                 </a>
                 <p className="mt-1 flex flex-wrap items-center gap-1 text-xs">
                   <a

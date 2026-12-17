@@ -89,6 +89,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/tracks/releases": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** 作品一覧を取得する */
+    get: operations["TracksController_getReleases"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/tracks/{id}": {
     parameters: {
       query?: never;
@@ -227,6 +244,34 @@ export interface components {
       categories: components["schemas"]["TrackStatsCategoryDto"][];
       covers: components["schemas"]["TrackStatsCoversDto"];
       peopleByRole: components["schemas"]["TrackStatsPeopleRoleDto"][];
+    };
+    ReleaseListItem: {
+      /** @example BE-A-01 */
+      catalogCode: string;
+      /** @example Please Please Me */
+      title: string;
+      /**
+       * @example Album
+       * @enum {string}
+       */
+      format: "Album" | "Single" | "EP";
+      /** @example 1963-03-22 */
+      releaseDate: string;
+      /** @example 1963 */
+      year: number;
+      /** @example Parlophone */
+      label: string;
+      /** @example UK */
+      country: string;
+      /** @example Beatles */
+      category: string;
+      /** @example beatles */
+      path: string;
+      /** @example BE */
+      icon: string;
+    };
+    ReleaseList: {
+      releases: components["schemas"]["ReleaseListItem"][];
     };
     TrackOriginal: {
       /** @example The Beatles */
@@ -446,6 +491,28 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["TrackStatsResponseDto"];
+        };
+      };
+    };
+  };
+  TracksController_getReleases: {
+    parameters: {
+      query?: {
+        /** @description releases.path */
+        category?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ReleaseList"];
         };
       };
     };

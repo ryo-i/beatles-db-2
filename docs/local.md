@@ -23,6 +23,7 @@ DB の公開ポートは `55432` です。このマシンに入っている Post
 | 曲詳細 API | http://localhost:3001/tracks/1 |
 | 曲一覧の画面 | http://localhost:3000/ |
 | カテゴリの画面 | http://localhost:3000/category/paul |
+| 作品一覧の画面 | http://localhost:3000/releases |
 | グラフの画面 | http://localhost:3000/charts |
 | 曲詳細の画面 | http://localhost:3000/track/1 |
 | Swagger | http://localhost:3001/api |

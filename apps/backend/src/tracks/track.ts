@@ -145,6 +145,30 @@ export type TrackList = {
 
 export type TrackReleaseSummary = Pick<TrackListItem['release'], 'title' | 'format'>;
 
+export type ReleaseListQuery = {
+  category?: string;
+};
+
+export type ReleaseListItem = {
+  catalogCode: string;
+  title: string;
+  format: 'Album' | 'Single' | 'EP';
+  releaseDate: string;
+  year: number;
+  label: string;
+  country: string;
+  category: string;
+  path: string;
+  icon: string;
+};
+
+export type ReleaseList = {
+  releases: ReleaseListItem[];
+};
+
+/** 作品一覧の節の順。Album → Single → EP。 */
+export const RELEASE_LIST_FORMATS = ['Album', 'Single', 'EP'] as const;
+
 /** 曲詳細のクレジット欄と同じ順。performance は billed 以外の演奏クレジット。 */
 export const TRACK_STATS_ROLES = [
   'songwriter',

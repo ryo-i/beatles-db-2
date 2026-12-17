@@ -21,6 +21,30 @@ describe('API (e2e)', () => {
           }
           return null;
         }),
+        findMany: jest.fn().mockResolvedValue([
+          {
+            catalogCode: 'BE-A-01',
+            title: 'Please Please Me',
+            format: 'Album',
+            releaseDate: new Date('1963-03-22T00:00:00.000Z'),
+            country: 'UK',
+            category: 'Beatles',
+            path: 'beatles',
+            icon: 'BE',
+            label: { name: 'Parlophone' },
+          },
+          {
+            catalogCode: 'BE-S-01',
+            title: 'Love Me Do',
+            format: 'Single',
+            releaseDate: new Date('1962-10-05T00:00:00.000Z'),
+            country: 'UK',
+            category: 'Beatles',
+            path: 'beatles',
+            icon: 'BE',
+            label: { name: 'Parlophone' },
+          },
+        ]),
       },
       track: {
         findUnique: jest.fn().mockImplementation(({ where }) => {
@@ -189,6 +213,40 @@ describe('API (e2e)', () => {
 
   it('/tracks/release (GET) returns 400 for a missing code', () => {
     return request(app.getHttpServer()).get('/tracks/release').expect(400);
+  });
+
+  it('/tracks/releases (GET)', () => {
+    return request(app.getHttpServer())
+      .get('/tracks/releases')
+      .expect(200)
+      .expect({
+        releases: [
+          {
+            catalogCode: 'BE-A-01',
+            title: 'Please Please Me',
+            format: 'Album',
+            releaseDate: '1963-03-22',
+            year: 1963,
+            label: 'Parlophone',
+            country: 'UK',
+            category: 'Beatles',
+            path: 'beatles',
+            icon: 'BE',
+          },
+          {
+            catalogCode: 'BE-S-01',
+            title: 'Love Me Do',
+            format: 'Single',
+            releaseDate: '1962-10-05',
+            year: 1962,
+            label: 'Parlophone',
+            country: 'UK',
+            category: 'Beatles',
+            path: 'beatles',
+            icon: 'BE',
+          },
+        ],
+      });
   });
 
   it('/tracks/:id (GET)', () => {

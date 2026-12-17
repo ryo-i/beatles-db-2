@@ -15,7 +15,9 @@ export const SiteFrame = ({ children }: { children: React.ReactNode }) => {
   const aboutCurrent = pathname === "/about" || pathname.startsWith("/about/");
   const chartsCurrent =
     pathname === "/charts" || pathname.startsWith("/charts/");
-  const homeCurrent = !aboutCurrent && !chartsCurrent;
+  const releasesCurrent =
+    pathname === "/releases" || pathname.startsWith("/releases/");
+  const songsCurrent = !aboutCurrent && !chartsCurrent && !releasesCurrent;
 
   return (
     <div className="min-h-screen bg-stone-100 text-stone-800">
@@ -31,7 +33,10 @@ export const SiteFrame = ({ children }: { children: React.ReactNode }) => {
             ビートルズが結成から解散までにリリースした楽曲（1961〜1970年）のデータベース
           </p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <form action={songListPath} className="flex w-full sm:w-auto sm:shrink-0">
+            <form
+              action={songListPath}
+              className="flex w-full sm:w-auto sm:shrink-0"
+            >
               <input
                 name="q"
                 type="search"
@@ -50,10 +55,19 @@ export const SiteFrame = ({ children }: { children: React.ReactNode }) => {
                 <li>
                   <a
                     href={songListPath}
-                    aria-current={homeCurrent ? "page" : undefined}
-                    className={menuItemClass(homeCurrent)}
+                    aria-current={songsCurrent ? "page" : undefined}
+                    className={menuItemClass(songsCurrent)}
                   >
                     Songs
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/releases"
+                    aria-current={releasesCurrent ? "page" : undefined}
+                    className={menuItemClass(releasesCurrent)}
+                  >
+                    Releases
                   </a>
                 </li>
                 <li>

@@ -6,6 +6,10 @@ import {
   SELF_ORIGINAL_NAMES,
   TRACK_STATS_PEOPLE_TOP,
   TRACK_STATS_ROLES,
+  RELEASE_LIST_FORMATS,
+  ReleaseList,
+  ReleaseListItem,
+  ReleaseListQuery,
   TrackList,
   TrackListQuery,
   TrackRecord,
@@ -54,6 +58,47 @@ export class TracksRepository {
       where: { catalogCode },
       select: { title: true, format: true },
     });
+  }
+
+  async findReleases(query: ReleaseListQuery): Promise<ReleaseList> {
+    const rows = await this.prisma.release.findMany({
+      where: query.category ? { path: query.category } : {},
+      orderBy: [
+        { format: 'asc' },
+        { releaseDate: 'asc' },
+        { catalogCode: 'asc' },
+      ],
+      select: {
+        catalogCode: true,
+        title: true,
+        format: true,
+        releaseDate: true,
+        country: true,
+        category: true,
+        path: true,
+        icon: true,
+        label: { select: { name: true } },
+      },
+    });
+    const formatRank = new Map(
+      RELEASE_LIST_FORMATS.map((format, index) => [format, index]),
+    );
+    const releases = rows
+      .map((row) => toReleaseListItem(row))
+      .sort((left, right) => {
+        const formatDiff =
+          (formatRank.get(left.format) ?? 99) -
+          (formatRank.get(right.format) ?? 99);
+        if (formatDiff !== 0) {
+          return formatDiff;
+        }
+        const dateDiff = left.releaseDate.localeCompare(right.releaseDate);
+        if (dateDiff !== 0) {
+          return dateDiff;
+        }
+        return left.catalogCode.localeCompare(right.catalogCode);
+      });
+    return { releases };
   }
 
   async findById(id: number): Promise<TrackRecord | null> {
@@ -410,6 +455,32 @@ function formatsOf(
   return (['Album', 'Single', 'EP'] as const).filter((format) =>
     present.has(format),
   );
+}
+
+function toReleaseListItem(row: {
+  catalogCode: string;
+  title: string;
+  format: 'Album' | 'Single' | 'EP';
+  releaseDate: Date;
+  country: string;
+  category: string;
+  path: string;
+  icon: string;
+  label: { name: string };
+}): ReleaseListItem {
+  const releaseDate = row.releaseDate.toISOString().slice(0, 10);
+  return {
+    catalogCode: row.catalogCode,
+    title: row.title,
+    format: row.format,
+    releaseDate,
+    year: row.releaseDate.getUTCFullYear(),
+    label: row.label.name,
+    country: row.country,
+    category: row.category,
+    path: row.path,
+    icon: row.icon,
+  };
 }
 
 function toRecord(track: TrackRow): TrackRecord {

@@ -14,6 +14,7 @@ import {
   YAxis,
 } from "recharts";
 import { CategoryNav } from "@/components/CategoryNav";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import {
   PageHeading,
   PageLead,
@@ -25,6 +26,7 @@ import {
 import { categories } from "@/lib/categories";
 import {
   chartsHref,
+  chartsPath,
   peopleRoleLabel,
   peopleRoles,
   type ChartsQuery,
@@ -66,6 +68,21 @@ export const ChartsView = ({ stats, filters }: ChartsViewProps) => {
       カバー: stats.covers.cover,
     },
   ];
+  const nonDefaultRole = role !== "songwriter";
+  const breadcrumb = [
+    { label: "Charts", href: chartsPath },
+    ...(category
+      ? [
+          {
+            label: categoryLabel,
+            href: nonDefaultRole
+              ? chartsHref({ category: filters.category })
+              : undefined,
+          },
+        ]
+      : []),
+    ...(nonDefaultRole ? [{ label: roleLabel }] : []),
+  ];
 
   return (
     <PageMain>
@@ -75,6 +92,8 @@ export const ChartsView = ({ stats, filters }: ChartsViewProps) => {
           chartsHref({ category: path || undefined, role: filters.role })
         }
       />
+
+      <PageBreadcrumb items={breadcrumb} />
 
       <PageHeading>グラフ</PageHeading>
       <PageLead>

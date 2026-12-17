@@ -2,7 +2,7 @@
 
 2026-11-25 時点の順番です。テーブルの形は [schema.md](schema.md)、列の分け方は [source_table.md](source_table.md)、曲詳細のレスポンスは [track-detail.md](track-detail.md)、公開中のサイトを残す判断は [decision.md](decision.md)、一覧のあとに検討するアイデアは [ideas.md](ideas.md) にあります。
 
-いま動いている画面は、曲一覧 `/` と `/category/:path`、曲詳細 `/track/:id`、About `/about`、グラフ `/charts` です。370曲は PostgreSQL に入っています。
+いま動いている画面は、曲一覧 `/` と `/category/:path`、曲詳細 `/track/:id`、作品一覧 `/releases`、About `/about`、グラフ `/charts` です。370曲は PostgreSQL に入っています。
 
 ## 先に docs へ書くもの
 
@@ -31,7 +31,7 @@
 - [x] **共通 UI をコンポーネントに切り出す。** `PageMain` / `PageHeading` / `PageSubheading` / `PageLead` / `pageLinkClass`（`components/page.tsx`）。本文画像は `ContentFigure`（`figure` + `border-stone-300`）。About の Markdown 専用見出し（背景付き h2 など）と、詳細の dl 本文はページ固有のまま。
 - [ ] **人物名の seed を直す。** （1）`Marshall Fallwell, Jr.` のカンマを外す。（2）`Uncredited` / `uncredited` など大文字小文字の揺れを統一し、修正前後で抜けがないか確認する。（3）`Peter Blake, Jann Haworth` のような連名を個人行に分け、詳細リンク・絞り込み・グラフが一人ずつになるようにする（`, Jr.` は接尾辞として残さない／分割しない）。旧サイトは表示でカンマ分割＋セル部分一致だったが、新サイトは persons を分ける。
 - [x] **ナビの Home を Songs にする。** 画面の英語メニューだけ。コードや API の `track` はそのまま。About の「Home」表記も揃える。
-- [ ] **作品一覧（Releases）を足す。** ナビ名 Releases、見出しは「作品一覧」。Album → Single → EP の節に分け、各節はリリース日順。各作品から `catalogCode` で曲一覧へ絞る。全体の時系列混在は曲一覧側の役割のまま。動いたパスは architecture.md に追記する。
+- [x] **作品一覧（Releases）を足す。** ナビ名 Releases、見出しは「作品一覧」。`/releases` と `?category=`。形式はアルバム／シングル／EP をリンク切替（`?format=`、初期はアルバム）。各形式はリリース日順。発売日・レーベル（国）は曲詳細と同じ文言。見た目は曲一覧寄り。各作品から `catalogCode` で曲一覧へ絞る。全体の時系列混在は曲一覧側の役割のまま。動いたパスは architecture.md に追記する。
 - [ ] **公開中のサイトを切り替える。** 公開中の [beatles-db](https://github.com/ryo-i/beatles-db) をこのアプリに切り替えるかは、見本を外したあとで考える。それまで公開サイトはそのまま残す。
 
 各項目で足すテスト、Swagger、Storybook の範囲は [checks.md](checks.md) にあります。項目は上の塊ごとにコミットする（About イラスト、共通 UI、seed 修正、Songs、Releases など）。seed を直したらローカルと Neon の両方へ `import:data` する。

@@ -22,6 +22,8 @@ import {
   TrackListResponseDto,
   TrackReleaseSummaryDto,
 } from './dto/track-list-response.dto';
+import { TrackReleasesQueryDto } from './dto/track-releases-query.dto';
+import { TrackReleasesResponseDto } from './dto/track-releases-response.dto';
 import { TrackStatsQueryDto } from './dto/track-stats-query.dto';
 import { TrackStatsResponseDto } from './dto/track-stats-response.dto';
 import { TracksService } from './tracks.service';
@@ -88,6 +90,18 @@ export class TracksController {
   @ApiOkResponse({ type: TrackStatsResponseDto })
   async getStats(@Query() query: TrackStatsQueryDto) {
     return await this.tracksService.getStats({
+      category: blankToUndefined(query.category),
+    });
+  }
+
+  /**
+   * 作品一覧用に、リリースを形式ごと・発売日順で返すエンドポイントです。
+   */
+  @Get('releases')
+  @ApiOperation({ summary: '作品一覧を取得する' })
+  @ApiOkResponse({ type: TrackReleasesResponseDto })
+  async getReleases(@Query() query: TrackReleasesQueryDto) {
+    return await this.tracksService.getReleases({
       category: blankToUndefined(query.category),
     });
   }

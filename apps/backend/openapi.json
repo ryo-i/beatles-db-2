@@ -237,6 +237,37 @@
         "tags": ["tracks"]
       }
     },
+    "/tracks/releases": {
+      "get": {
+        "operationId": "TracksController_getReleases",
+        "parameters": [
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "releases.path",
+            "schema": {
+              "example": "beatles",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseList"
+                }
+              }
+            }
+          }
+        },
+        "summary": "作品一覧を取得する",
+        "tags": ["tracks"]
+      }
+    },
     "/tracks/{id}": {
       "get": {
         "operationId": "TracksController_getTrack",
@@ -534,6 +565,76 @@
           }
         },
         "required": ["years", "categories", "covers", "peopleByRole"]
+      },
+      "ReleaseListItem": {
+        "type": "object",
+        "properties": {
+          "catalogCode": {
+            "type": "string",
+            "example": "BE-A-01"
+          },
+          "title": {
+            "type": "string",
+            "example": "Please Please Me"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["Album", "Single", "EP"],
+            "example": "Album"
+          },
+          "releaseDate": {
+            "type": "string",
+            "example": "1963-03-22"
+          },
+          "year": {
+            "type": "number",
+            "example": 1963
+          },
+          "label": {
+            "type": "string",
+            "example": "Parlophone"
+          },
+          "country": {
+            "type": "string",
+            "example": "UK"
+          },
+          "category": {
+            "type": "string",
+            "example": "Beatles"
+          },
+          "path": {
+            "type": "string",
+            "example": "beatles"
+          },
+          "icon": {
+            "type": "string",
+            "example": "BE"
+          }
+        },
+        "required": [
+          "catalogCode",
+          "title",
+          "format",
+          "releaseDate",
+          "year",
+          "label",
+          "country",
+          "category",
+          "path",
+          "icon"
+        ]
+      },
+      "ReleaseList": {
+        "type": "object",
+        "properties": {
+          "releases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReleaseListItem"
+            }
+          }
+        },
+        "required": ["releases"]
       },
       "TrackOriginal": {
         "type": "object",

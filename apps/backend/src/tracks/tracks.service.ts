@@ -6,6 +6,8 @@ import {
   RoleCredit,
   TrackCredit,
   TrackDetail,
+  ReleaseList,
+  ReleaseListQuery,
   TrackList,
   TrackListQuery,
   TrackRecord,
@@ -57,6 +59,13 @@ export class TracksService {
    */
   async getStats(query: TrackStatsQuery): Promise<TrackStats> {
     return await this.tracksRepository.findStats(query);
+  }
+
+  /**
+   * 作品一覧を返します。形式は Album → Single → EP、各形式内は発売日順です。
+   */
+  async getReleases(query: ReleaseListQuery): Promise<ReleaseList> {
+    return await this.tracksRepository.findReleases(query);
   }
 }
 

@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { PageStatus } from "@/components/page";
 import { Charts } from "@/features/charts";
 import { chartsHead, chartsQuery } from "@/features/charts/charts-href";
 
@@ -26,11 +27,7 @@ export async function generateMetadata({
 export default function ChartsPage() {
   return (
     <Suspense
-      fallback={
-        <p className="mx-auto max-w-3xl px-4 py-8 text-sm text-stone-500 sm:px-6">
-          読み込み中…
-        </p>
-      }
+      fallback={<PageStatus tone="loading">集計を読み込み中です...</PageStatus>}
     >
       <Charts />
     </Suspense>
