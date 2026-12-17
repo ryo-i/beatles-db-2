@@ -3,13 +3,9 @@
 import React from "react";
 import Link from "next/link";
 import { CategoryNav } from "@/components/CategoryNav";
+import { FilterChipList } from "@/components/FilterChipList";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
-import {
-  PageHeading,
-  PageMain,
-  PageTertiaryHeading,
-  pageLinkClass,
-} from "@/components/page";
+import { PageHeading, PageMain, PageTertiaryHeading } from "@/components/page";
 import { categories } from "@/lib/categories";
 import {
   albumCatalogSections,
@@ -83,9 +79,9 @@ export const ReleasesView = ({ releases, filters }: ReleasesViewProps) => {
 
       <PageHeading>作品一覧</PageHeading>
 
-      <nav aria-label="形式" className="mt-6 text-sm">
-        <FormatLinkList
-          links={releaseFormats.map((item) => ({
+      <nav aria-label="形式" className="mt-6">
+        <FilterChipList
+          items={releaseFormats.map((item) => ({
             href: releasesHref({
               category: filters.category,
               format: item.value,
@@ -163,41 +159,6 @@ function ReleaseList({ items }: { items: ReleaseListItem[] }) {
               <p>レーベル：{`${release.label}（${release.country}）`}</p>
             </div>
           </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function FormatLinkList({
-  links,
-}: {
-  links: Array<{ href: string; label: string; current?: boolean }>;
-}) {
-  return (
-    <ul className="flex flex-wrap items-center gap-x-2 gap-y-1">
-      {links.map((link, index) => (
-        <li
-          key={`${link.href}-${link.label}`}
-          className="flex items-center gap-x-2"
-        >
-          {index > 0 ? (
-            <span aria-hidden="true" className="text-stone-400">
-              /
-            </span>
-          ) : null}
-          <Link
-            href={link.href}
-            scroll={false}
-            className={
-              link.current
-                ? "font-bold text-[#A63744] no-underline"
-                : pageLinkClass
-            }
-            aria-current={link.current ? "page" : undefined}
-          >
-            {link.label}
-          </Link>
         </li>
       ))}
     </ul>

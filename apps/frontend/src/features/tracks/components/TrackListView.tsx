@@ -1,5 +1,9 @@
 import React from "react";
 import { CategoryNav } from "@/components/CategoryNav";
+import {
+  filterChipClass,
+  filterChipCurrentClass,
+} from "@/components/FilterChipList";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import { PageHeading, PageMain } from "@/components/page";
 import { categories } from "@/lib/categories";
@@ -25,10 +29,6 @@ type TrackListViewProps = {
 };
 
 const textLinkClass = "text-[#666] underline underline-offset-2";
-const tagClass =
-  "inline-block rounded bg-[#888] px-1 py-0.5 text-[10px] leading-tight text-white no-underline";
-const currentTagClass =
-  "inline-block rounded bg-[#c26772] px-1 py-0.5 text-[10px] leading-tight text-white no-underline";
 
 export const TrackListView = ({
   list,
@@ -80,7 +80,9 @@ export const TrackListView = ({
               page: undefined,
             })}
             className={
-              String(year) === filters.year ? currentTagClass : tagClass
+              String(year) === filters.year
+                ? filterChipCurrentClass
+                : filterChipClass
             }
           >
             {year}
@@ -94,7 +96,11 @@ export const TrackListView = ({
               format: format === filters.format ? undefined : format,
               page: undefined,
             })}
-            className={format === filters.format ? currentTagClass : tagClass}
+            className={
+              format === filters.format
+                ? filterChipCurrentClass
+                : filterChipClass
+            }
           >
             {formatLabel(format)}
           </a>
@@ -145,7 +151,7 @@ export const TrackListView = ({
                 </a>
                 <p className="mt-1 flex flex-wrap items-center gap-1 text-xs">
                   <a
-                    className={tagClass}
+                    className={filterChipClass}
                     href={songListHref({
                       category: filters.category || undefined,
                       year: track.release.year,
@@ -154,7 +160,7 @@ export const TrackListView = ({
                     {track.release.year}
                   </a>
                   <a
-                    className={tagClass}
+                    className={filterChipClass}
                     href={songListHref({
                       category: filters.category || undefined,
                       format: track.release.format,

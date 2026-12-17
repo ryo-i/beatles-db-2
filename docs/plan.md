@@ -26,12 +26,12 @@
 - [x] **固定ページを Markdown にする。** About のような文章と案内リンクは、リポジトリの Markdown に書く。API は呼ばない。曲の一覧と詳細は、これまでどおり API から取る。
 - [x] **人物一覧の見本を外す。** フロントの `features/persons/` と `/` の見本画面、`GET /persons`、`POST /persons` を外す。`persons` テーブルとクレジットの人物は残す。曲一覧は `/` と `/category/:path` にする。
 - [x] **集計 API を足す。** 年×形式、カテゴリ、カバー率（自作／カバー）、人物×詳細項目（作者・演奏など）の件数を返す。カテゴリで絞れる。テーブルは増やさない。形は [ideas.md](ideas.md) の視覚化に合わせ、変えたら `npm run generate:api` する。
-- [x] **グラフページを足す。** 見出し・title は「グラフ」。`/charts` で Recharts の棒グラフを出す。並びは All のときカテゴリ → 年と形式 → カバー率 → 人物。カテゴリ図は All のときだけ。カテゴリタブは曲一覧と同じ（All が初期）。人物はリンクで切り替え、上位以外はその他。色はサイトの赤と stone 系。動いたパスは architecture.md に追記する。
+- [x] **グラフページを足す。** 見出し・title は「グラフ」。`/charts` で Recharts の棒グラフを出す。並びは All のときカテゴリ → 年と形式 → カバー率 → 人物。カテゴリ図は All のときだけ。カテゴリタブは曲一覧と同じ（All が初期）。人物の項目はチップで切り替え、上位以外はその他。色はサイトの赤と stone 系。動いたパスは architecture.md に追記する。
 - [x] **About 冒頭にイラストを載せる。** `content/about.md` と `public/` の画像。一覧トップへの常設紹介や別 Home は作らない。
 - [x] **共通 UI をコンポーネントに切り出す。** `PageMain` / `PageHeading` / `PageSubheading` / `PageLead` / `pageLinkClass`（`components/page.tsx`）。本文画像は `ContentFigure`（`figure` + `border-stone-300`）。About の Markdown 専用見出し（背景付き h2 など）と、詳細の dl 本文はページ固有のまま。
 - [x] **人物名の seed を直す。** （1）[x] `Marshall Fallwell, Jr.` → `Marshall Fallwell Jr.`（seed 内の Jr. はこの1人だけ）。（2）[x] `uncredited` 系を `Uncredited` 先頭に統一（単独・`(played by the Beatles)`・`players`）。クレジット件数は修正前後とも85件。文中の `…uncredited session players` はそのまま。あわせてハイフン統一（`Lennon–McCartney`→`Lennon-McCartney`）、`The Mike Sammes Singers`、`Reginald Kilbey`、カンマ前スペース除去、`[George Harrison]`→`George Harrison`+secondary。Dave/David・Unknown 系はそのまま。（3）[x] カンマ連名37件を個人行に分割（詳細リンク・絞り込み・グラフが一人ずつ）。`Gary Walker and others` は末尾1名のまま。メモは [source_table.md](source_table.md) の「人物名の手直し」。旧サイトは表示でカンマ分割＋セル部分一致だったが、新サイトは persons を分ける。seed 反映後はローカルと Neon へ `import:data`。
 - [x] **ナビの Home を Songs にする。** 画面の英語メニューだけ。コードや API の `track` はそのまま。About の「Home」表記も揃える。
-- [x] **作品一覧（Releases）を足す。** ナビ名 Releases、見出しは「作品一覧」。`/releases` と `?category=`。形式はアルバム／シングル／EP をリンク切替（`?format=`、初期はアルバム）。各形式はリリース日順。発売日・レーベル（国）は曲詳細と同じ文言。見た目は曲一覧寄り。各作品から `catalogCode` で曲一覧へ絞る。全体の時系列混在は曲一覧側の役割のまま。動いたパスは architecture.md に追記する。
+- [x] **作品一覧（Releases）を足す。** ナビ名 Releases、見出しは「作品一覧」。`/releases` と `?category=`。形式はアルバム／シングル／EP をチップ切替（`?format=`、初期はアルバム。見た目は曲一覧の年・形式と同じ）。各形式はリリース日順。発売日・レーベル（国）は曲詳細と同じ文言。見た目は曲一覧寄り。各作品から `catalogCode` で曲一覧へ絞る。全体の時系列混在は曲一覧側の役割のまま。動いたパスは architecture.md に追記する。
 - [x] **公開中のサイトを切り替える。** 公開 URL はこのアプリ（beatles-db-2）に切り替え済み。旧 [beatles-db](https://github.com/ryo-i/beatles-db) リポジトリは残す。
 - [x] **曲一覧に並び替えを足す。** 件数横のプルダウン。既定は発売日の古い順（クエリ無し）。`?sort=newest` は新しい順、`?sort=title` は曲名 A→Z。カタログ番号順は作らない。絞り込みと併用可。パンくず・title には入れない（`page` と同じ）。`GET /tracks` の orderBy、OpenAPI、About / architecture / ideas を揃える。
 

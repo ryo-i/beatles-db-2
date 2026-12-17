@@ -31,7 +31,8 @@ Next.js の App Router はルーティングと metadata（OGP）に使います
 複数の画面で同じ枠・見出し・リンク色・本文画像を使うときは、feature に同じ Tailwind を直書きせず `components/` に切り出します。
 
 - **コンポーネント**にするもの: タグと意味が決まっているもの（`PageMain`、`PageHeading`、`ContentFigure` など）。ファイルは役割ごとでよい（見出し一式は `page.tsx`、画像は `ContentFigure.tsx`）。
-- **class 文字列**にするもの: 見た目だけ共有し、呼び出し側が `<a>` や `Link` などタグを選ぶもの（`pageLinkClass`、`pageMainClass`）。
+- **class 文字列**にするもの: 見た目だけ共有し、呼び出し側が `<a>` や `Link` などタグを選ぶもの（`pageLinkClass`、`pageMainClass`、`filterChipClass` / `filterChipCurrentClass`）。
+- **二次フィルタのチップ**: `FilterChipList`（形式・人物項目など）。カテゴリタブ（`CategoryNav`）は下線タブのまま。
 - About の Markdown 専用見出し（背景付き h2 など）や、曲詳細の `dl` のようなページ固有の本文は、無理に共通化しない。
 
 title と description はページの metadata に置きます。`og:title` と `og:description` も同じ文にします。画面の見出しと title は同じでなくてよいです。条件が URL にある一覧は、`generateMetadata` がパスとクエリから title と description を作ります。件数は使いません。ページ番号と、何件中の何件かは画面に残し、title と description には入れません。URL に名前が無い1件のページは、`generateMetadata` が API から名前を取ります。文章が決まっているページは metadata に直接書きます。
@@ -48,13 +49,14 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 - `app/category/[category]/page.tsx` : カテゴリの曲一覧 `/category/:path`。絞り込みのクエリは `/` と同じ。カテゴリはパスなので、API へは `category` として付ける
 - `components/SiteFrame.tsx` : 曲一覧、曲詳細、作品一覧、About、グラフで使うヘッダー、検索、フッター。ナビは Songs / Releases / Charts / About
 - `components/CategoryNav.tsx` : カテゴリタブ。曲一覧・作品一覧・グラフで共有する
+- `components/FilterChipList.tsx` : 二次フィルタのチップ列（形式・人物項目）。クラス定数は曲一覧の年・形式タグでも使う
 - `components/PageBreadcrumb.tsx` : パンくず。曲一覧・作品一覧・グラフ・曲詳細で共有する
 - `components/ContentFigure.tsx` : 本文用の画像。`figure` と `border-stone-300` の細い線。About の Markdown 画像から使う
 - `components/page.tsx` : ページ幅（`PageMain`）、見出し（`PageHeading` など）、リード、リンク色、読み込み／エラー（`PageStatus`）。一覧・詳細・About・グラフで共有する
 - `lib/categories.ts` : カテゴリの path と表示名（先頭 All）
 - `app/releases/layout.tsx` : 作品一覧。中身は `SiteFrame`
 - `app/releases/page.tsx` : 作品一覧。`?category=` と `?format=`（Album / Single / EP。省略時は Album）で絞る。中身は `@/features/releases` の `Releases`
-- `features/releases/` : 作品一覧 feature。形式はグラフの人物と同じくリンク切替（`scroll={false}`）。アルバム内はカタログ区分で「アルバム（スタジオ／編集盤／ライブ）」に分け、各区分は発売日順。作品名横の番号はカタログ末尾（`BE-S-12` → 12）。発売日・レーベルの文言は曲詳細と同じ。見た目は曲一覧寄り（小さい字・作品間の線）
+- `features/releases/` : 作品一覧 feature。形式は曲一覧の年・形式と同じチップ切替（`FilterChipList`、`scroll={false}`）。アルバム内はカタログ区分で「アルバム（スタジオ／編集盤／ライブ）」に分け、各区分は発売日順。作品名横の番号はカタログ末尾（`BE-S-12` → 12）。発売日・レーベルの文言は曲詳細と同じ。見た目は曲一覧寄り（小さい字・作品間の線）
 - `app/about/layout.tsx` : About。中身は `SiteFrame`
 - `app/about/page.tsx` : 固定ページ。`content/about.md` を読み、API は呼ばない。title と description は metadata に書く
 - `content/about.md` : About の文章
@@ -64,7 +66,7 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 - `app/charts/page.tsx` : グラフ。`?category=` と人物の `?role=` で絞る。中身は `@/features/charts` の `Charts`
 - `features/charts/index.ts` : グラフ feature の公開口。`"use client"` の境界にする
 - `features/charts/components/Charts.tsx` : 集計の取得を持つラッパー
-- `features/charts/components/ChartsView.tsx` : Recharts の棒グラフ。All のときカテゴリ → 年と形式 → カバー率 → 人物。カテゴリ図は All のときだけ。人物はリンク切替（`scroll={false}`）・上位以外はその他。カバー率は自作／カバーの割合
+- `features/charts/components/ChartsView.tsx` : Recharts の棒グラフ。All のときカテゴリ → 年と形式 → カバー率 → 人物。カテゴリ図は All のときだけ。人物の項目は曲一覧と同じチップ切替（`FilterChipList`、`scroll={false}`）・上位以外はその他。カバー率は自作／カバーの割合
 - `features/charts/hooks/useTrackStats.ts` : 集計の取得
 - `features/charts/api/charts-api.ts` : `GET /tracks/stats`（`years`、`categories`、`covers`、`peopleByRole`）
 - `app/track/layout.tsx` : 曲ページ。中身は `SiteFrame`

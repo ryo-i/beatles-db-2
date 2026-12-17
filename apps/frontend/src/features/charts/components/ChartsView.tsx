@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import {
   Bar,
   BarChart,
@@ -14,6 +13,7 @@ import {
   YAxis,
 } from "recharts";
 import { CategoryNav } from "@/components/CategoryNav";
+import { FilterChipList } from "@/components/FilterChipList";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import {
   PageHeading,
@@ -21,7 +21,6 @@ import {
   PageMain,
   PageSubheading,
   PageTertiaryHeading,
-  pageLinkClass,
 } from "@/components/page";
 import { categories } from "@/lib/categories";
 import {
@@ -227,9 +226,9 @@ export const ChartsView = ({ stats, filters }: ChartsViewProps) => {
         <PageLead className="mb-3 mt-0">
           項目のリンクでグラフを切り替えられます。
         </PageLead>
-        <nav aria-label="人物の項目" className="mb-6 text-sm">
-          <RoleLinkList
-            links={peopleRoles.map((item) => ({
+        <nav aria-label="人物の項目" className="mb-6">
+          <FilterChipList
+            items={peopleRoles.map((item) => ({
               href: chartsHref({
                 category: filters.category,
                 role: item.value,
@@ -244,41 +243,6 @@ export const ChartsView = ({ stats, filters }: ChartsViewProps) => {
     </PageMain>
   );
 };
-
-function RoleLinkList({
-  links,
-}: {
-  links: Array<{ href: string; label: string; current?: boolean }>;
-}) {
-  return (
-    <ul className="flex flex-wrap items-center gap-x-2 gap-y-1">
-      {links.map((link, index) => (
-        <li
-          key={`${link.href}-${link.label}`}
-          className="flex items-center gap-x-2"
-        >
-          {index > 0 ? (
-            <span aria-hidden="true" className="text-stone-400">
-              /
-            </span>
-          ) : null}
-          <Link
-            href={link.href}
-            scroll={false}
-            className={
-              link.current
-                ? "font-bold text-[#A63744] no-underline"
-                : pageLinkClass
-            }
-            aria-current={link.current ? "page" : undefined}
-          >
-            {link.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 function PeopleChart({
   title,
