@@ -73,10 +73,13 @@ export class TracksController {
   @ApiOperation({ summary: '曲一覧の表示に使う収録作品名と形式を取得する' })
   @ApiQuery({ name: 'catalogCode', type: String, example: 'BE-A-01' })
   @ApiOkResponse({ type: TrackReleaseSummaryDto })
-  @ApiBadRequestResponse({ description: 'カタログ番号がない、または文字列でない' })
+  @ApiBadRequestResponse({
+    description: 'カタログ番号がない、または文字列でない',
+  })
   @ApiNotFoundResponse({ description: '収録作品が見つからない' })
   async getRelease(@Query('catalogCode') value: unknown) {
-    const catalogCode = typeof value === 'string' ? blankToUndefined(value) : undefined;
+    const catalogCode =
+      typeof value === 'string' ? blankToUndefined(value) : undefined;
     if (!catalogCode) {
       throw new BadRequestException('catalogCode is required');
     }

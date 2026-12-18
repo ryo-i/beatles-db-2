@@ -84,10 +84,9 @@ describe("ReleasesView", () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Love Me Do/ })).toBeNull();
 
-    const formatNav = screen.getByRole("navigation", { name: "形式" });
-    expect(formatNav.querySelector('a[aria-current="page"]')).toHaveTextContent(
-      "アルバム",
-    );
+    expect(
+      screen.getByRole("link", { name: "アルバム", current: "page" }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "シングル" })).toHaveAttribute(
       "href",
       "/releases?format=Single",

@@ -303,7 +303,9 @@ const listSelect = {
 
 function listOrderBy(
   sort: TrackListQuery['sort'],
-): Prisma.TrackOrderByWithRelationInput | Prisma.TrackOrderByWithRelationInput[] {
+):
+  | Prisma.TrackOrderByWithRelationInput
+  | Prisma.TrackOrderByWithRelationInput[] {
   if (sort === 'newest') {
     return [
       { release: { releaseDate: 'desc' } },

@@ -88,6 +88,8 @@ erDiagram
 
 `billing` は `primary` と `secondary` です。`profile` は元データに列がないので空で始めます。
 
+図は `apps/backend/prisma/schema.prisma` のテーブル、列、関係に合わせます。スキーマを変えたら、同じ変更でこの図を直します。自動生成は今は入れません。候補は [ideas.md](ideas.md) の「ER図の自動生成」にあります。
+
 ---
 
 ## テーブル

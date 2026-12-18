@@ -355,25 +355,31 @@ describe('TracksRepository', () => {
       page: 1,
     });
 
-    expect(count).toHaveBeenCalledWith({
-      where: {
-        OR: [
-          {
-            credits: {
-              some: {
-                person: { name: 'John Lennon' },
-                role: {
-                  name: {
-                    equals: 'harmonica',
-                    notIn: expect.arrayContaining(['vocal', 'songwriter']),
-                  },
-                },
-              },
-            },
-          },
-        ],
-      },
-    });
+    const countCalls = count.mock.calls as Array<
+      [
+        {
+          where: {
+            OR: Array<{
+              credits: {
+                some: {
+                  person: { name: string };
+                  role: { name: { equals: string; notIn: string[] } };
+                };
+              };
+            }>;
+          };
+        },
+      ]
+    >;
+    const countArg = countCalls[0]?.[0];
+    expect(countArg).toBeDefined();
+    expect(countArg?.where.OR[0]?.credits.some.person.name).toBe('John Lennon');
+    expect(countArg?.where.OR[0]?.credits.some.role.name.equals).toBe(
+      'harmonica',
+    );
+    expect(countArg?.where.OR[0]?.credits.some.role.name.notIn).toEqual(
+      expect.arrayContaining(['vocal', 'songwriter']),
+    );
   });
 
   it('loads one track with credits and artwork in seed order', async () => {
@@ -441,14 +447,16 @@ describe('TracksRepository', () => {
     releasePersonGroupBy.mockResolvedValue([
       { personId: 99, _count: { _all: 5 } },
     ]);
-    personFindMany.mockImplementation(async ({ where }) => {
-      const ids = where.id.in as number[];
-      return ids.map((id: number) =>
-        id === 99
-          ? { id, name: 'Robert Freeman' }
-          : { id, name: `Person ${id}` },
-      );
-    });
+    personFindMany.mockImplementation(
+      ({ where }: { where: { id: { in: number[] } } }) => {
+        const ids = where.id.in;
+        return ids.map((id) =>
+          id === 99
+            ? { id, name: 'Robert Freeman' }
+            : { id, name: `Person ${id}` },
+        );
+      },
+    );
 
     const stats = await repository.findStats({});
     expect(stats.years).toEqual([

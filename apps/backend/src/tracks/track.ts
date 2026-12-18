@@ -148,7 +148,10 @@ export type TrackList = {
   tracks: TrackListItem[];
 };
 
-export type TrackReleaseSummary = Pick<TrackListItem['release'], 'title' | 'format'>;
+export type TrackReleaseSummary = Pick<
+  TrackListItem['release'],
+  'title' | 'format'
+>;
 
 export type ReleaseListQuery = {
   category?: string;

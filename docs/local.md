@@ -19,6 +19,7 @@ DB の公開ポートは `55432` です。このマシンに入っている Post
 | 曲一覧 API | http://localhost:3001/tracks |
 | 曲数 API | http://localhost:3001/tracks/count |
 | 収録作品 API | http://localhost:3001/tracks/release?catalogCode=BE-S-01 |
+| 作品一覧 API | http://localhost:3001/tracks/releases |
 | 集計 API | http://localhost:3001/tracks/stats |
 | 曲詳細 API | http://localhost:3001/tracks/1 |
 | 曲一覧の画面 | http://localhost:3000/ |
@@ -89,4 +90,5 @@ npm run storybook
 
 - URL: `http://localhost:6006`
 - 実行場所はリポジトリのルートです
-- 登録している Story は `AboutArticle`、`TrackView`、`TrackStatus`、`TrackListView` です
+- 登録している Story は `AboutArticle`、`TrackView`、`TrackStatus`、`TrackListView`、`ReleasesView`、`ChartsView`、`FilterChipList`、`CategoryNav`、`PageBreadcrumb`、`PageStatus` です
+- Storybook は Vite なので、`@/` と `next/link` / `next/navigation` は `.storybook/main.ts` で解決する

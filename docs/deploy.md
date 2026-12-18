@@ -19,7 +19,7 @@ Neon 用の設定ファイルはありません。Vercel の Marketplace から 
 
 ## CI とデプロイ
 
-`.github/workflows/ci.yml` はテストだけを実行します。対象は `main` へのプッシュとプルリクエストです。依存関係のインストール、OpenAPI の差分確認、バックエンドとフロントの単体テストと e2e までで、デプロイのステップはありません。
+`.github/workflows/ci.yml` は lint、ビルド、テストを実行します。対象は `main` へのプッシュとプルリクエストです。依存関係のインストール、OpenAPI の差分確認、バックエンドとフロントの lint、Nest と Next と Storybook のビルド、バックエンドとフロントの単体テストと e2e までで、デプロイのステップはありません。最初の CI はスターターと同じくテストと OpenAPI 差分だけで、lint とビルドは Vercel 側に任せていました。未使用 import のようにテストは通っても本番ビルドが落ちる変更があるので、同じ検査を CI にも置きます。
 
 Vercel への公開は、GitHub 連携が同じプッシュを別に受け取って行います。Neon の migration と、Preview 用のデータベースブランチも、その Vercel のビルドの中で動きます。同じプッシュで両方が動き、片方の失敗はもう片方を止めません。
 
@@ -101,7 +101,7 @@ AWS の新規アカウントは、最大 $200 のクレジットを 6 か月か�
 
 ## 今の最小構成で足りること
 
-今の画面は、`Person` の一覧取得と登録だけです。この範囲は、Vercel にフロントとバックを置き、Neon に PostgreSQL を置くだけで成立します。ログイン、ファイル、定期実行はまだありません。
+今の画面は、曲一覧、曲詳細、作品一覧、グラフ、About です。この範囲は、Vercel にフロントとバックを置き、Neon に PostgreSQL を置くだけで成立します。ログイン、ファイル、定期実行はまだありません。
 
 次を足すときは、Vercel と Neon のままにするか、その機能だけ別のサービスにするかをその時点で決めます。
 
@@ -120,7 +120,7 @@ AWS の新規アカウントは、最大 $200 のクレジットを 6 か月か�
 
 ローカルの `.env` と `apps/backend/.env` は Git の対象外です。コミットしてよいのは `.env.example` の見本で、中身はローカル Docker の `postgres://user:password@...` です。Neon の接続文字列は、ドキュメントにもコミットにも書きません。Vercel では Sensitive にし、Production と Preview で値を分けます。変えたあとは再デプロイしないと、動いているデプロイには入りません。
 
-今の公開 URL からは、認証のない `GET /tracks`、`GET /tracks/count`、`GET /tracks/:id`、Swagger の `/api` を呼べます。ログインを足すまでは、この範囲を知っている人が曲の取得をできます。
+今の公開 URL からは、認証のない `GET /tracks`、`GET /tracks/count`、`GET /tracks/release`、`GET /tracks/releases`、`GET /tracks/stats`、`GET /tracks/:id`、Swagger の `/api` と `/api-json` を呼べます。ログインを足すまでは、この範囲を知っている人が曲の取得をできます。
 
 認証を足すときは、次を一緒に置きます。
 

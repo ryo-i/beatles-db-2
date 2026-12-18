@@ -4,6 +4,10 @@ test("About を表示できる", async ({ page }) => {
   await page.goto("/about");
 
   await expect(page).toHaveTitle("このアプリについて | ビートルズDB");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+    "content",
+    "このアプリについて | ビートルズDB",
+  );
   await expect(
     page.getByRole("heading", { name: "このアプリについて" }),
   ).toBeVisible();

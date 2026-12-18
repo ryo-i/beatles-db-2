@@ -9,8 +9,12 @@ alwaysApply: true
 
 - バックエンドは `tracks/` と同じく、Controller、Service、Repository の順にする。Prisma は Repository だけが使う。
 - フロントは `features/tracks/` と同じ Bulletproof の feature にする。ページは App Router、見た目は Tailwind CSS。
+- フロントの API 型は `features/*/types/` で `openapi.d.ts` から再エクスポートする。同じフィールドを手で書かない。
 - 複数ページで同じ枠・見出し・リンク色・本文画像を使うときは、Tailwind を直書きせず `components/page.tsx` や `ContentFigure` を使う。タグが決まるものはコンポーネント、リンク色などタグを呼び出し側が選ぶものは class 文字列。詳細は `docs/architecture.md` の「共通 UI」。
 - seed の読み取りは `src` に置かず、`apps/backend/prisma/` に置く。起動中の API は import しない。
 - title と description はページの metadata に置く。`og:title` と `og:description` も同じ文にする。条件が URL にある一覧はパスとクエリから作り、ページ番号と件数は入れない。URL に名前が無い1件は API から取る。曲一覧は、絞り込みが無いときサイト名だけにする。カテゴリと検索条件が両方あるときは、カテゴリ名を先にし、条件は括弧に入れる。
 - 曲詳細の JSON は `docs/track-detail.md` に合わせる。
+- 画面や API を足すか、URL・公開範囲を変えたら、同じ変更で `docs/architecture.md` のパス、`docs/local.md` の URL 表、`docs/deploy.md` の公開 API 一覧を直す。スターター由来の題名や Person の説明を残さない。
+- `apps/backend/prisma/schema.prisma` のテーブル、列、関係を変えたら、同じ変更で `docs/schema.md` の ER 図を直す。図は手で書く。
 - `docs/` に新しい Markdown を足したら、`README.md` のドキュメント一覧に1行足す。文書の中身を直しただけでは、README は変えない。
+- CI は lint、backend / frontend / Storybook のビルド、OpenAPI 差分、単体、E2E を見る。検査を外すときは `docs/deploy.md` の「CI とデプロイ」も同じ変更で直す。

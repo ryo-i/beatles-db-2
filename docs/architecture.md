@@ -24,7 +24,7 @@ TracksController → TracksService → TracksRepository → Prisma
 
 Next.js の App Router はルーティングと metadata（OGP）に使います。曲一覧、曲詳細、作品一覧、グラフの中身は、ブラウザから API を呼びます。About は `content/about.md` を表示し、API は呼びません。
 
-画面の機能は `features/tracks/`、`features/about/`、`features/charts/`、`features/releases/` にまとめます。feature をまたぐ UI は `components` に置き、そこから feature を import しません。`features` 同士は import しません。カテゴリ定数は `lib/categories.ts` に置き、曲一覧・作品一覧・グラフから使います。ページは各 feature の `index` だけを使います。サーバーで metadata を取るときだけ、`"use client"` の外にある API を直接 import します。
+画面の機能は `features/tracks/`、`features/about/`、`features/charts/`、`features/releases/` にまとめます。feature をまたぐ UI は `components` に置き、そこから feature を import しません。`features` 同士は import しません。カテゴリ定数は `lib/categories.ts` に置き、曲一覧・作品一覧・グラフから使います。ページは各 feature の `index` と、URL のクエリを読む href を使います。サーバーで metadata を取るときだけ、`"use client"` の外にある API を直接 import します。
 
 ### 共通 UI（`components/`）
 
@@ -50,15 +50,15 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 - `app/page.tsx` : 全体の曲一覧 `/`。`SiteFrame` の中で、年、format、カタログ番号、アーティスト、オリジナル、フリーワード、人物と役割、並び（`sort=newest` / `sort=title`）、ページを URL のクエリにして、ブラウザから `GET /tracks` を呼ぶ。`?category=` は `/category/:path` へ移す
 - `app/category/[category]/page.tsx` : カテゴリの曲一覧 `/category/:path`。絞り込みのクエリは `/` と同じ。カテゴリはパスなので、API へは `category` として付ける
 - `components/SiteFrame.tsx` : 曲一覧、曲詳細、作品一覧、About、グラフで使うヘッダー、検索、フッター。ナビは Songs / Releases / Charts / About
-- `components/CategoryNav.tsx` : カテゴリタブ。曲一覧・作品一覧・グラフで共有する
-- `components/FilterChipList.tsx` : 二次フィルタのチップ列（形式・人物項目）。クラス定数は曲一覧の年・形式タグでも使う
-- `components/PageBreadcrumb.tsx` : パンくず。曲一覧・作品一覧・グラフ・曲詳細で共有する
+- `components/CategoryNav.tsx` : カテゴリタブ。曲一覧・作品一覧・グラフで共有する。Storybook でも使う
+- `components/FilterChipList.tsx` : 二次フィルタのチップ列（形式・人物項目）。クラス定数は曲一覧の年・形式タグでも使う。Storybook でも使う
+- `components/PageBreadcrumb.tsx` : パンくず。曲一覧・作品一覧・グラフ・曲詳細で共有する。Storybook でも使う
 - `components/ContentFigure.tsx` : 本文用の画像。`figure` と `border-stone-300` の細い線。About の Markdown 画像から使う
-- `components/page.tsx` : ページ幅（`PageMain`）、見出し（`PageHeading` など）、リード、リンク色、読み込み／エラー（`PageStatus`）。一覧・詳細・About・グラフで共有する
+- `components/page.tsx` : ページ幅（`PageMain`）、見出し（`PageHeading` など）、リード、リンク色、読み込み／エラー（`PageStatus`）。一覧・詳細・About・グラフで共有する。`PageStatus` は Storybook でも使う
 - `lib/categories.ts` : カテゴリの path と表示名（先頭 All）
 - `app/releases/layout.tsx` : 作品一覧。中身は `SiteFrame`
 - `app/releases/page.tsx` : 作品一覧。`?category=` と `?format=`（Album / Single / EP。省略時は Album）で絞る。中身は `@/features/releases` の `Releases`
-- `features/releases/` : 作品一覧 feature。形式は曲一覧の年・形式と同じチップ切替（`FilterChipList`、`scroll={false}`）。アルバム内はカタログ区分で「アルバム（スタジオ／編集盤／ライブ）」に分け、各区分は発売日順。作品名横の番号はカタログ末尾（`BE-S-12` → 12）。発売日・レーベルの文言は曲詳細と同じ。見た目は曲一覧寄り（小さい字・作品間の線）
+- `features/releases/` : 作品一覧 feature。形式は曲一覧の年・形式と同じチップ切替（`FilterChipList`、`scroll={false}`）。アルバム内はカタログ区分で「アルバム（スタジオ／編集盤／ライブ）」に分け、各区分は発売日順。作品名横の番号はカタログ末尾（`BE-S-12` → 12）。発売日・レーベルの文言は曲詳細と同じ。見た目は曲一覧寄り（小さい字・作品間の線）。表示は `ReleasesView` で、Storybook でも使う
 - `app/about/layout.tsx` : About。中身は `SiteFrame`
 - `app/about/page.tsx` : 固定ページ。`content/about.md` を読み、API は呼ばない。title と description は metadata に書く
 - `content/about.md` : About の文章
@@ -68,9 +68,11 @@ Page → Feature（Component / Hook / API） → 共通 axios クライアント
 - `app/charts/page.tsx` : グラフ。`?category=` と人物の `?role=` で絞る。中身は `@/features/charts` の `Charts`
 - `features/charts/index.ts` : グラフ feature の公開口。`"use client"` の境界にする
 - `features/charts/components/Charts.tsx` : 集計の取得を持つラッパー
-- `features/charts/components/ChartsView.tsx` : Recharts の棒グラフ。All のときカテゴリ → 年と形式 → カバー率 → 人物。カテゴリ図は All のときだけ。人物の項目は曲一覧と同じチップ切替（`FilterChipList`、`scroll={false}`）・上位以外はその他。カバー率は自作／カバーの割合
+- `features/charts/components/ChartsView.tsx` : Recharts の棒グラフ。All のときカテゴリ → 年と形式 → カバー率 → 人物。カテゴリ図は All のときだけ。人物の項目は曲一覧と同じチップ切替（`FilterChipList`、`scroll={false}`）・上位以外はその他。カバー率は自作／カバーの割合。Storybook でも使う
 - `features/charts/hooks/useTrackStats.ts` : 集計の取得
 - `features/charts/api/charts-api.ts` : `GET /tracks/stats`（`years`、`categories`、`covers`、`peopleByRole`）
+- `features/charts/types/stats.ts` : 生成型から `TrackStats` を再エクスポート
+- `features/releases/types/release.ts` : 生成型から `ReleaseList` と `ReleaseListItem` を再エクスポート
 - `app/track/layout.tsx` : 曲ページ。中身は `SiteFrame`
 - `app/track/[id]/page.tsx` : 曲詳細。`generateMetadata` が `GET /tracks/:id` から title と description を取る。中身は `@/features/tracks` の `Track`
 - `features/tracks/index.ts` : 曲 feature の公開口。`"use client"` の境界にする
@@ -95,11 +97,13 @@ backend DTO / Swagger
   → axios
 ```
 
-フロントの API 型は OpenAPI から生成します。backend の API を変えたら `npm run generate:api` で更新します。バックエンドのドメイン型は `tracks/track.ts` に置きます。
+フロントの API 型は OpenAPI から生成します。feature の `types/` はその生成型を再エクスポートし、同じフィールドを手では書きません。backend の API を変えたら `npm run generate:api` で更新します。バックエンドのドメイン型は `tracks/track.ts` に置きます。
 
 Swagger は `@nestjs/swagger` でコードから生成します。一覧のクエリは `TrackListQueryDto` を使い、`ValidationPipe` が不要な項目の除去と型変換をします。
 
 ## データベース
+
+テーブルの形は [schema.md](schema.md) の ER 図に書きます。`schema.prisma` のテーブル、列、関係を変えたら、同じ変更でその図を直します。図は手で書きます。
 
 backend コンテナは、プロセスの起動前に `prisma migrate deploy` を実行します。フォルダが複数あってもコマンドは1回で、未適用分を時系列どおりまとめて適用します。適用済みは再実行しません。新しい migration を作るときは `prisma migrate dev` を使います。
 

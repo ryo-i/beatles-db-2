@@ -1,4 +1,11 @@
 import { test, expect } from "@playwright/test";
+import {
+  beatlesLoveMeDoList,
+  emptyAlbumList,
+  emptyTrackList,
+  loveMeDoRelease,
+  pleasePleaseMeAlbum,
+} from "./api-mocks";
 
 test("カテゴリ一覧から作品を絞り込み、検索窓からは横断検索できる", async ({
   page,
@@ -6,39 +13,14 @@ test("カテゴリ一覧から作品を絞り込み、検索窓からは横断�
   await page.route(
     (url) => url.pathname === "/tracks/release",
     async (route) => {
-      await route.fulfill({
-        json: { title: "Love Me Do", format: "Single" },
-      });
+      await route.fulfill({ json: loveMeDoRelease });
     },
   );
   await page.route("**/tracks?**", async (route) => {
     await route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({
-        total: 1,
-        page: 1,
-        pageSize: 50,
-        years: [1962],
-        formats: ["Single"],
-        tracks: [
-          {
-            id: 3,
-            title: "Love Me Do",
-            artist: "The Beatles",
-            number: 1,
-            release: {
-              title: "Love Me Do",
-              format: "Single",
-              year: 1962,
-              catalogCode: "BE-S-01",
-              icon: "BE",
-              path: "beatles",
-              category: "Beatles",
-            },
-          },
-        ],
-      }),
+      body: JSON.stringify(beatlesLoveMeDoList),
     });
   });
 
@@ -90,14 +72,7 @@ test("カテゴリのクエリはパスへ移る", async ({ page }) => {
     await route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({
-        total: 0,
-        page: 1,
-        pageSize: 50,
-        years: [],
-        formats: [],
-        tracks: [],
-      }),
+      body: JSON.stringify(emptyTrackList),
     });
   });
 
@@ -119,23 +94,14 @@ test("知らないカタログ番号は見つからない。ある作品を厳�
   await page.route(
     (url) => url.pathname === "/tracks/release",
     async (route) => {
-      await route.fulfill({
-        json: { title: "Please Please Me", format: "Album" },
-      });
+      await route.fulfill({ json: pleasePleaseMeAlbum });
     },
   );
   await page.route("**/tracks?**", async (route) => {
     await route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({
-        total: 0,
-        page: 1,
-        pageSize: 50,
-        years: [1963],
-        formats: ["Album"],
-        tracks: [],
-      }),
+      body: JSON.stringify(emptyAlbumList),
     });
   });
 

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { releaseList } from "./api-mocks";
 
 test("作品一覧を表示できる", async ({ page }) => {
   await page.route(
@@ -7,34 +8,7 @@ test("作品一覧を表示できる", async ({ page }) => {
       await route.fulfill({
         status: 200,
         contentType: "application/json",
-        body: JSON.stringify({
-          releases: [
-            {
-              catalogCode: "BE-A-01",
-              title: "Please Please Me",
-              format: "Album",
-              releaseDate: "1963-03-22",
-              year: 1963,
-              label: "Parlophone",
-              country: "UK",
-              category: "Beatles",
-              path: "beatles",
-              icon: "BE",
-            },
-            {
-              catalogCode: "BE-S-01",
-              title: "Love Me Do",
-              format: "Single",
-              releaseDate: "1962-10-05",
-              year: 1962,
-              label: "Parlophone",
-              country: "UK",
-              category: "Beatles",
-              path: "beatles",
-              icon: "BE",
-            },
-          ],
-        }),
+        body: JSON.stringify(releaseList),
       });
     },
   );
@@ -42,8 +16,18 @@ test("作品一覧を表示できる", async ({ page }) => {
   await page.goto("/releases");
 
   await expect(page).toHaveTitle("作品一覧 | ビートルズDB");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+    "content",
+    "作品一覧 | ビートルズDB",
+  );
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    "ビートルズ関連のアルバム・シングル・EPを発売日順に一覧します。",
+  );
   await expect(page.getByRole("heading", { name: "作品一覧" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "アルバム" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "アルバム（スタジオ）" }),
+  ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /Please Please Me/ }),
   ).toBeVisible();

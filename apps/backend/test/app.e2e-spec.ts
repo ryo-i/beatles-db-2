@@ -4,72 +4,124 @@ import * as request from 'supertest';
 import { AppModule } from './../src/app.module';
 import { PrismaService } from './../src/prisma/prisma.service';
 
+type FindManyArgs = {
+  where?: {
+    path?: string;
+    id?: number | { in: number[] };
+    role?: { name?: string };
+  };
+  select?: {
+    catalogCode?: boolean;
+    id?: boolean;
+    originals?: boolean;
+    release?: { select?: { releaseDate?: boolean } };
+  };
+};
+
+type FindUniqueArgs = {
+  where: { catalogCode?: string; id?: number };
+};
+
 describe('API (e2e)', () => {
   let app: INestApplication;
   let count: jest.Mock;
+  let releaseFindMany: jest.Mock;
+  let trackFindMany: jest.Mock;
 
   beforeEach(async () => {
     count = jest.fn().mockResolvedValue(1);
+    releaseFindMany = jest.fn().mockImplementation((args: FindManyArgs) => {
+      const rows = releaseRows().filter((row) =>
+        args.where?.path ? row.path === args.where.path : true,
+      );
+      if (args.select?.catalogCode) {
+        return rows;
+      }
+      return rows.map((row) => ({
+        format: row.format,
+        releaseDate: row.releaseDate,
+        path: row.path,
+        category: row.category,
+      }));
+    });
     const prismaServiceMock = {
       release: {
-        findUnique: jest.fn().mockImplementation(({ where }) => {
-          if (where.catalogCode === 'BE-A-01') {
-            return { title: 'Please Please Me', format: 'Album' };
-          }
-          if (where.catalogCode === 'BE-S-02') {
-            return { title: 'Please Please Me', format: 'Single' };
-          }
-          return null;
-        }),
-        findMany: jest.fn().mockResolvedValue([
-          {
-            catalogCode: 'BE-A-01',
-            title: 'Please Please Me',
-            format: 'Album',
-            releaseDate: new Date('1963-03-22T00:00:00.000Z'),
-            country: 'UK',
-            category: 'Beatles',
-            path: 'beatles',
-            icon: 'BE',
-            label: { name: 'Parlophone' },
-          },
-          {
-            catalogCode: 'BE-S-01',
-            title: 'Love Me Do',
-            format: 'Single',
-            releaseDate: new Date('1962-10-05T00:00:00.000Z'),
-            country: 'UK',
-            category: 'Beatles',
-            path: 'beatles',
-            icon: 'BE',
-            label: { name: 'Parlophone' },
-          },
-        ]),
+        findUnique: jest
+          .fn()
+          .mockImplementation(({ where }: FindUniqueArgs) => {
+            if (where.catalogCode === 'BE-A-01') {
+              return { title: 'Please Please Me', format: 'Album' };
+            }
+            if (where.catalogCode === 'BE-S-02') {
+              return { title: 'Please Please Me', format: 'Single' };
+            }
+            return null;
+          }),
+        findMany: releaseFindMany,
       },
       track: {
-        findUnique: jest.fn().mockImplementation(({ where }) => {
-          if (where.id !== 10) {
-            return null;
-          }
-          return trackRow();
-        }),
+        findUnique: jest
+          .fn()
+          .mockImplementation(({ where }: FindUniqueArgs) => {
+            if (where.id !== 10) {
+              return null;
+            }
+            return trackRow();
+          }),
         count,
-        findMany: jest.fn().mockImplementation((args) => {
-          if (args.select?.id) {
-            return [listRow()];
-          }
-          if (args.select?.release?.select?.releaseDate) {
-            return [
-              {
-                release: {
-                  format: 'Single',
-                  releaseDate: new Date('1962-10-05T00:00:00.000Z'),
+        findMany: (trackFindMany = jest
+          .fn()
+          .mockImplementation((args: FindManyArgs) => {
+            if (args.select?.id) {
+              return [listRow()];
+            }
+            if (args.select?.originals) {
+              return [
+                { originals: [{ name: 'The Beatles' }] },
+                { originals: [{ name: 'Carl Perkins' }] },
+              ];
+            }
+            if (args.select?.release?.select?.releaseDate) {
+              return [
+                {
+                  release: {
+                    format: 'Single',
+                    releaseDate: new Date('1962-10-05T00:00:00.000Z'),
+                  },
                 },
-              },
-            ];
+              ];
+            }
+            return [listRow()];
+          })),
+      },
+      trackPerson: {
+        groupBy: jest.fn().mockImplementation(({ where }: FindManyArgs) => {
+          if (where?.role?.name === 'songwriter') {
+            return [{ personId: 3, _count: { _all: 2 } }];
           }
-          return [listRow()];
+          return [];
         }),
+      },
+      releasePerson: {
+        groupBy: jest
+          .fn()
+          .mockResolvedValue([{ personId: 5, _count: { _all: 1 } }]),
+      },
+      person: {
+        findMany: jest
+          .fn()
+          .mockImplementation(
+            ({ where }: { where: { id: { in: number[] } } }) => {
+              const names: Record<number, string> = {
+                3: 'John Lennon',
+                5: 'Robert Freeman',
+              };
+              return where.id.in.map((id) => ({
+                id,
+                name: names[id] ?? String(id),
+              }));
+            },
+          ),
       },
       $connect: jest.fn(),
       $disconnect: jest.fn(),
@@ -186,6 +238,40 @@ describe('API (e2e)', () => {
       .expect(400);
   });
 
+  it('/tracks (GET) returns 400 when sort is unknown', () => {
+    return request(app.getHttpServer())
+      .get('/tracks')
+      .query({ sort: 'catalog' })
+      .expect(400);
+  });
+
+  it('/tracks (GET) returns 400 when page is less than 1', () => {
+    return request(app.getHttpServer())
+      .get('/tracks')
+      .query({ page: 0 })
+      .expect(400);
+  });
+
+  it('/tracks (GET) returns 400 when year is not an integer', () => {
+    return request(app.getHttpServer())
+      .get('/tracks')
+      .query({ year: 'sixty-two' })
+      .expect(400);
+  });
+
+  it('/tracks (GET) accepts sort=title', async () => {
+    await request(app.getHttpServer())
+      .get('/tracks')
+      .query({ sort: 'title' })
+      .expect(200);
+
+    expect(trackFindMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        orderBy: [{ title: 'asc' }, { id: 'asc' }],
+      }),
+    );
+  });
+
   it('/tracks/count (GET)', () => {
     return request(app.getHttpServer())
       .get('/tracks/count')
@@ -196,13 +282,16 @@ describe('API (e2e)', () => {
   it.each([
     ['BE-A-01', 'Album'],
     ['BE-S-02', 'Single'],
-  ])('/tracks/release (GET) distinguishes %s from a same-named release', (catalogCode, format) => {
-    return request(app.getHttpServer())
-      .get('/tracks/release')
-      .query({ catalogCode })
-      .expect(200)
-      .expect({ title: 'Please Please Me', format });
-  });
+  ])(
+    '/tracks/release (GET) distinguishes %s from a same-named release',
+    (catalogCode, format) => {
+      return request(app.getHttpServer())
+        .get('/tracks/release')
+        .query({ catalogCode })
+        .expect(200)
+        .expect({ title: 'Please Please Me', format });
+    },
+  );
 
   it('/tracks/release (GET) returns 404 for an unknown release', () => {
     return request(app.getHttpServer())
@@ -247,6 +336,49 @@ describe('API (e2e)', () => {
           },
         ],
       });
+  });
+
+  it('/tracks/stats (GET)', () => {
+    return request(app.getHttpServer())
+      .get('/tracks/stats')
+      .expect(200)
+      .expect({
+        years: [
+          { year: 1962, Album: 0, Single: 1, EP: 0 },
+          { year: 1963, Album: 1, Single: 0, EP: 0 },
+        ],
+        categories: [{ path: 'beatles', category: 'Beatles', count: 2 }],
+        covers: { self: 1, cover: 1 },
+        peopleByRole: [
+          {
+            role: 'songwriter',
+            people: [{ name: 'John Lennon', count: 2 }],
+          },
+          { role: 'vocal', people: [] },
+          { role: 'performance', people: [] },
+          { role: 'producer', people: [] },
+          { role: 'engineer', people: [] },
+          {
+            role: 'artwork',
+            people: [{ name: 'Robert Freeman', count: 1 }],
+          },
+          { role: 'film director', people: [] },
+          { role: 'mv director', people: [] },
+        ],
+      });
+  });
+
+  it('/tracks/stats (GET) filters by category', async () => {
+    await request(app.getHttpServer())
+      .get('/tracks/stats')
+      .query({ category: 'beatles' })
+      .expect(200);
+
+    expect(releaseFindMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { path: 'beatles' },
+      }),
+    );
   });
 
   it('/tracks/:id (GET)', () => {
@@ -315,6 +447,33 @@ describe('API (e2e)', () => {
     return request(app.getHttpServer()).get('/tracks/abc').expect(400);
   });
 });
+
+function releaseRows() {
+  return [
+    {
+      catalogCode: 'BE-A-01',
+      title: 'Please Please Me',
+      format: 'Album' as const,
+      releaseDate: new Date('1963-03-22T00:00:00.000Z'),
+      country: 'UK',
+      category: 'Beatles',
+      path: 'beatles',
+      icon: 'BE',
+      label: { name: 'Parlophone' },
+    },
+    {
+      catalogCode: 'BE-S-01',
+      title: 'Love Me Do',
+      format: 'Single' as const,
+      releaseDate: new Date('1962-10-05T00:00:00.000Z'),
+      country: 'UK',
+      category: 'Beatles',
+      path: 'beatles',
+      icon: 'BE',
+      label: { name: 'Parlophone' },
+    },
+  ];
+}
 
 function listRow() {
   return {

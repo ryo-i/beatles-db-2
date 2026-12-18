@@ -18,7 +18,7 @@
 - DB: PostgreSQL 16、Prisma（本番は Neon）
 - API: OpenAPI からフロントの型を生成する。Swagger は `/api`。作品一覧は `GET /tracks/releases`、グラフ用の集計は `GET /tracks/stats`
 - テスト: フロントは Vitest と Playwright、バックエンドは Jest。足す範囲は [docs/checks.md](docs/checks.md)
-- CI: GitHub Actions（`main` への push と PR で単体・E2E）。内容は [docs/deploy.md](docs/deploy.md#ci-とデプロイ)
+- CI: GitHub Actions（`main` への push と PR で lint、ビルド、単体・E2E）。内容は [docs/deploy.md](docs/deploy.md#ci-とデプロイ)
 - デプロイ: Vercel（フロント＋ API）と Neon。手順は [docs/deploy-vercel.md](docs/deploy-vercel.md)
 - 開発環境: Docker Compose
 

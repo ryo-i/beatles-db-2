@@ -1,0 +1,36 @@
+{
+  "id": 1,
+  "title": "テストの曲",
+  "artist": "The Beatles",
+  "originals": [{ "name": "traditional" }],
+  "songwriters": [],
+  "vocals": [],
+  "performers": [
+    {
+      "person": { "id": 3, "name": "John Lennon" },
+      "roles": ["rhythm guitar"]
+    }
+  ],
+  "producers": [],
+  "engineers": [],
+  "artwork": [],
+  "filmDirectors": [],
+  "mvDirectors": [],
+  "release": {
+    "catalogCode": "TB-S-01",
+    "title": "My Bonnie",
+    "format": "Single",
+    "releaseDate": "1961-10-23",
+    "year": 1961,
+    "label": "Polydor",
+    "country": "GER",
+    "category": "Tony & Beatles",
+    "icon": "T&B",
+    "path": "tony-beatles"
+  },
+  "disc": 1,
+  "side": "A",
+  "number": 1,
+  "remarks": "一行目 / 二行目",
+  "source": null
+}

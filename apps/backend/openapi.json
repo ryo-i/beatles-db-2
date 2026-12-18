@@ -313,8 +313,8 @@
     }
   },
   "info": {
-    "title": "NextNest API",
-    "description": "Next.js + NestJS starter kit API",
+    "title": "ビートルズDB API",
+    "description": "曲一覧、曲詳細、作品一覧、集計を返す API",
     "version": "1.0",
     "contact": {}
   },

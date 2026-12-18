@@ -1,4 +1,5 @@
 const { createServer } = require("node:http");
+const trackDetail = require("./track-detail.json");
 
 const releases = new Map([
   ["BE-S-01", { title: "Love Me Do", format: "Single" }],
@@ -13,6 +14,18 @@ createServer((request, response) => {
   const url = new URL(request.url, `http://${host}`);
   if (url.pathname === "/") {
     response.writeHead(200).end();
+    return;
+  }
+  if (url.pathname === "/tracks/count") {
+    response
+      .writeHead(200, { "Content-Type": "application/json" })
+      .end(JSON.stringify({ total: 1 }));
+    return;
+  }
+  if (url.pathname === "/tracks/1") {
+    response
+      .writeHead(200, { "Content-Type": "application/json" })
+      .end(JSON.stringify(trackDetail));
     return;
   }
   const release =

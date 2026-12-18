@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { emptyTrackList } from "./api-mocks";
 
 test("トップページは曲一覧へ移る", async ({ page }) => {
   await page.route(
@@ -7,14 +8,7 @@ test("トップページは曲一覧へ移る", async ({ page }) => {
       await route.fulfill({
         status: 200,
         contentType: "application/json",
-        body: JSON.stringify({
-          total: 0,
-          page: 1,
-          pageSize: 50,
-          years: [],
-          formats: [],
-          tracks: [],
-        }),
+        body: JSON.stringify(emptyTrackList),
       });
     },
   );

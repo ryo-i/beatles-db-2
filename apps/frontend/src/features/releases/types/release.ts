@@ -1,16 +1,4 @@
-export type ReleaseListItem = {
-  catalogCode: string;
-  title: string;
-  format: "Album" | "Single" | "EP";
-  releaseDate: string;
-  year: number;
-  label: string;
-  country: string;
-  category: string;
-  path: string;
-  icon: string;
-};
+import type { components } from "@/lib/openapi";
 
-export type ReleaseList = {
-  releases: ReleaseListItem[];
-};
+export type ReleaseListItem = components["schemas"]["ReleaseListItem"];
+export type ReleaseList = components["schemas"]["ReleaseList"];

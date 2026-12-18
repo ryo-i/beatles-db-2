@@ -1,4 +1,9 @@
-import { releaseCatalogKind, releaseCatalogNumber } from "./releases-href";
+import {
+  releaseCatalogKind,
+  releaseCatalogNumber,
+  releasesHead,
+  releasesQuery,
+} from "./releases-href";
 
 describe("releaseCatalogNumber", () => {
   it("カタログ末尾の番号を取り、先頭ゼロを外す", () => {
@@ -15,5 +20,31 @@ describe("releaseCatalogKind", () => {
     expect(releaseCatalogKind("BE-CA-01")).toBe("CA");
     expect(releaseCatalogKind("JY-LA-01")).toBe("LA");
     expect(releaseCatalogKind("BE-S-05G")).toBe("S");
+  });
+});
+
+describe("releasesHead", () => {
+  it("カテゴリがないときは作品一覧の題にする", () => {
+    expect(releasesHead()).toEqual({
+      title: "作品一覧 | ビートルズDB",
+      description:
+        "ビートルズ関連のアルバム・シングル・EPを発売日順に一覧します。",
+    });
+  });
+
+  it("カテゴリがあるときはカテゴリ名を入れる", () => {
+    expect(releasesHead("beatles")).toEqual({
+      title: "Beatlesの作品一覧 | ビートルズDB",
+      description: "Beatlesのアルバム・シングル・EPを発売日順に一覧します。",
+    });
+  });
+});
+
+describe("releasesQuery", () => {
+  it("知らない形式は落とす", () => {
+    expect(releasesQuery({ category: "beatles", format: "Cassette" })).toEqual({
+      category: "beatles",
+      format: undefined,
+    });
   });
 });

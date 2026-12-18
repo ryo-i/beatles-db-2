@@ -35,7 +35,7 @@
 - [x] **公開中のサイトを切り替える。** 公開 URL はこのアプリ（beatles-db-2）に切り替え済み。旧 [beatles-db](https://github.com/ryo-i/beatles-db) リポジトリは残す。
 - [x] **曲一覧に並び替えを足す。** 件数横のプルダウン。既定は発売日の古い順（クエリ無し）。`?sort=newest` は新しい順、`?sort=title` は曲名 A→Z。カタログ番号順は作らない。絞り込みと併用可。パンくず・title には入れない（`page` と同じ）。`GET /tracks` の orderBy、OpenAPI、About / architecture / ideas を揃える。
 
-各項目で足すテスト、Swagger、Storybook の範囲は [checks.md](checks.md) にあります。項目は上の塊ごとにコミットする（About イラスト、共通 UI、seed 修正、Songs、Releases など）。seed を直したらローカルと Neon の両方へ `import:data` する。
+各項目で足すテスト、Swagger、Storybook の範囲は [checks.md](checks.md) にあります。API を足す項目では、単体とそのルートの Jest E2E を同じ作業に含めます。クエリを足すときは不正値の 400 も見ます。画面を足す項目では、E2E、表示部品・取得フック・ラッパーの Vitest、表示部品の Storybook を同じ作業に含めます。不具合を直すときは、再発したら落ちるテストを同じ作業に含めます。画面や API を足したら、同じ作業で architecture.md、local.md、deploy.md の一覧も直します。項目は上の塊ごとにコミットする（About イラスト、共通 UI、seed 修正、Songs、Releases など）。seed を直したらローカルと Neon の両方へ `import:data` する。
 
 ## 上のリストは、この3つにまとまります
 
