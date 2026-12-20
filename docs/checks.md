@@ -26,6 +26,8 @@ HTTP の API を足すときと、URL、返す JSON、ステータスを変え�
 
 URL、リクエスト、レスポンス、ステータスコードが変わったときに更新する。手では書かず、Controller と DTO から生成する。変えたあとは `npm run generate:api` で、OpenAPI とフロントの型を出す。seed や Repository の中だけの修正では走らせない。
 
+`@nestjs/swagger` を上げたら、`swagger-ui-dist` も Nest が解決するパッケージに揃える。手元ではコピーが2つあっても起動できる。`src/openapi/swagger-ui-dist-path.spec.ts` が同じパッケージを指すことを見る。
+
 フロントの API 型は `features/*/types/` で `src/lib/openapi.d.ts` から再エクスポートする。OpenAPI を出したあと、同じフィールドを手で書かない。`src/lib/feature-api-types.test.ts` が、types ファイルが生成型を読んでいることを見る。
 
 ## Storybook

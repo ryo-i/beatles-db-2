@@ -15,6 +15,8 @@ GitHub を Vercel に接続しただけでは、フロントとバックはま�
 
 Neon 用の設定ファイルはありません。Vercel の Marketplace から Neon をこのプロジェクトに接続すると、`DATABASE_URL`（プール）と `DATABASE_URL_UNPOOLED`（直接接続）が入ります。Vercel 上のインストールでは `apps/backend/scripts/vercel-prisma.js` が `prisma generate` のあと、直接接続があればそれで `prisma migrate deploy` します。実行時の Prisma は Rust のクエリエンジンを使わず、`engineType = "client"` と `@prisma/adapter-pg` で接続します。クエリコンパイラの `query_compiler_bg.wasm` は動的に開かれるため、Vercel のファイルトレースには乗りません。Vercel 上のインストールでは、この WASM を `require` できる JavaScript に置き換えて Function へ同梱します。Docker、Render、AWS ではこの置き換えをせず、生成された WASM ファイルをそのまま使います。プレビュー用の分岐は Preview だけをオンにします。ローカルと Docker はこれまでどおり `DATABASE_URL` と、起動前の `docker-entrypoint.sh` です。
 
+Swagger UI の静的ファイルは `swagger-ui-dist` から配ります。起動時に `@nestjs/swagger` が解決するディレクトリを指すので、Function に同じパッケージが入ります。アプリ側の依存も同じパッケージに揃えます。
+
 待ち受けは `PORT`、無ければ `BACKEND_PORT`、それも無ければ 3001 です。Vercel は `PORT` を渡します。
 
 ## CI とデプロイ
